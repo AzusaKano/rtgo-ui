@@ -1320,6 +1320,21 @@ button{cursor:pointer;pointer-events:auto}
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-sort-asc-bare"></view>价格从低到高</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-sort-desc-bare"></view>时间从新到旧</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-favorite-on-bare" style="color:var(--brand)"></view>已收藏</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-info-bare"></view>信息</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-warning-bare"></view>警告</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-fail-bare"></view>错误</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-tick-bare"></view>完成</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-calendar-bare"></view>日历</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-refresh-bare"></view>刷新</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-external-bare"></view>外链</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-person-bare"></view>用户</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-lock-bare"></view>锁定</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-file-bare"></view>文件</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-upload-bare"></view>上传</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-help-bare"></view>帮助</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-minus-bare"></view>减号</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-image-bare"></view>图片</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-eye-bare"></view>可见</span>
         </div>
         <p class="g-hint">盒 20、描边按 <code>2 × 24 ÷ 20 = 2.4</code> 写回 viewBox，屏幕上仍是 2px。⚠ 不能拿 24 盒那版改个 <code>width</code>：线宽写在 SVG 里，缩盒会一起缩，屏幕线宽会掉到 1.67px。<br>更多在裸档是实心三枚点（点径 2.9 / 跨度 13.8）。T18-09（点径 2.0 / 跨度 12）<view class="glyph glyph-more" style="display:inline-block;vertical-align:-3px;margin:0 3px"></view> 自 v1.25 起为旧档，正文用 <code>.glyph-more-bare</code>。</p>
       </div>
@@ -1342,8 +1357,31 @@ button{cursor:pointer;pointer-events:auto}
           <span class="bn-ico filter"></span><span class="bn-ico sort-asc"></span><span class="bn-ico sort-desc"></span>
           <span class="bn-ico favorite"></span><span class="bn-ico favorite-on"></span><span class="bn-ico share"></span>
           <span class="bn-ico more"></span>
+<span class="bn-ico info"></span><span class="bn-ico warning"></span><span class="bn-ico fail"></span><span class="bn-ico tick"></span><span class="bn-ico calendar"></span><span class="bn-ico refresh"></span><span class="bn-ico external"></span><span class="bn-ico person"></span><span class="bn-ico lock"></span><span class="bn-ico file"></span><span class="bn-ico upload"></span><span class="bn-ico help"></span><span class="bn-ico minus"></span><span class="bn-ico image"></span><span class="bn-ico eye"></span>
         </div>
         <p class="g-hint">底栏那一格比圆钮大一号：<code>.bn-ico.home</code> 墨迹 18.8、<code>.search</code> 18.3。本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~18.8，与 home / search 同粗。上面一排从左到右：home、search 是原有件，其余是新补的底栏档。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-21~35</span></summary><span class="g-cls">.glyph-info .glyph-warning .glyph-fail .glyph-tick .glyph-calendar .glyph-refresh .glyph-external .glyph-person .glyph-lock .glyph-file .glyph-upload .glyph-help .glyph-minus .glyph-image .glyph-eye</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0~17.2</span></details></figcaption>
+      <div class="g-stage">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-info"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-warning"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-fail"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-tick"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-calendar"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-refresh"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-external"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-person"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-lock"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-file"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-upload"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-help"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-minus"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-image"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-eye"></view></view>
+        </div>
+        <p class="g-hint">从左到右：信息 / 警告 / 错误 / 完成 / 日历 / 刷新 / 外链 / 用户 / 锁定 / 文件 / 上传 / 帮助 / 减号 / 图片 / 可见性。补的是「任何界面都会用到的那一层」：原来这一层里状态只有一枚 check、时间与内容两类全空。<br>与 T18-12~18 同一档：24 盒、描边 2px、圆头圆角，墨迹占 42 圆直径 38~41%，同框不显轻。几处刻意错开：信息（圆框 + 点 + 竖笔）区别于历史（表盘 + 指针）；错误（圆框 + 叉）区别于关闭（无壳两笔）；完成勾的斜率与已下载那枚完全相同，两者并排时是同一条斜线。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
@@ -1667,3 +1705,8 @@ function replayAnim(el,anim){el.style.animation='none';void el.offsetWidth;el.st
 </script>
 </body>
 </html>
+
+
+
+
+

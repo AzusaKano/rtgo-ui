@@ -834,7 +834,24 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     ['T18-14', 'glyph-sort-desc', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-15', 'glyph-favorite', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-16', 'glyph-favorite-on', 'width:24px;height:24px', "stroke-width='2'"],
-    ['T18-17', 'glyph-share', 'width:24px;height:24px', "stroke-width='2'"]
+    ['T18-17', 'glyph-share', 'width:24px;height:24px', "stroke-width='2'"],
+    /* T18-21~35（v1.26）：通用功能层 15 枚，与 T18-12~18 同档（24 盒 / stroke-unit 2）。
+       逐枚列全而不是写一条通配：漏掉某一枚时「同框里多一枚显细的」不会报错，只会看着别扭。 */
+    ['T18-21', 'glyph-info', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-22', 'glyph-warning', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-23', 'glyph-fail', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-24', 'glyph-tick', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-25', 'glyph-calendar', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-26', 'glyph-refresh', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-27', 'glyph-external', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-28', 'glyph-person', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-29', 'glyph-lock', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-30', 'glyph-file', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-31', 'glyph-upload', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-32', 'glyph-help', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-33', 'glyph-minus', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-34', 'glyph-image', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-35', 'glyph-eye', 'width:24px;height:24px', "stroke-width='2'"]
   ];
   want.forEach(([id, cls, size, strokeNeed]) => {
     const blk = blockOf(cls);
@@ -934,14 +951,18 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '少一枚、或哪一枚的盒/stroke 掉一档，同框里就会多出一枚显细的');
 
   const tiers = ['more','filter','sort-asc','sort-desc','favorite','favorite-on','share',
-    'download','downloaded','scan','add','history','settings'];
+    'download','downloaded','scan','add','history','settings',
+    /* v1.26 通用功能层 15 枚：三档一次给全，所以一样进这张表 ——
+       裸档 20 盒 / 2.4、底栏档 1.12 / 1.607、三档 path 同串，全靠下面三条看守。 */
+    'info','warning','fail','tick','calendar','refresh','external','person','lock','file',
+    'upload','help','minus','image','eye'];
   const bareBad = tiers.filter(n => {
     const b = blockOf('glyph-' + n + '-bare');
     if (!b.includes('width:20px;height:20px')) return true;
     /* 更多是实心点件，没有描边；跟根上 stroke 一起描，点径会从 3.5 变 5.5。 */
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='2.4'");
   });
-  row('T18-19', '裸档 13 枚（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '13 枚齐',
+  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '28 枚齐',
     bareBad.length ? '缺 ' + bareBad.join(',') : '齐',
     /* 裸档在 gallery 里也是类名用法（class="glyph glyph-xxx-bare"） */
     !bareBad.length && tiers.every(n => new RegExp('glyph-' + n + '-bare(?:[\\s"\']|$)').test(galleryText)) ? '通过' : '不通过',
@@ -952,7 +973,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     if (!b.includes('scale(1.12)')) return true;
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='1.607'");
   });
-  row('T18-20', '底栏档 13 枚（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '13 枚齐',
+  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '28 枚齐',
     bnBad.length ? '缺 ' + bnBad.join(',') : '齐',
     /* 底栏档在 gallery 里是类名用法（class="bn-ico xxx"），不是 CSS 选择器串 */
     !bnBad.length && tiers.every(n => new RegExp('bn-ico\\s+' + n + '(?![\\w-])').test(galleryText)) ? '通过' : '不通过',
@@ -976,7 +997,40 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     favOnOk ? '都在' : '缺', favOnOk ? '通过' : '不通过',
     '只填不描，三档的外轮廓会各自瘦 1px，切换时心形像缩了一下');
 
+  /* 上面那条只比「头一串 d」，圆起笔的件（信息 / 错误 / 用户 / 帮助 / 可见性 / 图片）头一串不是 path,
+     比出来是两个空串相等 —— 形同虚设。这里改成整段 mask 体重比：剥掉 stroke-width 与底栏那层
+     transform 之后，三档必须逐字相同。 */
+  const bodyOf = (cls) => {
+    const m = blockOf(cls).match(/(?:^|[^-])mask-image:url\("data:image\/svg\+xml,([^"]+)"\)/);
+    return m ? m[1]
+      .replace(/stroke-width='[^']*'/g, '')
+      .replace(/%3Cg transform='translate\(12 12\) scale\(1\.12\) translate\(-12 -12\)'%3E/g, '')
+      .replace(/%3C\/g%3E/g, '') : '';
+  };
+  /* 更多（more）例外：T18-09 是旧档（点径 1.2），裸档与底栏档已是 1.75，三段本来就不同值 ——
+     它由上面 T18-19/20 那两条单独看守。 */
+  const bodyBad = tiers.filter(n => n !== 'more').filter(n => {
+    const a = bodyOf('glyph-' + n);
+    return !a || a !== bodyOf('glyph-' + n + '-bare') || a !== bodyOf('bn-ico.' + n);
+  });
+  row('T18-18/19/20/21~35', '三档 mask 体逐字相同（剥 stroke 与 transform 后整段相比）', '三档同串',
+    bodyBad.length ? '不同 ' + bodyBad.join(',') : '同串',
+    bodyBad.length ? '不通过' : '通过',
+    '只比头一串 d 时，圆起笔的件会拿空串互比、永远通过');
+
+  /* 实心小点件：SVG 里必须显式 stroke='none'，否则跟着根描边走，点径多出两条描边宽、
+     一个 2.1 的点会长成 4 上下的小方块。四枚点件（信息 / 警告 / 帮助 / 锁）三档都要有。 */
+  const dotKinds = ['info', 'warning', 'help', 'lock'];
+  const dotBad = dotKinds.filter(n =>
+    ['glyph-' + n, 'glyph-' + n + '-bare', 'bn-ico.' + n]
+      .some(c => !blockOf(c).includes("stroke='none'")));
+  row('T18-21/22/32/29', '实心点件三档都显式 stroke="none"（信息 / 警告 / 帮助 / 锁）', '各 4 处',
+    dotBad.length ? '缺 ' + dotBad.join(',') : '齐',
+    dotBad.length ? '不通过' : '通过',
+    '跟着根描边走，点径会多出两条描边宽，点会糊成小方块');
+
   const hasCompare = galleryText.includes('字符版（历史）vs 图形版（现行）');
+
   row('T18-对照', '样片含字符版与图形版的对照（迁移依据）', '有', hasCompare ? '有' : '缺',
     hasCompare ? '通过' : '不通过', '两版并存时没有对照，宿主会不知道新页面该用哪个');
 })();
@@ -1321,3 +1375,6 @@ console.log(FULL_RUN
   ? '记录：last-run.md（完整对账）'
   : '记录：last-run-nomaster.md（本次不完整，不覆盖 last-run.md）');
 process.exit(fail || undone ? 1 : 0);
+
+
+
