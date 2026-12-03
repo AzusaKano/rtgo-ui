@@ -851,7 +851,14 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     ['T18-32', 'glyph-help', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-33', 'glyph-minus', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-34', 'glyph-image', 'width:24px;height:24px', "stroke-width='2'"],
-    ['T18-35', 'glyph-eye', 'width:24px;height:24px', "stroke-width='2'"]
+    ['T18-35', 'glyph-eye', 'width:24px;height:24px', "stroke-width='2'"],
+    /* T18-36~41（v1.27）：编辑菜单六枚，同档（24 盒 / stroke-unit 2）。 */
+    ['T18-36', 'glyph-edit', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-37', 'glyph-delete', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-38', 'glyph-reply', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-39', 'glyph-drag', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-40', 'glyph-cut', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-41', 'glyph-copy', 'width:24px;height:24px', "stroke-width='2'"]
   ];
   want.forEach(([id, cls, size, strokeNeed]) => {
     const blk = blockOf(cls);
@@ -955,14 +962,16 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     /* v1.26 通用功能层 15 枚：三档一次给全，所以一样进这张表 ——
        裸档 20 盒 / 2.4、底栏档 1.12 / 1.607、三档 path 同串，全靠下面三条看守。 */
     'info','warning','fail','tick','calendar','refresh','external','person','lock','file',
-    'upload','help','minus','image','eye'];
+    'upload','help','minus','image','eye',
+    /* v1.27 编辑菜单六枚：同样三档一次给全。 */
+    'edit','delete','reply','drag','cut','copy'];
   const bareBad = tiers.filter(n => {
     const b = blockOf('glyph-' + n + '-bare');
     if (!b.includes('width:20px;height:20px')) return true;
     /* 更多是实心点件，没有描边；跟根上 stroke 一起描，点径会从 3.5 变 5.5。 */
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='2.4'");
   });
-  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '28 枚齐',
+  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '34 枚齐',
     bareBad.length ? '缺 ' + bareBad.join(',') : '齐',
     /* 裸档在 gallery 里也是类名用法（class="glyph glyph-xxx-bare"） */
     !bareBad.length && tiers.every(n => new RegExp('glyph-' + n + '-bare(?:[\\s"\']|$)').test(galleryText)) ? '通过' : '不通过',
@@ -973,7 +982,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     if (!b.includes('scale(1.12)')) return true;
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='1.607'");
   });
-  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '28 枚齐',
+  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '34 枚齐',
     bnBad.length ? '缺 ' + bnBad.join(',') : '齐',
     /* 底栏档在 gallery 里是类名用法（class="bn-ico xxx"），不是 CSS 选择器串 */
     !bnBad.length && tiers.every(n => new RegExp('bn-ico\\s+' + n + '(?![\\w-])').test(galleryText)) ? '通过' : '不通过',
@@ -1020,11 +1029,11 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
   /* 实心小点件：SVG 里必须显式 stroke='none'，否则跟着根描边走，点径多出两条描边宽、
      一个 2.1 的点会长成 4 上下的小方块。四枚点件（信息 / 警告 / 帮助 / 锁）三档都要有。 */
-  const dotKinds = ['info', 'warning', 'help', 'lock'];
+  const dotKinds = ['info', 'warning', 'help', 'lock', 'drag'];
   const dotBad = dotKinds.filter(n =>
     ['glyph-' + n, 'glyph-' + n + '-bare', 'bn-ico.' + n]
       .some(c => !blockOf(c).includes("stroke='none'")));
-  row('T18-21/22/32/29', '实心点件三档都显式 stroke="none"（信息 / 警告 / 帮助 / 锁）', '各 4 处',
+  row('T18-21/22/32/29/39', '实心点件三档都显式 stroke="none"（信息 / 警告 / 帮助 / 锁 / 拖拽）', '各 5 处',
     dotBad.length ? '缺 ' + dotBad.join(',') : '齐',
     dotBad.length ? '不通过' : '通过',
     '跟着根描边走，点径会多出两条描边宽，点会糊成小方块');

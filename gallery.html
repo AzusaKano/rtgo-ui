@@ -1335,6 +1335,12 @@ button{cursor:pointer;pointer-events:auto}
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-minus-bare"></view>减号</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-image-bare"></view>图片</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-eye-bare"></view>可见</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-edit-bare"></view>编辑</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-delete-bare"></view>删除</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-reply-bare"></view>回复</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-drag-bare"></view>拖动</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-cut-bare"></view>剪切</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-copy-bare"></view>复制</span>
         </div>
         <p class="g-hint">盒 20、描边按 <code>2 × 24 ÷ 20 = 2.4</code> 写回 viewBox，屏幕上仍是 2px。⚠ 不能拿 24 盒那版改个 <code>width</code>：线宽写在 SVG 里，缩盒会一起缩，屏幕线宽会掉到 1.67px。<br>更多在裸档是实心三枚点（点径 2.9 / 跨度 13.8）。T18-09（点径 2.0 / 跨度 12）<view class="glyph glyph-more" style="display:inline-block;vertical-align:-3px;margin:0 3px"></view> 自 v1.25 起为旧档，正文用 <code>.glyph-more-bare</code>。</p>
       </div>
@@ -1358,6 +1364,7 @@ button{cursor:pointer;pointer-events:auto}
           <span class="bn-ico favorite"></span><span class="bn-ico favorite-on"></span><span class="bn-ico share"></span>
           <span class="bn-ico more"></span>
 <span class="bn-ico info"></span><span class="bn-ico warning"></span><span class="bn-ico fail"></span><span class="bn-ico tick"></span><span class="bn-ico calendar"></span><span class="bn-ico refresh"></span><span class="bn-ico external"></span><span class="bn-ico person"></span><span class="bn-ico lock"></span><span class="bn-ico file"></span><span class="bn-ico upload"></span><span class="bn-ico help"></span><span class="bn-ico minus"></span><span class="bn-ico image"></span><span class="bn-ico eye"></span>
+<span class="bn-ico edit"></span><span class="bn-ico delete"></span><span class="bn-ico reply"></span><span class="bn-ico drag"></span><span class="bn-ico cut"></span><span class="bn-ico copy"></span>
         </div>
         <p class="g-hint">底栏那一格比圆钮大一号：<code>.bn-ico.home</code> 墨迹 18.8、<code>.search</code> 18.3。本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~18.8，与 home / search 同粗。上面一排从左到右：home、search 是原有件，其余是新补的底栏档。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
       </div>
@@ -1382,6 +1389,32 @@ button{cursor:pointer;pointer-events:auto}
           <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-eye"></view></view>
         </div>
         <p class="g-hint">从左到右：信息 / 警告 / 错误 / 完成 / 日历 / 刷新 / 外链 / 用户 / 锁定 / 文件 / 上传 / 帮助 / 减号 / 图片 / 可见性。补的是「任何界面都会用到的那一层」：原来这一层里状态只有一枚 check、时间与内容两类全空。<br>与 T18-12~18 同一档：24 盒、描边 2px、圆头圆角，墨迹占 42 圆直径 38~41%，同框不显轻。几处刻意错开：信息（圆框 + 点 + 竖笔）区别于历史（表盘 + 指针）；错误（圆框 + 叉）区别于关闭（无壳两笔）；完成勾的斜率与已下载那枚完全相同，两者并排时是同一条斜线。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-36~41</span></summary><span class="g-cls">.glyph-edit .glyph-delete .glyph-reply .glyph-drag .glyph-cut .glyph-copy</span><span class="g-src">24 盒 · 描边 2px · 墨迹 12.5~16.4</span></details></figcaption>
+      <div class="g-stage">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-edit"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-delete"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-reply"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-drag"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-cut"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-copy"></view></view>
+        </div>
+        <div style="display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;min-width:132px;background:var(--sheet);border-radius:12px;box-shadow:var(--shadow-card);padding:6px;font-size:14px">
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-copy-bare"></view>复制</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-cut-bare"></view>剪切</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-edit-bare"></view>编辑</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-delete-bare"></view>删除</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-reply-bare"></view>回复</view>
+          </div>
+          <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)"><view class="glyph glyph-drag" style="color:var(--text2)"></view><text style="flex:1">拖拽把手 · 长按整行拖动排序</text></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0"><view class="glyph glyph-drag" style="color:var(--text2)"></view><text style="flex:1">从第 2 行拖到第 5 行</text></div>
+          </div>
+        </div>
+        <p class="g-hint">从左到右：编辑 / 删除 / 回复 / 拖拽把手 / 剪切 / 复制。这一批是文本与列表的上下文动作，补的是「长按菜单和可拖列表都会用到的那一层」。<br>几处刻意错开：编辑是全库唯一的斜件（45° 铅笔，尖在左下，笔尾留平口当橡皮端）；删除（桶）对 T18-23 错误（圆框 + 叉）—— 叉是「这条出错了」，桶是「把它删掉」；回复是开口折线箭头，闭合就成 T18-26 刷新；拖拽把手六点对 T18-09/10 三点（三点是「还有更多」）；剪切两只环必须空心，实心就撞 T18-17 分享；复制是两张页，靠「后页只露上边与左边」区别于 T18-30 文件（折角）与 T18-25 日历（表头 + 挂钩）。<br>拖拽把手两列净距 9（cx 7.5 / 16.5）：拉到 12 时两列分得太开，24px 下先被读成「两列点」而不是一只把手，所以它横向墨迹只有 12.5，比同族窄，这是把手件的固有形态。<br>剪切是竖版（刀朝上）：两只环在刀身轴线上各自水平外挪 0.5，握环分开、宽度与横版齐平；刀身那两条 d 不要再动 —— 绕枢轴转刀会把两片读成蝴蝶结。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
