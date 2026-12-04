@@ -1341,6 +1341,19 @@ button{cursor:pointer;pointer-events:auto}
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-drag-bare"></view>拖动</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-cut-bare"></view>剪切</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-copy-bare"></view>复制</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-paste-bare"></view>粘贴</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-send-bare"></view>发送</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-attach-bare"></view>附件</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-quote-bare"></view>引用</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-report-bare"></view>举报</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-pin-bare"></view>置顶</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-bookmark-bare"></view>书签</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-bell-bare"></view>通知</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-message-bare"></view>评论</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-at-bare"></view>提及</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-clock-bare"></view>时间</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-check-circle-bare"></view>成功</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-clipboard-bare"></view>剪贴板</span>
         </div>
         <p class="g-hint">盒 20、描边按 <code>2 × 24 ÷ 20 = 2.4</code> 写回 viewBox，屏幕上仍是 2px。⚠ 不能拿 24 盒那版改个 <code>width</code>：线宽写在 SVG 里，缩盒会一起缩，屏幕线宽会掉到 1.67px。<br>更多在裸档是实心三枚点（点径 2.9 / 跨度 13.8）。T18-09（点径 2.0 / 跨度 12）<view class="glyph glyph-more" style="display:inline-block;vertical-align:-3px;margin:0 3px"></view> 自 v1.25 起为旧档，正文用 <code>.glyph-more-bare</code>。</p>
       </div>
@@ -1365,6 +1378,7 @@ button{cursor:pointer;pointer-events:auto}
           <span class="bn-ico more"></span>
 <span class="bn-ico info"></span><span class="bn-ico warning"></span><span class="bn-ico fail"></span><span class="bn-ico tick"></span><span class="bn-ico calendar"></span><span class="bn-ico refresh"></span><span class="bn-ico external"></span><span class="bn-ico person"></span><span class="bn-ico lock"></span><span class="bn-ico file"></span><span class="bn-ico upload"></span><span class="bn-ico help"></span><span class="bn-ico minus"></span><span class="bn-ico image"></span><span class="bn-ico eye"></span>
 <span class="bn-ico edit"></span><span class="bn-ico delete"></span><span class="bn-ico reply"></span><span class="bn-ico drag"></span><span class="bn-ico cut"></span><span class="bn-ico copy"></span>
+<span class="bn-ico paste"></span><span class="bn-ico send"></span><span class="bn-ico attach"></span><span class="bn-ico quote"></span><span class="bn-ico report"></span><span class="bn-ico pin"></span><span class="bn-ico bookmark"></span><span class="bn-ico bell"></span><span class="bn-ico message"></span><span class="bn-ico at"></span><span class="bn-ico clock"></span><span class="bn-ico check-circle"></span><span class="bn-ico clipboard"></span>
         </div>
         <p class="g-hint">底栏那一格比圆钮大一号：<code>.bn-ico.home</code> 墨迹 18.8、<code>.search</code> 18.3。本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~18.8，与 home / search 同粗。上面一排从左到右：home、search 是原有件，其余是新补的底栏档。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
       </div>
@@ -1415,6 +1429,38 @@ button{cursor:pointer;pointer-events:auto}
           </div>
         </div>
         <p class="g-hint">从左到右：编辑 / 删除 / 回复 / 拖拽把手 / 剪切 / 复制。这一批是文本与列表的上下文动作，补的是「长按菜单和可拖列表都会用到的那一层」。<br>几处刻意错开：编辑是全库唯一的斜件（45° 铅笔，尖在左下，笔尾留平口当橡皮端）；删除（桶）对 T18-23 错误（圆框 + 叉）—— 叉是「这条出错了」，桶是「把它删掉」；回复是开口折线箭头，闭合就成 T18-26 刷新；拖拽把手六点对 T18-09/10 三点（三点是「还有更多」）；剪切两只环必须空心，实心就撞 T18-17 分享；复制是两张页，靠「后页只露上边与左边」区别于 T18-30 文件（折角）与 T18-25 日历（表头 + 挂钩）。<br>拖拽把手两列净距 9（cx 7.5 / 16.5）：拉到 12 时两列分得太开，24px 下先被读成「两列点」而不是一只把手，所以它横向墨迹只有 12.5，比同族窄，这是把手件的固有形态。<br>剪切是竖版（刀朝上）：两只环在刀身轴线上各自水平外挪 0.5，握环分开、宽度与横版齐平；刀身那两条 d 不要再动 —— 绕枢轴转刀会把两片读成蝴蝶结。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-42~54</span></summary><span class="g-cls">.glyph-paste .glyph-send .glyph-attach .glyph-quote .glyph-report .glyph-pin .glyph-bookmark .glyph-bell .glyph-message .glyph-at .glyph-clock .glyph-check-circle .glyph-clipboard</span><span class="g-src">24 盒 · 描边 2px · 墨迹 12.8~17.2</span></details></figcaption>
+      <div class="g-stage">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-paste"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-send"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-attach"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-quote"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-report"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-pin"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-bookmark"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-bell"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-message"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-at"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-clock"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-check-circle" style="color:var(--green)"></view></view>
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-clipboard"></view></view>
+        </div>
+        <div style="display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:16px;padding:9px 12px;background:var(--input-on-bg);border-radius:12px;color:var(--text2)">
+            <view class="glyph glyph-attach"></view><view class="glyph glyph-at"></view><view class="glyph glyph-quote"></view><view class="glyph glyph-paste"></view>
+            <view class="glyph glyph-send" style="color:var(--brand)"></view>
+          </div>
+          <div style="display:flex;flex-direction:column;min-width:132px;background:var(--sheet);border-radius:12px;box-shadow:var(--shadow-card);padding:6px;font-size:14px">
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-pin-bare"></view>置顶</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-bookmark-bare"></view>加入书签</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-report-bare"></view>举报</view>
+            <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-bell-bare"></view>不再提醒</view>
+          </div>
+        </div>
+        <p class="g-hint">从左到右：粘贴 / 发送 / 附件 / 引用 / 举报 / 置顶 / 书签 / 通知 / 评论 / 提及 / 时间 / 成功 / 剪贴板。这一批是「内容与社区」层：发帖工具栏、长按菜单、通知与提及都会被用到。<br>几处刻意错开：粘贴是不带前景纸时的剪贴板（<code>.glyph-clipboard</code> 就是它的底座）—— 本件靠「右下叠一张压住板沿的纸」分家；发送是全库唯一的实心三角轮廓（回复 / 外链都是折线箭头）；附件是连续回环、环内还有一小段弧，没有箭头；引用是两只分离的方框 + 两条尾，对评论那只连续气泡；举报是尖底盾 + 感叹号，与 T18-22 警告同符号不同壳（三角 = 提醒注意，盾 = 有人违规）—— 不用旗形，旗会读成「标记一下」；置顶是竖版图钉，靠针尖落地区别于收藏；书签是直角 V 缺口；通知是拱顶 + 小舌；提及外圈开口在右下，与刷新（开口右上 + 箭头）不混。<br>时间与成功是同壳件：<code>.glyph-clock</code> 与 <code>.glyph-history</code> 共用 r7.3 表盘、只换指针（直角两段 / 回拨斜针）；<code>.glyph-check-circle</code> 与 <code>.glyph-fail</code> 共用同径圆壳，切换时壳不动、只换里面那笔。<br>举报的感叹号点是 fill 件，SVG 里显式 <code>stroke='none'</code>；置顶横向墨迹只有 12.8、书签 14.6，都是竖版件的固有形态，不要为了凑墨迹把钉帽拉宽成伞。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
