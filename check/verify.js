@@ -787,7 +787,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     'calc(var(--page-pad) + max(env(safe-area-inset-bottom),…))', barePad, okBare ? '通过' : '不通过');
 })();
 
-/* ========== 4c-1c) T04-10 双栏三件：.pane-body ≡ .screen-body（逐值同源）+ 形状在 780 档 ========== */
+/* ========== 4c-1c) T04-10 双栏四件：.pane-body ≡ .screen-body（逐值同源）+ 形状在 1180 档 ========== */
 (function paneTray() {
   const props = ['padding', 'max-width', 'box-sizing', 'margin'];
   const diffs = [];
@@ -806,7 +806,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '6 项全同', diffs.length ? diffs.join(' ; ') : '6 项全同', diffs.length ? '不通过' : '通过',
     '改一侧忘了改另一侧 → 红（坞/顶栏预留口径必须两套骨架一致）');
 
-  // 形状必须写进 780 档：宽屏才分栏，窄屏 .pane 退化成普通块，不半套 flex。
+  // 形状必须写进 1180 档：宽屏才分栏，窄屏 .pane 退化成普通块，不半套 flex。
   const wide = rtgo.css.media.filter(m => /min-width:\s*1180px/.test(m.cond)).flatMap(m => m.rules);
   const pick = (sel, prop) => {
     const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
@@ -837,7 +837,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     && paneMinW && /358px/.test(String(paneMinW))
     && mainFlex && /0\s+0\s+var\(--page-max\)/.test(String(mainFlex))
     && mainMaxW && /100%\s*-\s*358px/.test(String(mainMaxW)) && /var\(--page-pad\)/.test(String(mainMaxW));
-  row('T04-10d', '宽度契约写进资产：.pane 自带 flex 基值 + 导航栏最小宽 358；栈顶 .pane.is-detail 走 --page-max 并由 calc 兜底',
+  row('T04-10d', '宽度契约写进资产：.pane 自带 flex 基值 + 栈根栏最小宽 358；栈顶 .pane.is-detail 走 --page-max 并由 calc 兜底',
     '.pane{flex:1 1 auto;min-width:358px} · .pane.is-detail{flex:0 0 var(--page-max);max-width:calc(100% - 358px - var(--page-pad))}',
     '.pane{flex:' + paneFlex + ';min-width:' + paneMinW + '} · .pane.is-detail{flex:' + mainFlex + ';max-width:' + mainMaxW + '}',
     flexOk ? '通过' : '不通过',
@@ -851,11 +851,11 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
     return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
   };
-  // 栏内档必须写在 780 档里（absolute 依赖同档 .pane 的 relative），且不是 fixed
+  // 栏内档必须写在 1180 档里（absolute 依赖同档 .pane 的 relative），且不是 fixed
   const panePos = pickW('.bnav.is-pane', 'position');
   const basePos = findDecl(rtgo, 'css', '.bnav', 'position', 'last');
   row('T04-11a', '栏内坞写在大屏档内且改走 absolute；基态 .bnav 仍 fixed（只加不改）',
-    '.bnav.is-pane:absolute（780 档） / .bnav:fixed（基态）',
+    '.bnav.is-pane:absolute（1180 档） / .bnav:fixed（基态）',
     '.bnav.is-pane:' + (panePos || '缺') + ' / .bnav:' + basePos,
     panePos && norm(panePos) === 'absolute' && basePos && norm(basePos) === 'fixed' ? '通过' : '不通过',
     'absolute 依赖同档 .pane{position:relative}，两件必须同一媒体档');
