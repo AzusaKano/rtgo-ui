@@ -246,7 +246,7 @@ function tokenMap(srcObj, file, fromMedia) {
 (function tokenCheck() {
   // T16 资产归纳层（--radius/--shadow/--ease/--dur/--page/--bp/--z 与 --brand-ink）不在母本令牌集内，
   // 由下方 T16 专项断言从母本内联值现查对账；这里跳过以免误报。
-  const isDerivedKey = k => /^--(radius|shadow|ease|dur|page|bp|z)/.test(k) || k.includes('--brand-ink');
+  const isDerivedKey = k => /^--(radius|shadow|ease|dur|page|bp|z|dock|topbar-h)/.test(k) || k.includes('--brand-ink');
   for (const mode of ['light', 'dark']) {
     const M = tokenMap(master, 'app', mode === 'dark'), G = tokenMap(rtgo, 'css', mode === 'dark');
     const names = new Set([...M.keys(), ...G.keys()].filter(k => !isDerivedKey(k)));
@@ -293,7 +293,10 @@ const A = [
   ['T04-02', '描边变体', 'idx', '.border-for-route', 'border'],
   ['T04-03', '卡外标题缩进', 'idx', '.page-h2', 'padding-left'],
   ['T04-05', '分隔线', 'idx', '.page-divider', 'border-top'],
-  ['T04-06', '屏体安全区', 'idx', '.screen-body', 'padding'],
+  /* T04-06（屏体 padding）已从母本对账里撤下：v1.29 高度轴把底部预留从硬编码
+     calc(50px+safe) 改成「--dock-h + --page-pad + 安全区」，这是「改归纳值 = 开例外」
+     的有意偏离（件号表 T04-06 已记）。对账改由下方 T16-07a/b/c 看守（钉新口径，不钉母本旧值）。
+     原 A 行保留在件号表历史里，不在此重复。 */
   ['T04-07', '空态', 'idx', '.empty', 'padding'],
   ['T04-08', '容器宽', 'idx', '.app', 'max-width', 'first'],
   ['T02-07', '继承字号双写(第2行)', 'idx', '.app', 'font-size', 'first'],
@@ -721,6 +724,201 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const got = core(rtgoText);
   const ok = got === want;
   row('M1-完整性', 'bundle ≡ tokens + components（构建产物不许手改）', 'rtgo-tokens.css + rtgo-components.css', ok ? '逐字一致' : '不一致（bundle 被手改或源未重建）', ok ? '通过' : '不通过', 'node 构建脚本 重建');
+})();
+
+/* ========== 4c-1d) T16-06 --z-dock：坞层级（自建件，无母本内联值可对） ========== */
+(function dockZLayer() {
+  // 坞的层级是资产自己在 .bnav 上的裸值 20 归纳来的，母本没有对应物，
+  // 所以不走 T16 的「派生令牌 ≡ 母本」循环，改查两件事：声明是 20、且 .bnav 真的引用了它。
+  const dockZ = rtgoTokenMap.get('--z-dock');
+  const bnavZ = findDecl(rtgo, 'css', '.bnav', 'z-index', 'last');
+  const ok = dockZ != null && norm(dockZ) === '20'
+    && bnavZ != null && /var\(--z-dock\)/.test(String(bnavZ));
+  row('T16-06', '--z-dock 声明为 20 且被 .bnav 引用（自建件，无母本可对）',
+    '--z-dock:20 · .bnav{z-index:var(--z-dock)}',
+    '--z-dock:' + (dockZ == null ? '缺失' : dockZ) + ' · .bnav{' + (bnavZ == null ? '缺失' : bnavZ) + '}',
+    ok ? '通过' : '不通过', '令牌被改名或 .bnav 改回裸值 → 红');
+})();
+
+/* ========== 4c-1) T16-05c 大屏阈值：媒体查询字面量 ≡ --page-max；.app/.screen-body 必须 border-box ========== */
+(function wideThreshold() {
+  // 媒体查询不吃 var()，阈值只能写字面量；这里把「媒体查询里的 780」与「--page-max」绑死，
+  // 改 --page-max 忘了同步媒体查询 → 红。min-width 专项匹配，不误抓 430/340 两个 max-width 档。
+  const pmRaw = rtgoTokenMap.get('--page-max');
+  const pmN = pmRaw ? (String(pmRaw).match(/(\d+)/) || [])[1] : null;
+  const allMq = [...stripComments(rtgoText).replace(/\s+/g, '').matchAll(/@media\(min-width:(\d+)px\)/g)].map(m => m[1]);
+  const tcRaw = rtgoTokenMap.get('--two-col-min');
+  const tcN = tcRaw ? (String(tcRaw).match(/(\d+)/) || [])[1] : null;
+  // 双栏档门：媒体查询字面量 ≡ --two-col-min，且 --two-col-min 自己 ≡ 358 + 14 + --page-max + 28
+  const calcN = pmN != null ? String(358 + 14 + Number(pmN) + 28) : null;
+  const mqOk = tcN != null && allMq.includes(tcN) && calcN != null && tcN === calcN;
+  row('T16-05c', '双栏档门 @media(min-width:Npx) ≡ --two-col-min ≡ 358+14+--page-max+28（三处绑死）',
+    '--two-col-min=' + (tcRaw || '缺') + ' / 媒体档 ' + (calcN || '?') + 'px',
+    '--two-col-min=' + (tcN || '缺') + ' / 实测媒体档 ' + (allMq.join('/') || '缺'),
+    mqOk ? '通过' : '不通过', '改 --page-max 或档门任一，三处必须同步');
+
+  // 780 已含左右各 14 的前提是 border-box；改成 content-box 会让「顶满发生在 780」整个失效。
+  const appBox = findDecl(rtgo, 'css', '.app', 'box-sizing', 'last');
+  const sbBox = findDecl(rtgo, 'css', '.screen-body', 'box-sizing', 'last');
+  row('T04-08b', '.app 必须 border-box（780 已含内距的前提）', 'border-box', appBox, appBox && norm(appBox) === 'border-box' ? '通过' : '不通过');
+  row('T04-06b', '.screen-body 必须 border-box（780 已含内距的前提）', 'border-box', sbBox, sbBox && norm(sbBox) === 'border-box' ? '通过' : '不通过');
+})();
+
+/* ========== 4c-1b) T16-07 高度轴预设落地：顶/底间隔统一 --page-pad，坞高吃 --dock-h ========== */
+(function heightPreset() {
+  const bodyPad = findDecl(rtgo, 'css', '.screen-body', 'padding', 'last');
+  const pb = norm(bodyPad || '');
+  const okDock = pb.includes('var(--dock-h)') && pb.includes('var(--page-pad)')
+    && pb.includes('safe-area-inset-bottom') && !/\b50px\b/.test(pb);
+  row('T16-07a', '.screen-body 底 = --dock-h + --page-pad + 安全区（不再硬编码 50px）',
+    'calc(var(--dock-h) + var(--page-pad) + max(env(safe-area-inset-bottom),…))', bodyPad,
+    okDock ? '通过' : '不通过');
+
+  const topPad = findDecl(rtgo, 'css', '.screen-body.has-topbar', 'padding-top', 'last');
+  const tp = norm(topPad || '');
+  const okTop = tp.includes('var(--topbar-h)') && tp.includes('var(--page-pad)');
+  row('T16-07b', '.screen-body.has-topbar 顶 = --topbar-h + --page-pad（顶栏下缘到首块 14）',
+    'calc(var(--topbar-h) + var(--page-pad))', topPad, okTop ? '通过' : '不通过');
+
+  const barePad = findDecl(rtgo, 'css', '.screen-body.is-dockless', 'padding-bottom', 'last');
+  const bp = norm(barePad || '');
+  const okBare = bp.includes('var(--page-pad)') && !bp.includes('var(--dock-h)');
+  row('T16-07c', '.screen-body.is-dockless 底 = 安全区 + --page-pad（无坞不外扩坞高）',
+    'calc(var(--page-pad) + max(env(safe-area-inset-bottom),…))', barePad, okBare ? '通过' : '不通过');
+})();
+
+/* ========== 4c-1c) T04-10 双栏三件：.pane-body ≡ .screen-body（逐值同源）+ 形状在 780 档 ========== */
+(function paneTray() {
+  const props = ['padding', 'max-width', 'box-sizing', 'margin'];
+  const diffs = [];
+  props.forEach(p => {
+    const s = findDecl(rtgo, 'css', '.screen-body', p, 'last');
+    const k = findDecl(rtgo, 'css', '.pane-body', p, 'last');
+    if (s == null || k == null || norm(s) !== norm(k)) diffs.push(p + ': ' + s + ' / ' + k);
+  });
+  // 两个修饰类也要在栏内成立（双栏里「有顶栏的栏」与「无坞的栏」都是真实形态）
+  [['.has-topbar', 'padding-top'], ['.is-dockless', 'padding-bottom']].forEach(([mod, prop]) => {
+    const s = findDecl(rtgo, 'css', '.screen-body' + mod, prop, 'last');
+    const k = findDecl(rtgo, 'css', '.pane-body' + mod, prop, 'last');
+    if (s == null || k == null || norm(s) !== norm(k)) diffs.push('pane-body' + mod + '.' + prop + ': ' + s + ' / ' + k);
+  });
+  row('T04-10a', '.pane-body 与 .screen-body 逐值同源（基态 4 项 + .has-topbar / .is-dockless 两个修饰类）',
+    '6 项全同', diffs.length ? diffs.join(' ; ') : '6 项全同', diffs.length ? '不通过' : '通过',
+    '改一侧忘了改另一侧 → 红（坞/顶栏预留口径必须两套骨架一致）');
+
+  // 形状必须写进 780 档：宽屏才分栏，窄屏 .pane 退化成普通块，不半套 flex。
+  const wide = rtgo.css.media.filter(m => /min-width:\s*1180px/.test(m.cond)).flatMap(m => m.rules);
+  const pick = (sel, prop) => {
+    const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
+    return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
+  };
+  const rowDisp = pick('.panes', 'display'), rowGap = pick('.panes', 'gap');
+  const rowPad = pick('.panes', 'padding'), rowBox = pick('.panes', 'box-sizing');
+  const paneDisp = pick('.pane', 'display'), panePos = pick('.pane', 'position');
+  const scrollOk = pick('.pane-scroll', 'overflow-y') != null || pick('.pane-scroll', 'height') != null;
+  const inWide = rowDisp && rowGap && paneDisp && panePos && scrollOk;
+  row('T04-10b', '分栏形状全在 @media(min-width:1180px) 内（行 + 栏 + 滚动件同一档），行自带左右 --page-pad',
+    '.panes{display:flex;gap:--page-pad;padding:0 --page-pad} · .pane{display:flex;position:relative} · .pane-scroll 在内',
+    '.panes{' + rowDisp + ';gap:' + rowGap + ';padding:' + rowPad + '} · .pane{' + paneDisp + ';' + panePos + '}',
+    inWide && /var\(--page-pad\)/.test(String(rowPad)) ? '通过' : '不通过',
+    '门在 1180：低于它整行不生效、两栏竖叠成单栏，不会出现「排得开但正文被压」的中间态');
+
+  // 定位通道：栏内必须容器内定位，不能是 fixed（一屏并排两栏时 fixed 会互相盖住）。
+  const notFixed = panePos && norm(panePos) !== 'fixed';
+  const screenPos = findDecl(rtgo, 'css', '.screen', 'position', 'last');
+  row('T04-10c', '栏内定位用 relative（非 fixed）+ .screen 仍为 fixed（单栏不受影响）',
+    '.pane:relative / .screen:fixed', '.pane:' + panePos + ' / .screen:' + screenPos,
+    notFixed && screenPos && norm(screenPos) === 'fixed' ? '通过' : '不通过');
+
+  // 宽度契约必须落在资产本体上：宿主只挂类就该分栏，靠 inline style 撑是样片替资产干活。
+  const paneFlex = pick('.pane', 'flex'), paneMinW = pick('.pane', 'min-width');
+  const mainFlex = pick('.pane.is-detail', 'flex'), mainMaxW = pick('.pane.is-detail', 'max-width');
+  const flexOk = paneFlex && /1\s+1\s+auto/.test(String(paneFlex))
+    && paneMinW && /358px/.test(String(paneMinW))
+    && mainFlex && /0\s+0\s+var\(--page-max\)/.test(String(mainFlex))
+    && mainMaxW && /100%\s*-\s*358px/.test(String(mainMaxW)) && /var\(--page-pad\)/.test(String(mainMaxW));
+  row('T04-10d', '宽度契约写进资产：.pane 自带 flex 基值 + 导航栏最小宽 358；栈顶 .pane.is-detail 走 --page-max 并由 calc 兜底',
+    '.pane{flex:1 1 auto;min-width:358px} · .pane.is-detail{flex:0 0 var(--page-max);max-width:calc(100% - 358px - var(--page-pad))}',
+    '.pane{flex:' + paneFlex + ';min-width:' + paneMinW + '} · .pane.is-detail{flex:' + mainFlex + ';max-width:' + mainMaxW + '}',
+    flexOk ? '通过' : '不通过',
+    '契约只写在注释里时，宿主拿到资产仍要自己写 inline 才分得开栏 —— 视觉对、可复用性不对');
+})();
+
+/* ========== 4c-1d) T04-11 坞·栏内档 + 动作组合 ========== */
+(function dockFamily() {
+  const wide = rtgo.css.media.filter(m => /min-width:\s*1180px/.test(m.cond)).flatMap(m => m.rules);
+  const pickW = (sel, prop) => {
+    const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
+    return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
+  };
+  // 栏内档必须写在 780 档里（absolute 依赖同档 .pane 的 relative），且不是 fixed
+  const panePos = pickW('.bnav.is-pane', 'position');
+  const basePos = findDecl(rtgo, 'css', '.bnav', 'position', 'last');
+  row('T04-11a', '栏内坞写在大屏档内且改走 absolute；基态 .bnav 仍 fixed（只加不改）',
+    '.bnav.is-pane:absolute（780 档） / .bnav:fixed（基态）',
+    '.bnav.is-pane:' + (panePos || '缺') + ' / .bnav:' + basePos,
+    panePos && norm(panePos) === 'absolute' && basePos && norm(basePos) === 'fixed' ? '通过' : '不通过',
+    'absolute 依赖同档 .pane{position:relative}，两件必须同一媒体档');
+
+  // 动作组合几何：钮 42（用既有 .icon-btn，不另造按钮外观）/ 坞 56（上下各 7 由居中算出）/
+  // 间距 8 / 两端贴边 --page-pad
+  const btnW = findDecl(rtgo, 'css', '.icon-btn', 'width', 'last');
+  const btnBorder = findDecl(rtgo, 'css', '.icon-btn', 'border', 'last');
+  const dockMin = findDecl(rtgo, 'css', '.bnav', 'min-height', 'last');
+  const actsGap = findDecl(rtgo, 'css', '.bnav .bn-acts', 'gap', 'last');
+  const actsPad = findDecl(rtgo, 'css', '.bnav .bn-acts', 'padding-right', 'last');
+  const leadMl = findDecl(rtgo, 'css', '.bnav.has-acts > .icon-btn:first-child', 'margin-left', 'last');
+  const centered = findDecl(rtgo, 'css', '.bnav.has-acts', 'align-items', 'last');
+  const num = s => { const m = String(s || '').match(/(\d+)/); return m ? +m[1] : null; };
+  const noOwnBtn = !findDecl(rtgo, 'css', '.bnav .bn-act', 'height', 'last');   // 不再自造按钮外观
+  const okGeom = num(btnW) === 42 && btnBorder && num(dockMin) === 56 && num(actsGap) === 8
+    && norm(actsPad) === 'var(--page-pad)' && norm(leadMl) === 'var(--page-pad)'
+    && centered && norm(centered) === 'center' && noOwnBtn;
+  row('T04-11b', '动作组合：复用 .icon-btn（42 描边圆钮）+ 坞 56 + 间距 8 + 两端贴边 --page-pad，不自造按钮外观',
+    '42 / 56 / 8 / --page-pad ×2 / center / 无 .bn-act',
+    num(btnW) + ' / ' + num(dockMin) + ' / ' + num(actsGap) + ' / ' + actsPad + ' / ' + leadMl + ' / ' + centered + (noOwnBtn ? '' : ' / 仍有 .bn-act'),
+    okGeom ? '通过' : '不通过', '7 不写死：坞高或钮径一改，居中会自动跟着走');
+})();
+
+/* ========== 4c-1e) T04-12 标题接力：恒高占位 + 只改透明度 ========== */
+(function handoff() {
+  const slotOp = findDecl(rtgo, 'css', '.bnav .t-slot', 'opacity', 'last');
+  const onOp = findDecl(rtgo, 'css', '.bnav .t-slot.on', 'opacity', 'last');
+  const tr = findDecl(rtgo, 'css', '.bnav .t-slot', 'transition', 'last');
+  const noLayout = findDecl(rtgo, 'css', '.bnav .t-slot', 'display', 'last');
+  const okToggle = norm(slotOp) === '0' && norm(onOp) === '1'
+    && tr && norm(tr).includes('opacity') && norm(tr).includes('var(--dur-fade)')
+    && !norm(tr).includes('180ms');   // 时长只认令牌，不写字面量
+  row('T04-12a', '接管只改透明度：基态 0 / .on 为 1，过渡走 --dur-fade（180ms 令牌）',
+    'opacity 0 → 1 · transition:opacity var(--dur-fade)',
+    slotOp + ' → ' + onOp + ' · ' + tr,
+    okToggle ? '通过' : '不通过',
+    '槽体必须 display:flex 常驻（' + (noLayout || '缺') + '）——用 none 会让坞高跳');
+
+  // 恒高：两行（27×1.12 + 5 + 12×1.35）必须 ≤ 坞内容盒 56，且 nowrap 防两行撑高
+  const tFS = findDecl(rtgo, 'css', '.bnav .t-slot .t', 'font-size', 'last');
+  const tLH = findDecl(rtgo, 'css', '.bnav .t-slot .t', 'line-height', 'last');
+  const sFS = findDecl(rtgo, 'css', '.bnav .t-slot .s', 'font-size', 'last');
+  const sLH = findDecl(rtgo, 'css', '.bnav .t-slot .s', 'line-height', 'last');
+  const sMT = findDecl(rtgo, 'css', '.bnav .t-slot .s', 'margin-top', 'last');
+  const wrap = findDecl(rtgo, 'css', '.bnav .t-slot .t', 'white-space', 'last');
+  const num = (s) => { const m = String(s || '').match(/([\d.]+)/); return m ? parseFloat(m[1]) : NaN; };
+  const fsT = num(tFS), lhT = num(tLH), fsS = num(sFS), lhS = num(sLH), mt = num(sMT);
+  const h = fsT * lhT + mt + fsS * lhS;
+  const boxH = num(findDecl(rtgo, 'css', '.bnav', 'min-height', 'last'));
+  const okH = isFinite(h) && h <= boxH && norm(wrap) === 'nowrap';
+  row('T04-12b', '恒高：坞内两行总高 ≤ 坞内容盒，标题 nowrap 防两行撑高（坞高恒 57）',
+    '≤ ' + boxH + 'px 且 nowrap', Math.round(h * 100) / 100 + 'px / 盒 ' + boxH + ' / ' + wrap,
+    okH ? '通过' : '不通过', '27×1.12 + ' + mt + ' + 12×1.35 = ' + Math.round(h * 100) / 100);
+
+  // 档位同源：内容区与坞内都走 27（接管 = 同一块标题换容器，字号不跳）
+  const headFS = num(findDecl(rtgo, 'css', '.head .t', 'font-size', 'last'));
+  const headTok = String(findDecl(rtgo, 'css', '.head .t', 'font-size', 'last') || '').includes('--fs-hero-27');
+  const slotTok = String(tFS || '').includes('--fs-hero-27');
+  row('T04-12c', '档位同源：内容区 .head 与坞内 .t-slot 都走 27 档（接管时字号不跳）',
+    '--fs-hero-27 / --fs-hero-27', (headTok ? '27' : headFS) + ' / ' + (slotTok ? '27' : fsT),
+    headTok && slotTok ? '通过' : '不通过',
+    '21 档归双栏左栏的列表标题，不用于详情主标');
 })();
 
 /* ========== 4e) M4 主题档：theme-overrides.css 必须与令牌层逐值一致 ==========

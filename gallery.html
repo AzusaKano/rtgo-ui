@@ -58,6 +58,39 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Micros
 .g-stage.bg-mask{background:var(--mask)}
 .g-stage.bg-checker{background-color:var(--card);background-image:linear-gradient(45deg,var(--border-weak) 25%,transparent 25%,transparent 75%,var(--border-weak) 75%),linear-gradient(45deg,var(--border-weak) 25%,transparent 25%,transparent 75%,var(--border-weak) 75%);background-position:0 0,9px 9px;background-size:18px 18px}
 .g-stage.pad0{padding:0}
+/* 框架类样片（屏骨架 / 双栏 / 坞 / 高度轴）：塞进 300px 卡片里只剩一排文字，
+   栏、坞、间隔全都看不见。这类件改成整行 + 真尺寸画布（780），按真实比例摆。 */
+.g-spec.is-wide{grid-column:1/-1}
+.g-canvas{position:relative;margin:0 auto;max-width:var(--page-max);border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.g-canvas>.app{height:100%}
+.g-canvas .panes{height:100%}
+/* 画框里的坞：资产基态是视口 fixed，缩进画布里要改成贴画布底 */
+.g-canvas .bnav{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none;outline:1px dashed var(--border);outline-offset:-1px}
+/* 画框里的滚动区：.screen-scroll 要一个撑满的父级，.app 在样片里临时当那个父级 */
+.g-canvas .app{position:relative;overflow:hidden}
+.g-canvas .screen{position:absolute;top:0;left:0;right:0;bottom:0}
+.g-canvas .screen-scroll{height:100%;overflow-y:auto}
+/* 画框里的顶栏：资产基态是视口 fixed，缩进画布里改贴画框顶 */
+.g-canvas .ios-fixed-topbar{position:absolute;top:0;left:0;right:0;margin:0 auto}
+/* 手机档 / 大屏档并排对照：整行等比缩放，两帧按真实像素搭、只缩显示 */
+.g-pair{display:flex;gap:14px;align-items:flex-start;zoom:.8}
+.g-pair>.g-canvas{margin:0}
+/* 省掉顶栏实体时的占位框：只标「这里被顶栏占了 72 + 14」 */
+.g-ghost{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;background:var(--pills-bg);color:var(--text-3);font-size:var(--fs-tag-10);border-bottom:1px dashed var(--border);z-index:4}
+/* 演示用的虚线描边：标出「这一块就是 .pane」，不是资产样式 */
+.g-outline{outline:1px dashed var(--border);outline-offset:-1px}
+.g-cap{margin:0 0 8px;font-size:var(--fs-small-12);font-weight:650;color:var(--text-2)}
+.g-cap+.g-canvas,.g-cap+.g-vp-row{margin-top:0}
+.g-vp-row+.g-cap{margin-top:16px}
+/* 14px 间隔标尺：贴在坞上缘那条空带上，说明「这段是间隔，不是留白」 */
+.g-ruler{position:absolute;right:10px;z-index:5;padding:1px 6px;border-radius:var(--radius-pill);background:var(--brand-tint);color:var(--brand);font-size:var(--fs-tag-10);font-weight:700;font-family:monospace;pointer-events:none}
+/* 演示列表行：只用令牌，替身内容，不是资产件 */
+.g-row{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-weak)}
+.g-row:last-child{border-bottom:0}
+.g-dot{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pills-bg)}
+.g-lines{min-width:0;flex:1 1 auto}
+.g-l1{font-size:13px;font-weight:650;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-l2{margin-top:2px;font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-swatch{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px}
 .g-swatch i{display:block;width:34px;height:22px;border-radius:6px;border:1px solid var(--border);flex:none}
 .g-swatch .g-vn{font-family:monospace;font-size:var(--fs-micro-11);color:var(--text)}
@@ -69,6 +102,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Micros
 .demo-viewport{--status-bar-height:0px;position:relative;height:190px;overflow:hidden;background:var(--bg);border-radius:8px;border:1px solid var(--border-weak)}
 .demo-viewport .ios-fixed-topbar,.demo-viewport .fixed-topbar{position:absolute}
 .demo-viewport .screen{position:absolute}
+/* 演示域内的坞：资产基态是视口 fixed，缩进画框里要改成贴着画框底（与 .is-pane 同一效果） */
+.demo-viewport .bnav{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
 .demo-viewport .sheet-mask,.demo-viewport .dtp-mask,.demo-viewport .snp-mask,.demo-viewport .nb-sheet-mask,.demo-viewport .sd-mask{position:absolute}
 .demo-mask{position:absolute;inset:0;z-index:20}
 .g-panel-ctx{background:var(--card);border-radius:16px;padding:4px}
@@ -196,11 +231,169 @@ button{cursor:pointer;pointer-events:auto}
         <div class="route-card"><div class="h2">route-card</div></div>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-06/07 · T02-07</span></summary><span class="g-cls">.screen .screen-scroll .screen-body .empty .app</span><span class="g-src">index:720-734,54,9</span></details></figcaption>
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-06/07 · T02-07 · T16-07</span></summary><span class="g-cls">.screen .screen-scroll .screen-body .screen-body.has-topbar .screen-body.is-dockless .empty .app</span><span class="g-src">index:720-734,54,9</span></details></figcaption>
       <div class="g-stage bg-page">
-        <div class="panel"><div class="empty">暂无方案<br>换个时间试试</div></div>
-        <div class="demo-viewport" style="height:150px"><div class="screen"><div class="screen-scroll"><div class="screen-body" style="padding-top:14px;color:var(--text-2);font-size:12px">.screen（fixed 全屏滚动容器，演示域内转 absolute）→ .screen-scroll → .screen-body（padding 0 14 + 底 50px+safe）</div></div></div></div>
-        <p class="g-hint">.app 为 780px 容器 + 继承字号死区（T02-07）。</p>
+        <p class="g-cap">基态（有坞）：内容底 = <code>--dock-h</code> 57 + 14，最后一行与坞上缘之间恒 14</p>
+        <div class="g-canvas" style="height:300px">
+          <div class="app">
+            <div class="screen"><div class="screen-scroll" data-bottom"><div class="screen-body" style="padding-top:14px">
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第一行内容</div><div class="g-l2">左 14 / 右 14 由 .screen-body 给</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第二行内容</div><div class="g-l2">滚动发生在这个滚动区里</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第三行</div><div class="g-l2">坞是 fixed，不占文档流</div></div></div><div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第四行</div><div class="g-l2">样片加载时已滚到底</div></div></div><div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">最后一行</div><div class="g-l2">它下面正好留出 57 + 14，坞不压内容</div></div></div>
+            </div></div></div>
+            <div class="bnav"><div class="cell on"><view class="bn-ico home"></view><text>首页</text></div><div class="cell"><view class="bn-ico search"></view><text>搜索</text></div><div class="cell"><view class="bn-ico person"></view><text>我的</text></div></div>
+            <div class="g-ruler" style="bottom:calc(var(--dock-h) + 4px)">间隔 14</div>
+          </div>
+        </div>
+        <p class="g-hint">高度轴预设（T16-07）：底栏到内容统一 14。四种组合靠修饰类拼——基态=有坞无顶栏，底吃 <code>57+14</code>+安全区；<code>.has-topbar</code> 顶吃 <code>72+14</code>；<code>.is-dockless</code> 底只吃 <code>14</code>+安全区。基态取「有坞」是为了既有页面只多留白、不会被坞压住内容。</p>
+        <p class="g-cap">.has-topbar.is-dockless（无坞 + 有顶栏）：顶落到 86，底只留 14 + 安全区</p>
+        <div class="g-canvas" style="height:300px">
+          <div class="app">
+            <div class="screen"><div class="screen-scroll" data-bottom"><div class="screen-body has-topbar is-dockless">
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">这一块没有坞</div><div class="g-l2">顶部空出 72 + 14（顶栏是 fixed，同样不占流）</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第二行</div><div class="g-l2">底只留 14 + 安全区</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">最后一行</div><div class="g-l2">贴着画框底再空 14</div></div></div>
+            </div></div></div>
+            <div class="g-ghost" style="height:calc(var(--topbar-h) + var(--page-pad))">顶栏 72 + 14（实体省掉，位置如实占着）</div>
+            <div class="g-ruler" style="bottom:4px">间隔 14</div>
+          </div>
+        </div>
+        <p class="g-hint">.app 为 780px 容器 + 继承字号死区（T02-07）；下面是 <code>.empty</code> 空态件本来的样子。</p>
+        <div class="panel" style="margin-top:12px"><div class="empty">暂无方案<br>换个时间试试</div></div>
+      </div>
+    </figure>
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-10</span></summary><span class="g-cls">.panes .pane .pane-scroll .pane-body .pane-body.has-topbar .head.is-list</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <p class="g-cap">平铺式导航栈（视口 ≥1180 才成立）：左栏是栈根（导航列表），右栏是栈顶（详情）——<b>不是把同一页摊成左右</b>。小屏时这两级是前后页，大屏时并排：左「4 tab + 分享/更多」，右「返回 + 标题槽 + 分享/更多」。按 85% 缩放显示。</p>
+        <div class="g-canvas" style="width:1180px;max-width:none;height:600px;zoom:.85">
+          <div class="app" style="max-width:none">
+            <div class="panes">
+              <div class="pane">
+                <div class="ios-fixed-topbar is-translucent"><div class="topbar-main"><div class="title">查询结果</div><div class="sub">广州 · 3 个方案</div></div></div>
+                <div class="pane-scroll" style="overflow-y:auto"><div class="pane-body has-topbar">
+                  <div class="head is-list"><div class="t">今天的方案</div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">1 小时 14 分 · 28 元</div><div class="g-l2">竹科 → 广州南站 · 换乘 2 次</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">2 小时 28 分 · 26 元</div><div class="g-l2">竹科 → 广州南站 · 换乘 1 次</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">3 小时 42 分 · 24 元</div><div class="g-l2">竹科 → 广州南站 · 直达</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">左栏自己滚</div><div class="g-l2">不影响右栏</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">4 小时 05 分 · 21 元</div><div class="g-l2">竹科 → 广州南站 · 直达</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">4 小时 51 分 · 19 元</div><div class="g-l2">竹科 → 广州南站 · 换乘 1 次</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">5 小时 12 分 · 18 元</div><div class="g-l2">竹科 → 广州南站 · 直达</div></div></div>
+                </div></div>
+                <div class="bnav is-pane has-acts">
+                  <div class="cell on"><view class="bn-ico home"></view><text>首页</text></div>
+                  <div class="cell"><view class="bn-ico search"></view><text>搜索</text></div>
+                  <div class="cell"><view class="bn-ico bookmark"></view><text>书架</text></div>
+                  <div class="cell"><view class="bn-ico person"></view><text>我的</text></div>
+                  <div class="bn-acts">
+                    <button class="icon-btn" aria-label="分享" data-hover-class="press"><i class="glyph glyph-share"></i></button>
+                    <button class="icon-btn" aria-label="更多" data-hover-class="press"><i class="glyph glyph-more-disc"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="pane is-detail">
+                <div class="pane-scroll" style="overflow-y:auto"><div class="pane-body">
+                  <div class="head"><div class="t">路线详情</div><div class="s">竹科 → 广州南站 · 1 小时 14 分</div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:21 竹科 出发</div><div class="g-l2">城际 · 56 分钟 · S4739</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:58 番禺 到达</div><div class="g-l2">4 站台</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">不出闸换乘 S4739 → C4893</div><div class="g-l2">站内换乘，需重新安检</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">20:17 陈村 到达</div><div class="g-l2">右栏整列 780，独立滚动</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">20:41 广州南站 到达</div><div class="g-l2">B 出口 · 步行 6 分钟</div></div></div>
+                  <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">票价合计 28 元</div><div class="g-l2">城际 21 + 地铁 7</div></div></div>
+                </div></div>
+                <div class="bnav is-pane has-acts">
+                  <button class="icon-btn" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></button>
+                  <div class="t-slot on"><div class="t">路线详情</div><div class="s">竹科 → 广州南站 · 1 小时 14 分</div></div>
+                  <div class="bn-acts">
+                    <button class="icon-btn" aria-label="分享" data-hover-class="press"><i class="glyph glyph-share"></i></button>
+                    <button class="icon-btn" aria-label="更多" data-hover-class="press"><i class="glyph glyph-more-disc"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="g-hint">平铺式导航栈（T04-10）：一行 <code>.panes</code> 里放两个 <code>.pane</code> 即成双栏——左栏栈根、右栏栈顶；行自带左右 14、行内 gap 14。<b>宽度契约写在资产里</b>（宿主只挂类、不写 inline）：栈根 <code>.pane</code> 基值 <code>flex:1 1 auto;min-width:358px</code>，栈顶挂 <code>.is-detail</code> 走 <code>flex:0 0 var(--page-max)</code>（780，已含它自己的 14）并由 <code>max-width:calc(100% - 358px - var(--page-pad))</code> 兜底——档门 <code>--two-col-min</code> 就是这串数的和 358 + 14 + 780 + 28 = <b>1180</b>——低于它整组不生效，但<b>不是「自动退回 push 导航」</b>——资产不替你切页，只是什么都不做；窄档若仍留两个 <code>.pane</code> 会竖排成一条长页面、两个坞在底部重叠，属错误用法，宿主须只渲染当前那一个 pane。档门只管「排不排得开」，放几个 pane 归宿主按栈深决定。<b>栈深归应用判断</b>：只有根页时可以走单栏，也可以照排双栏（邮件类常这么干），资产不拦。四件与单栏三件一一对应，只有定位通道不同：<code>.screen</code> 是视口 fixed，<code>.pane</code> 是容器内 relative。<code>.pane-body</code> 的 padding 与 <code>.screen-body</code> 逐值同源，<code>.has-topbar / .is-dockless</code> 两个修饰类在栏内同样成立。列表栏的标题用 <code>.head.is-list</code>（21 档），详情栏主标用 <code>.head</code>（27 档）。<code>.pane-scroll</code> 照 <code>.screen-scroll</code> 的规矩，滚动交给宿主补 <code>overflow-y</code>。</p>
+      </div>
+    </figure>
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-11</span></summary><span class="g-cls">.bnav.has-acts .bn-acts .bnav.is-pane</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <p class="g-cap">同一组动作，两种落位：两侧都是栈顶（详情）页，390 时返回与分享/更多在顶栏、坞里只有 tab；780 时同一组按钮收进坞两端。<b>组不变，只换落位</b>。按 80% 缩放显示。</p>
+        <div class="g-pair">
+          <div class="g-canvas" style="width:390px;max-width:none;height:520px">
+            <div class="app">
+              <div class="ios-fixed-topbar is-translucent">
+                <button class="back" aria-label="返回" data-hover-class="press"><view class="glyph glyph-back"></view></button>
+                <div class="topbar-main"><div class="title">路线详情</div><div class="sub">竹科 → 广州南站</div></div>
+                <div class="topbar-actions">
+                  <button class="icon-btn" aria-label="分享" data-hover-class="press"><i class="glyph glyph-share"></i></button>
+                  <button class="icon-btn" aria-label="更多" data-hover-class="press"><i class="glyph glyph-more-disc"></i></button>
+                </div>
+              </div>
+              <div class="screen"><div class="screen-scroll" style="overflow-y:auto"><div class="screen-body has-topbar">
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:21 竹科 出发</div><div class="g-l2">城际 · 56 分钟</div></div></div>
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:58 番禺 到达</div><div class="g-l2">4 站台</div></div></div>
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">不出闸换乘 C4893</div><div class="g-l2">站内换乘</div></div></div>
+              </div></div></div>
+              <div class="bnav">
+                <div class="cell on"><view class="bn-ico home"></view><text>首页</text></div>
+                <div class="cell"><view class="bn-ico search"></view><text>搜索</text></div>
+                <div class="cell"><view class="bn-ico bookmark"></view><text>书架</text></div>
+                <div class="cell"><view class="bn-ico person"></view><text>我的</text></div>
+              </div>
+            </div>
+          </div>
+          <div class="g-canvas" style="width:780px;max-width:none;height:520px">
+            <div class="app">
+              <div class="screen"><div class="screen-scroll" style="overflow-y:auto"><div class="screen-body">
+                <div class="head"><div class="t">路线详情</div><div class="s">竹科 → 广州南站 · 1 小时 14 分</div></div>
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:21 竹科 出发</div><div class="g-l2">城际 · 56 分钟</div></div></div>
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">19:58 番禺 到达</div><div class="g-l2">4 站台</div></div></div>
+                <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">不出闸换乘 C4893</div><div class="g-l2">站内换乘</div></div></div>
+              </div></div></div>
+              <div class="bnav has-acts">
+                <button class="icon-btn" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></button>
+                <div class="cell on"><view class="bn-ico home"></view><text>首页</text></div>
+                <div class="cell"><view class="bn-ico search"></view><text>搜索</text></div>
+                <div class="cell"><view class="bn-ico bookmark"></view><text>书架</text></div>
+                <div class="cell"><view class="bn-ico person"></view><text>我的</text></div>
+                <div class="bn-acts">
+                  <button class="icon-btn" aria-label="分享" data-hover-class="press"><i class="glyph glyph-share"></i></button>
+                  <button class="icon-btn" aria-label="更多" data-hover-class="press"><i class="glyph glyph-more-disc"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="g-hint">坞·动作组合（T04-11）：<code>.has-acts</code> 只做摆位——<b>钮用现成的 <code>.icon-btn</code></b>（42 描边圆钮，坞里不再另造一套外观），左端一枚靠 <code>margin-left:var(--page-pad)</code> 贴边，右端一组由 <code>.bn-acts</code> 管 <b>间距 8</b> + <b>贴边 14</b>。圆钮 42 在坞内容盒 56 里垂直居中，上下各 7 是 <code>align-items:center</code> 算出来的，不写死。坞里 <code>.cell</code> 吃剩余宽，动作组不伸缩——格子被压缩而不是被挤出。<code>.bnav.is-pane</code> 是另一件事：把坞的定位通道从视口 fixed 换成栏内 absolute，见双栏那张。</p>
+      </div>
+    </figure>
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-12</span></summary><span class="g-cls">.head .bnav .t-slot .t-slot.on</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <p class="g-cap">可直接滚：往下滚过标题块，坞里淡入同一份标题（同档 27，字号不跳）；滚回顶部它就退场</p>
+        <div class="g-canvas" style="height:460px">
+          <div class="app">
+            <div class="screen"><div class="screen-scroll" id="demo-handoff" style="overflow-y:auto"><div class="screen-body">
+              <div class="head"><div class="t">夜与海之间百合绽放的漫长夏日物语</div><div class="s">某位作者 · 全 12 话 · 2026 年完结</div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第一卷 夏至</div><div class="g-l2">内容区标题 27 档</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第二卷 潮声</div><div class="g-l2"></div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第三卷 夜航</div><div class="g-l2"></div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第四卷 白昼将尽</div><div class="g-l2"></div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第五卷 归途</div><div class="g-l2"></div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第六卷 星落</div><div class="g-l2"></div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第七卷 潮汐之间</div><div class="g-l2"></div></div></div>
+            </div></div></div>
+            <div class="bnav has-acts">
+              <button class="icon-btn" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></button>
+              <div class="t-slot" id="demo-handoff-slot"><div class="t">夜与海之间百合绽放的漫长夏日物语</div><div class="s">某位作者 · 全 12 话 · 2026 年完结</div></div>
+              <div class="bn-acts">
+                <button class="icon-btn" aria-label="分享" data-hover-class="press"><i class="glyph glyph-share"></i></button>
+                <button class="icon-btn" aria-label="更多" data-hover-class="press"><i class="glyph glyph-more-disc"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="g-hint">标题接力（T04-12）：内容区 <code>.head</code> 与坞内 <code>.t-slot</code> <b>同走 27 档</b>——接管是「同一块标题换了容器」，字号不跳、只有位置在动（21 档是列表栏标题，用 <code>.head.is-list</code>）。坞的组成是「返回 + 标题槽 + 分享/更多」，<b>不含 tab</b>。恒高靠「槽体永远在流里、只切 <code>opacity</code>」：两行恒为单行（<code>nowrap</code> + 省略号），两行总高 51.44 ≤ 坞内容盒 56，所以坞高永远 57、滚过标题块时坞不会跳。过渡走 <code>--dur-fade</code>（180ms）。挂/摘由宿主滚动监听决定：判据是标题块<b>完全</b>滚出视口，资产不判断滚动位置（本样片的 <code>.on</code> 就是演示用的监听挂的）。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-03/04</span></summary><span class="g-cls">.on-bg .recent-combo(on-bg) .field-grid.on-bg</span><span class="g-src">index:1078-1086</span></details></figcaption>
@@ -1780,6 +1973,29 @@ function replayAnim(el,anim){el.style.animation='none';void el.offsetWidth;el.st
     a.href='#'+seen[id];a.textContent=id;a.title='跳到 '+id+' 样片';
     box.appendChild(a);
   });
+})();
+/* T04-12 样片的滚动监听：演示「宿主怎么挂 .on」——资产自己不判断滚动位置。
+   越过 .head 的一半就挂上，退回去就摘掉，和宿主侧的实现是同一件事。 */
+(function(){
+  var sc=document.getElementById('demo-handoff');
+  var slot=document.getElementById('demo-handoff-slot');
+  if(!sc||!slot)return;
+  var head=sc.querySelector('.head');
+  function upd(){
+    // 判据与宿主一致：标题块完全滚出视口才接管（不是「滚到一半」）
+    var passed = head ? head.getBoundingClientRect().bottom <= sc.getBoundingClientRect().top + 1 : sc.scrollTop > 40;
+    slot.classList.toggle('on', passed);
+  }
+  sc.addEventListener('scroll',upd,{passive:true});
+  /* 初始就停在「已滚过标题块」的位置：一进页面就能看到坞里的标题，
+     想看它退场就往上滚回顶部。 */
+  sc.scrollTop=head?Math.round(head.getBoundingClientRect().height + 16):60;
+  upd();
+})();
+/* 高度轴样片：两个画框都滚到底，最后一行才会正好停在「坞/画框底 + 14」的位置。
+   停在顶部只能看见内容被坞盖住，那正是旧值 50 的问题现场，不是现在要示意的状态。 */
+(function(){
+  document.querySelectorAll('.g-canvas .screen-scroll[data-bottom]').forEach(function(s){ s.scrollTop = s.scrollHeight; });
 })();
 </script>
 </body>

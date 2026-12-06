@@ -438,7 +438,7 @@ button::after{display:none;width:0;height:0;border:0}
   flex:0 0 auto;
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:8px;   /* 圆钮之间取 8（造件规则 §7 的「元素之间」档）；原 12 不在档内 */
 }
 /* T03-07 顶栏文字动作（v1.14 · 母本 .topbar-action，改名通用化）——
    纯文字动作位，放进 .topbar-actions。40 高踩可用性红线（造件规则 §5：40 不成档，属逐件手填，
@@ -596,7 +596,33 @@ button::after{display:none;width:0;height:0;border:0}
   backface-visibility:hidden;
 }
 .screen-scroll{width:100%;height:100%}
-.screen-body{max-width:var(--page-max);margin:0 auto;box-sizing:border-box;padding:0 14px calc(50px + env(safe-area-inset-bottom))}
+.screen-body{max-width:var(--page-max);margin:0 auto;box-sizing:border-box;padding:0 var(--page-pad) calc(var(--dock-h) + var(--page-pad) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
+/* 高度轴预设（T16-07）：顶/底栏到内容的间隔统一 = --page-pad（14）。
+   基态只写一种组合＝「有坞、无顶栏」，另两种用修饰类补齐，四种组合都能拼：
+     有坞 + 无顶栏（基态）：底 = 57 + 14 + 安全区
+     有坞 + 有顶栏（.has-topbar）：顶 = 72 + 14
+     无坞 + 无顶栏（.is-dockless）：底 = 14 + 安全区
+     无坞 + 有顶栏（.is-dockless.has-topbar）
+   基态取「有坞」而不是「无坞」是刻意的：旧值 50px 本身就是按有坞预留的，按无坞写会让
+   既有页面的底部预留从 50 掉到 14，内容被坞压住；反过来最多多留些白，不会出事故。 */
+.screen-body.has-topbar{padding-top:calc(var(--topbar-h) + var(--page-pad))}
+.screen-body.is-dockless{padding-bottom:calc(var(--page-pad) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
+
+/* ===== T04-10 平铺式导航栈四件（v1.29 · .panes / .pane / .pane-scroll / .pane-body）=====
+   这不是「把一页摊成左右」，而是导航栈的并排呈现：左栏＝栈根（导航列表，坞里是 tab），
+   右栏＝栈顶（详情，坞里是返回 + 标题槽 + 动作组）。两个坞不一样是角色不同。
+   资产不判断「该不该并排、该放几个 pane」—— 那是栈深问题，归应用；资产只在 ≥--two-col-min
+   时把并排的形状备好（.panes/.pane/.pane-scroll/.bnav.is-pane 同门，.pane-body 在门外的基态）。
+   四件与单栏三件一一对应：.pane↔.screen、.pane-scroll↔.screen-scroll、.pane-body↔.screen-body。
+   差别只有一处定位通道：.screen 是视口级 fixed，.pane 是「容器内」relative ——
+   一屏里并排两栏必须各自在栏内滚动，不能再抓视口。
+   .pane-body 的 padding/max-width/box-sizing 与 .screen-body 逐值同源（改动任一侧，
+   任一侧改动都会被逐值对账抓到），所以坞/顶栏的预留口径在两套骨架里天然一致。 */
+.pane-body{max-width:var(--page-max);margin:0 auto;box-sizing:border-box;padding:0 var(--page-pad) calc(var(--dock-h) + var(--page-pad) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
+/* 两个修饰类在栏内同样成立：带顶栏的栏、无坞形态的栏都是真实存在的形态，
+   缺了它们宿主只能自己算 padding，口径立刻分叉。值与 .screen-body 那两档逐字相同。 */
+.pane-body.has-topbar{padding-top:calc(var(--topbar-h) + var(--page-pad))}
+.pane-body.is-dockless{padding-bottom:calc(var(--page-pad) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
 
 /* ===== T08 站名加粗 / 汇总行 — index:736-752 ===== */
 .lastStationDetail {
@@ -1581,9 +1607,61 @@ button::after{display:none;width:0;height:0;border:0}
   border-radius:var(--radius-pill);background:var(--fill);color:var(--text-2);font-size:var(--fs-micro-11);white-space:nowrap}
 .tag.brand{background:var(--brand-tint);color:var(--brand-ink);font-weight:650}
 
+/* ===== T16-05c 双栏档门（v1.29 · 媒体查询只认字面量）=====
+   资产里唯一的 min-width 档就是这一档，也就是双栏档门：字面量 1180 与 --two-col-min 同值，
+   由自检把三处绑死 —— 媒体字面量 ≡ --two-col-min ≡ 358 + 14 + --page-max + 28。
+   改动其中任何一项却忘了同步这里 → 红。
+   为什么不是 780：780 是「内容区顶满」的宽度（--page-max 已含左右各 14，border-box 语义，
+   故不是 808 —— 808 是早前误按 content-box 算出来的值），它只说明正文排得下，不说明两个
+   页面并得开；档门量的是后者。挂不挂类仍由宿主决定，大屏形态（双栏 .pane / 栏内坞
+   .bnav.is-pane / 标题接力 .head .t-slot）靠宿主声明类挂接。 */
+@media(min-width:1180px){
+  /* T04-10 平铺式导航栈（平板双栏）：小屏是逐级 push 的前后页，大屏把「栈根（导航列表）」与
+     「栈顶（详情）」并排成两栏 —— 不是把同一页的上下内容摊成左右。左栏＝栈根，坞里是 tab；
+     右栏＝栈顶，坞里是「返回 + 标题槽 + 分享/更多」。两个坞长得不一样是角色不同，不是位置不同。
+     档门用 --two-col-min（1180），因为它要装下两个完整页面：栈根栏最小 358 + gap 14 + 详情列 780
+     + 左右内距 28。1180 以下整组不生效（.panes 不是 flex、.pane 不是 flex 栏）—— 注意这「不是」
+     「退回 push 导航」：资产不会替你切页，它只是什么都不做。此时若还留着两个 .pane，得到的是
+     两个页面竖向堆叠（各带 --dock-h + 14 = 71 的底内距）+ 两个坞都回归 position:fixed 在底部
+     重叠 + 滚动落回文档级 —— 属错误用法。窄档只渲染当前那一个 pane 时版式同单栏 .screen，
+     但滚动落在文档级（.pane 的定高只在档内成立），要内部滚动与接力监听就改挂 .screen。
+     ⚠ 两件事分开：档门 1180 只回答「排不排得开」（宿主不用自己算宽），「放几个 pane」是导航栈深
+        的问题、CSS 无从得知，只能宿主决定。
+     ⚠ 资产不判断「现在该不该排双栏」：栈深 0（只有根页）时，宿主可以走单栏 `.screen`，
+        也可以照排双栏（邮件类应用常常始终并置「列表 + 阅读」）—— 这是应用的产品判断，两种都不拦。
+     宽度契约写在资产里（宿主只挂类，不要写 inline）：行自带左右 14（--page-pad，border-box）与 gap 14；
+     左栏（栈根）是 `.pane` 基值 flex:1 1 auto + min-width:358；栈顶详情挂 `.is-detail`，
+     走完整内容列（flex:0 0 var(--page-max)=780，已含它自己的 14），并用 max-width 兜底
+     （100% - 栈根栏最小 358 - 行内 gap）——宿主把 .panes 放进比视口更窄的容器时，详情列收窄而不是溢出。 */
+  /* ⚠ 宿主要给 .panes 一个定高容器：它的 height:100% 吃父级，不给就走文档级滚动、
+     .pane-scroll 不形成滚动区（实测不定高时 .pane 高＝内容高、整页滚、两坞都贴视口底）。
+     .screen 是 fixed 四向、自带定高，宿主从来不用管这件事——这个不对称只属于 .panes。 */
+  .panes{display:flex;gap:var(--page-pad);height:100%;min-height:0;box-sizing:border-box;padding:0 var(--page-pad)}
+  .pane{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-width:358px;min-height:0}
+  /* 栈顶详情：定宽内容列。max-width 把「栈根栏最小 358 + gap」先扣掉，兜的是「宿主把 .panes
+     塞进比视口更窄的容器」（如画框、分屏），不是窄视口 —— 窄视口整组本来就不生效，详情列收窄
+     而不是溢出；它不承担「窄双栏」形态。 */
+  .pane.is-detail{flex:0 0 var(--page-max);max-width:calc(100% - 358px - var(--page-pad));min-width:0}
+  /* 只给尺寸，滚动交给宿主（照 .screen-scroll 的规矩补 overflow-y:auto）。
+     height:100% 依赖 .pane 在档内的定高；档外 .pane 无定高，这里会退成 auto —— 又一条
+     「窄档留着两个 pane 就是长页面」的来由。 */
+  .pane-scroll{width:100%;height:100%;min-height:0}
+  /* T04-11 坞·栏内档：坞进栏后就地贴栏底，不再抓视口。
+     只加不改 —— 基态 .bnav 仍是 fixed（手机单栏页一行不用改），这里只是把同一副坞
+     在「栏内」这个语境下换一条定位通道。absolute 依赖 .pane 的 relative（同在本档）。 */
+  .bnav.is-pane{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
+}
+
 /* ===== T17-13 底部导航（fixed 骨架 + 成文图标规范：24×24 栅格、1.8 描边、圆头圆角、
-   mask+currentColor 零色值、绘制 24px 防 16px 细节糊、四枚统一描边避免视觉重量不均）===== */
-.bnav{position:fixed;z-index:20;left:50%;right:auto;bottom:0;width:100%;max-width:560px;transform:translateX(-50%);display:flex;background:var(--topbar-bg);border-top:1px solid var(--topbar-bd);padding-bottom:max(env(safe-area-inset-bottom),var(--nav-bar-height,0px))}
+   mask+currentColor 零色值、绘制 24px 防 16px 细节糊、四枚统一描边避免视觉重量不均）=====
+   宽度：与内容区同取 --page-max（T16-05）。原值 560 是母本 app.css:183-190 的逐字照抄，
+   手机上看不出差别，宽屏上会与 780 的内容左右错开，故改为同宽 —— 属规范处置，不是照抄值。
+   高度：由坞自己声明 min-height:56，不靠最高子项撑。坞里只有格子时 56 由格子给，
+   一旦换成 42 圆钮 + 标题槽（无 tab 形态），子项都不到 56，坞就会塌到 52 左右 ——
+   而这一形态要求「恒高占位、只改透明度」，高度一跳就不成立了。
+   56 与 .bnav .cell 的 min-height 同值（母本值，别改一处忘一处；格子那处保留字面量，
+   因为另一产品对账要按字面核它）。 */
+.bnav{position:fixed;z-index:var(--z-dock);left:50%;right:auto;bottom:0;width:100%;max-width:var(--page-max);min-height:56px;transform:translateX(-50%);display:flex;background:var(--topbar-bg);border-top:1px solid var(--topbar-bd);padding-bottom:max(env(safe-area-inset-bottom),var(--nav-bar-height,0px))}
 /* 按压带（.press-flat 换的 --press 底）四角同取 14px，与控件圆角同一档；
    半径挂在格子基态而不是靠 .bnav{overflow:hidden} 裁——裁掉会把「圆角不对」变成「看不见」 */
 .bnav .cell{flex:1 1 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:var(--fs-micro-11);font-weight:650;color:var(--text-3);border-radius:var(--radius-ctrl);transition:color .16s var(--ease-press)}
@@ -1593,6 +1671,37 @@ button::after{display:none;width:0;height:0;border:0}
   mask-position:center;mask-size:contain;mask-repeat:no-repeat}
 .bn-ico.home{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3Cpath d='M10.2 21.2 V16.4 A1.8 1.8 0 0 1 13.8 16.4 V21.2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3Cpath d='M10.2 21.2 V16.4 A1.8 1.8 0 0 1 13.8 16.4 V21.2'/%3E%3C/svg%3E")}
 .bn-ico.search{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.7' cy='10.7' r='6.7'/%3E%3Cpath d='M15.7 15.7 L20.5 20.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.7' cy='10.7' r='6.7'/%3E%3Cpath d='M15.7 15.7 L20.5 20.5'/%3E%3C/svg%3E")}
+
+/* ===== T04-11 坞·动作组合（.bnav.has-acts / .bn-acts / 圆钮用 .icon-btn）— v1.29 · 宿主新增件 =====
+   坞里挂「已存在的圆钮」：42 圆钮就是 .icon-btn（T06-13：1px 描边 + 卡片底 + 50% 圆），
+   本件不再另造一套按钮外观——动作组合只负责摆位，不负责长什么样。
+   两种摆法都由 .has-acts 统一：左端一枚（返回）、右端一组（分享/更多）。
+   几何：圆钮 42，坞内容盒 56 → 上下各 7（56−42）/2，不写死 7 而是靠 align-items:center
+   算出来，免得坞高与钮径改动后出现两处不同步；组内间距 8；两端各贴边 14（= --page-pad）。
+   坞里已有 .cell（flex:1 1 0）吃剩余宽，动作组不伸缩，所以格子被压缩而不是被挤出。 */
+.bnav.has-acts{align-items:center}
+.bnav.has-acts > .icon-btn:first-child{margin-left:var(--page-pad)}
+.bnav .bn-acts{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding-right:var(--page-pad)}
+
+/* ===== T04-12 标题接力（.head / .bnav .t-slot）— v1.29 · 宿主新增件 =====
+   场景：内容区顶部有一块标题（.head，随滚动滚走）；滚过它之后，坞里把同一份文案接过来。
+   两处同档（都是 27）：接管是「同一块标题换了容器」，不是缩小一号另起一块 ——
+   27 在内容区是页面主标，在坞里正好压得住 56 的高度，所以过渡时字号不跳、只有位置在动。
+   （21 档是双栏左栏的列表标题，见 .col-head 一类的用法，不用于详情主标。）
+   恒定高的关键：坞内槽始终在流里（只切 opacity，不用 display / height），
+   两行恒为单行（nowrap + 省略号），所以坞高永远 57，切换时不跳。
+   高度算式：标题 27×1.12 = 30.24 ＋ 间距 5 ＋ 副标 12×1.35 = 16.2 → 51.44 ≤ 56（内容盒）。
+   接管态 = `.on`（与 `.cell.on` 同一套命名）。挂/摘由宿主的滚动监听决定，
+   资产只负责「挂上就淡入、摘掉就淡出」，不自己判断滚动位置。 */
+.head{padding:16px 0 12px}
+.head .t{font-size:var(--fs-hero-27);font-weight:800;line-height:1.12;color:var(--text)}
+.head .s{margin-top:5px;font-size:var(--fs-small-12);line-height:1.35;color:var(--text-2)}
+/* 列表栏的标题小一档（双栏左栏「查询结果」这类）：21 档归列表，不归详情主标 */
+.head.is-list .t{font-size:var(--fs-title-21);font-weight:850;line-height:1.25}
+.bnav .t-slot{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity var(--dur-fade) var(--ease-press);pointer-events:none}
+.bnav .t-slot.on{opacity:1}
+.bnav .t-slot .t{font-size:var(--fs-hero-27);font-weight:800;line-height:1.12;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bnav .t-slot .s{margin-top:5px;font-size:var(--fs-small-12);line-height:1.35;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== T17-14 文件详情头（封面 + 名称 + 元信息；无底三列 facts 变体改名 facts-plain 防 T08-11 撞名）===== */
 .detail-top{display:flex;gap:12px}
