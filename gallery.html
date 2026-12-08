@@ -105,6 +105,22 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Micros
 /* 演示域内的坞：资产基态是视口 fixed，缩进画框里要改成贴着画框底（与 .is-pane 同一效果） */
 .demo-viewport .bnav{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
 .demo-viewport .sheet-mask,.demo-viewport .dtp-mask,.demo-viewport .snp-mask,.demo-viewport .nb-sheet-mask,.demo-viewport .sd-mask{position:absolute}
+/* 样片舞台模拟手机档。窗宽 ≥780 时资产的大屏弹层档会整页点火，这里逐族压回基态。
+   与资产的 @media(min-width:780px) 是一对镜像：媒体块里加一个新族，这里必须跟着加
+   （T10-08/09 的镜像断言专门扫这一条，漏一处就红）。
+   .ig-panel 单独一行：它的 86vh 是自有上限档，写 max-height:none 会把它抬到满高。 */
+.demo-viewport .sheet-mask,.demo-viewport .dtp-mask,.demo-viewport .nb-sheet-mask,.demo-viewport .sd-mask,.demo-viewport .ig-mask{
+  align-items:flex-end;justify-content:flex-start;padding:0}
+.demo-viewport .snp-mask{align-items:flex-end;justify-content:center;padding:0}
+.demo-viewport .sheet-panel,.demo-viewport .dtp-panel,.demo-viewport .nb-sheet-panel,.demo-viewport .sd-panel{
+  max-width:none;border-radius:var(--radius-card) var(--radius-card) 0 0;box-shadow:var(--shadow-sheet)}
+.demo-viewport .ig-panel{max-width:none;border-radius:var(--radius-card) var(--radius-card) 0 0;box-shadow:var(--shadow-sheet)}
+.demo-viewport .snp-panel{max-width:none;margin-bottom:calc(16px + env(safe-area-inset-bottom))}
+/* 大屏样片舞台：本舞台不做降级，让资产的媒体块自然生效。
+   舞台高度要吃得下 78vh 的面板，矮了会被 overflow:hidden 裁掉。 */
+.demo-wide{position:relative;height:78vh;min-height:420px;overflow:hidden;background:var(--bg);border-radius:8px;border:1px solid var(--border-weak)}
+.demo-wide .sheet-mask,.demo-wide .dtp-mask,.demo-wide .snp-mask{position:absolute}
+.demo-wide .bnav{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
 .demo-mask{position:absolute;inset:0;z-index:20}
 .g-panel-ctx{background:var(--card);border-radius:16px;padding:4px}
 .g-hint{margin:10px 2px 0;font-size:var(--fs-micro-11);color:var(--text-3);line-height:1.6}
@@ -910,6 +926,84 @@ button{cursor:pointer;pointer-events:auto}
           <div class="nb-empty" style="position:static">站表为空：有面板、没列表时的兜底文案（同 --card 面）。</div>
         </div>
       </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= G10b/T10 弹层 · 大屏落点（v1.30） ================= -->
+<section class="g-sec" id="s-t10-wide">
+  <h2><span class="g-secid">T10</span> 弹层 · 大屏落点（≥780）</h2>
+  <p class="g-note">弹层挂在视口上（<code>position:fixed</code>），落点无法用 <code>max-width</code> 表达，只能按视口宽分档。分两类：<strong>内容型</strong>（列表与卡片）跟内容列 780，成为顶栏、底栏之后的第三条同宽线；<strong>表单型</strong>（7 列日历 / 一段短正文）封到 <code>--dialog-max</code> 358，不跟内容列。遮罩改为居中 + 左右留边 24，面板四角 24、投影由「向上」改「向下」；78vh 定高与全部进/退场动效一律沿用，基态一行不动。</p>
+  <div class="g-grid">
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-08 / T10-09</span></summary><span class="g-cls">.sheet-mask .sheet-panel .dtp-mask .dtp-panel .snp-mask .snp-panel .bnav .menu-layer .menu</span><span class="g-src">自建：v1.30 大屏落点（媒体块 @media(min-width:780px)）</span></details></figcaption>
+      <div class="g-stage bg-page" style="display:grid;gap:14px">
+
+        <p class="g-cap">① 内容型半屏（.sheet-panel）：780 宽、离边 24 居中、四角 24、投影向下</p>
+        <div class="demo-wide">
+          <div style="padding:14px;color:var(--text-2);font-size:12px">页面内容（演示遮罩之下）</div>
+          <div class="sheet-mask" style="animation:none">
+            <div class="sheet-panel" style="animation:none">
+              <div class="sheet-head"><text class="sheet-title">选择出发站</text><view class="sheet-close"><view class="glyph glyph-close"></view></view></div>
+              <div class="station-picker-list">
+                <div class="station-picker-item"><div class="station-picker-title-row"><text class="station-picker-name">体育西路</text><text class="station-picker-mark mark-tone-blue">换乘枢纽 · APM</text></div><text class="station-picker-meta">3号线 · 1号线</text><text class="station-picker-translation">Tiyu Xilu</text></div>
+                <div class="station-picker-item"><div class="station-picker-title-row"><text class="station-picker-name">竹料</text><text class="station-picker-mark mark-tone-red">停运维护中</text></div><text class="station-picker-meta">14号线</text></div>
+                <div class="station-picker-item"><div class="station-picker-title-row"><text class="station-picker-name">广州塔</text><text class="station-picker-mark mark-tone-green">有轨衔接</text></div><text class="station-picker-meta">3号线 · APM · 海珠有轨</text></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="g-cap">② 表单型·日期选择器（.dtp-panel）：358 宽居中，日历每列回到 46.6</p>
+        <div class="demo-wide" style="height:70vh;min-height:420px">
+          <div style="padding:14px;color:var(--text-2);font-size:12px">页面内容</div>
+          <div class="dtp-mask" style="animation:none">
+            <div class="dtp-panel" style="animation:none">
+              <div class="dtp-head"><text class="dtp-title">选择出发时间</text></div>
+              <div class="dtp-month"><view class="dtp-nav">‹</view><text class="dtp-month-label">2026年12月</text><view class="dtp-nav">›</view></div>
+              <div class="dtp-week"><text class="dtp-week-cell">日</text><text class="dtp-week-cell">一</text><text class="dtp-week-cell">二</text><text class="dtp-week-cell">三</text><text class="dtp-week-cell">四</text><text class="dtp-week-cell">五</text><text class="dtp-week-cell">六</text></div>
+              <div class="dtp-grid">
+                <div class="dtp-cell is-out"><view class="dtp-cell-inner">29</view></div><div class="dtp-cell is-out"><view class="dtp-cell-inner">30</view></div><div class="dtp-cell"><view class="dtp-cell-inner">1</view></div><div class="dtp-cell"><view class="dtp-cell-inner">2</view></div><div class="dtp-cell"><view class="dtp-cell-inner">3</view></div><div class="dtp-cell"><view class="dtp-cell-inner">4</view></div><div class="dtp-cell"><view class="dtp-cell-inner">5</view></div>
+                <div class="dtp-cell"><view class="dtp-cell-inner">6</view></div><div class="dtp-cell is-today"><view class="dtp-cell-inner">7</view></div><div class="dtp-cell"><view class="dtp-cell-inner">8</view></div><div class="dtp-cell is-selected"><view class="dtp-cell-inner">9</view></div><div class="dtp-cell"><view class="dtp-cell-inner">10</view></div><div class="dtp-cell"><view class="dtp-cell-inner">11</view></div><div class="dtp-cell"><view class="dtp-cell-inner">12</view></div>
+              </div>
+              <div class="dtp-actions"><button class="dtp-btn is-cancel">取消</button><button class="dtp-btn is-confirm">确定</button></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="g-cap">③ 表单型·悬浮对话框（.snp-panel）：358 宽、垂直居中、与安全区脱钩</p>
+        <div class="demo-wide" style="height:46vh;min-height:320px">
+          <div style="padding:14px;color:var(--text-2);font-size:12px">页面内容</div>
+          <div class="snp-mask" style="animation:none">
+            <div class="snp-panel" style="animation:none">
+              <div class="snp-head"><text class="snp-title">清空已存路线？</text></div>
+              <div class="snp-body">已存的 6 条路线会一起删除，删除后无法恢复。</div>
+              <div class="snp-actions"><button class="snp-btn">取消</button><button class="snp-btn">清空</button></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="g-cap">④ 坞内菜单：触发器进坞后，锚点上翻到坞上缘、右缘与动作钮对齐（几何不动，锚点归宿主）</p>
+        <div class="demo-wide" style="height:52vh;min-height:360px">
+          <div style="padding:14px;color:var(--text-2);font-size:12px">页面内容</div>
+          <div class="menu-layer" style="position:absolute;inset:0;z-index:auto">
+            <div class="menu" role="menu" aria-label="坞内菜单" style="--menu-bottom:calc(var(--dock-h) + 6px);--menu-right:max(var(--page-pad),calc((100% - var(--page-max)) / 2 + var(--page-pad)));--menu-origin:bottom right;--menu-w:240px;animation:none">
+              <div class="menu-group-label">当前详情</div>
+              <button class="menu-item" role="menuitem"><span class="menu-text">分享方案</span></button>
+              <button class="menu-item" role="menuitem"><span class="menu-text">导出时刻表</span></button>
+              <div class="menu-sep"></div>
+              <button class="menu-item is-danger" role="menuitem">清空已存路线</button>
+            </div>
+          </div>
+          <div class="bnav has-acts">
+            <button class="icon-btn" aria-label="返回"><i class="glyph glyph-back"></i></button>
+            <div class="cell on"><i class="bn-ico home"></i>首页</div>
+            <div class="cell"><i class="bn-ico search"></i>查询</div>
+            <div class="bn-acts"><button class="icon-btn menu-trigger is-open" aria-label="更多操作"><i class="glyph glyph-more-disc"></i></button></div>
+          </div>
+        </div>
+
+      </div>
+      <p class="g-hint"><strong>本样片需 ≥828px 窗宽才成立；媒体查询看视口，给元素设宽无效。</strong>样片舞台不做降级（降级只挂在 <code>.demo-viewport</code> 那套手机档舞台上），所以窗宽不足 780 时这里会退回贴底的手机形态 —— 那不是走样，是这一档没点火。半屏 78vh 与全部动效保持原样，大屏上列表下面的留白属预期。</p>
     </figure>
   </div>
 </section>

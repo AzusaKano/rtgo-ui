@@ -287,6 +287,7 @@ body {
   --bp-narrow: 430px;                          /* 窄屏断点（≤430px 专项覆盖） */
   --dock-h: 57px;                              /* 底部导航坞可见高（56 内容盒 + 1px 上边框；.bnav 是 content-box） */
   --topbar-h: 72px;                            /* 顶栏高（.ios-fixed-topbar 的 height，不含状态栏） */
+  --dialog-max: 358px;                         /* 表单型弹层宽度上限（日期时间选择器 / 悬浮对话框）；= 手机档 calc(100% - 32px) 在 390 视口下的实测宽 */
 
   /* z-index 档 */
   --z-node: 2;                                 /* 轴节点 */
@@ -1954,6 +1955,30 @@ button::after{display:none;width:0;height:0;border:0}
      只加不改 —— 基态 .bnav 仍是 fixed（手机单栏页一行不用改），这里只是把同一副坞
      在「栏内」这个语境下换一条定位通道。absolute 依赖 .pane 的 relative（同在本档）。 */
   .bnav.is-pane{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
+}
+
+/* ===== T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档）=====
+   780 = --page-max = 内容区顶满的宽度，也是「圆钮进坞」的形态门。
+   弹层挂在视口上（position:fixed），落点无法用 max-width 表达，只能按视口宽分档；
+   内容区仍不设媒体档（内容宽由 .app / .screen-body 的上限表达）。
+   只加不改：所有声明只在本档生效，基态一行不动。
+   分两类：内容型（列表与卡片）跟内容列 780；表单型（7 列网格 / 一段短正文）封到 --dialog-max 358。
+   日期选择器的 .dtp-grid/.dtp-week 是 repeat(7,1fr)，面板多宽列就多宽 ——
+   只封 780 时每列 107，仍然失效；.dtp-unit-a/b 的百分比定位也会被推离刻度。 */
+@media(min-width:780px){
+  /* 遮罩：一律居中 + 左右留边。24 是自建取值（造件规则 §8 登记）。 */
+  .sheet-mask,.station-picker-mask,.dtp-mask,.nb-sheet-mask,.sd-mask,.ig-mask,.snp-mask{
+    align-items:center;justify-content:center;padding:0 24px}
+  /* 内容型：与内容列同宽，四角 24，投影由「向上」改「向下」 */
+  .sheet-panel,.station-picker-panel,.nb-sheet-panel,.sd-panel{
+    max-width:var(--page-max);max-height:100%;
+    border-radius:var(--radius-card);box-shadow:var(--shadow-menu)}
+  /* 指南是 86vh 上限档，不改高度，只改宽与角 */
+  .ig-panel{max-width:var(--page-max);border-radius:var(--radius-card);box-shadow:var(--shadow-menu)}
+  /* 表单型：与手机档同宽，不跟内容列 */
+  .dtp-panel{max-width:var(--dialog-max);max-height:100%;
+    border-radius:var(--radius-card);box-shadow:var(--shadow-menu)}
+  .snp-panel{max-width:var(--dialog-max);margin-bottom:0}
 }
 
 /* ===== T17-13 底部导航（fixed 骨架 + 成文图标规范：24×24 栅格、1.8 描边、圆头圆角、

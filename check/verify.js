@@ -742,8 +742,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
 /* ========== 4c-1) T16-05c 大屏阈值：媒体查询字面量 ≡ --page-max；.app/.screen-body 必须 border-box ========== */
 (function wideThreshold() {
-  // 媒体查询不吃 var()，阈值只能写字面量；这里把「媒体查询里的 780」与「--page-max」绑死，
-  // 改 --page-max 忘了同步媒体查询 → 红。min-width 专项匹配，不误抓 430/340 两个 max-width 档。
+  // 媒体查询不吃 var()，阈值只能写字面量；这里把「媒体查询里的 1180」与「--two-col-min」绑死，
+  // 改 --two-col-min 忘了同步媒体查询 → 红。min-width 专项匹配，不误抓 430/340 两个 max-width 档。
+  // ⚠ 780 那一档不在这里：它管的是弹层这类视口级表面，与 --page-max 绑死，由 T10-08a 看守。
   const pmRaw = rtgoTokenMap.get('--page-max');
   const pmN = pmRaw ? (String(pmRaw).match(/(\d+)/) || [])[1] : null;
   const allMq = [...stripComments(rtgoText).replace(/\s+/g, '').matchAll(/@media\(min-width:(\d+)px\)/g)].map(m => m[1]);
@@ -919,6 +920,120 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '--fs-hero-27 / --fs-hero-27', (headTok ? '27' : headFS) + ' / ' + (slotTok ? '27' : fsT),
     headTok && slotTok ? '通过' : '不通过',
     '21 档归双栏左栏的列表标题，不用于详情主标');
+})();
+
+/* ========== 4c-1g) T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档） ==========
+   弹层是 position:fixed，落点在视口上，只能按视口宽分档；findDecl 只读顶层规则
+   （见本文件 127 行 rulesOf），所以这一组全部自己从媒体块里取，照 T04-10b 的写法。
+   守的是协议与家族覆盖：宽度引哪枚令牌、圆角投影是否换向、基态是否原样、样片舞台有没有降级；
+   投影浓度、留边 24 的疏密这类观感值不写断言。 */
+(function sheetLanding() {
+  const wide780 = rtgo.css.media.filter(m => /min-width:\s*780px/.test(m.cond)).flatMap(m => m.rules);
+  const pick = (sel, prop) => {
+    const hit = wide780.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
+    return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
+  };
+  const isVar = (v, name) => String(v || '').includes('var(' + name + ')');
+
+  // ① 档门：780 这个字面量必须与 --page-max 恒等。媒体查询吃不到 var()，
+  //    改 --page-max 忘了同步这里 → 红（双栏那条只钉 1180，管不到这一档）。
+  const pmN = (String(rtgoTokenMap.get('--page-max') || '').match(/(\d+)/) || [])[1];
+  const mqN = rtgo.css.media.map(m => (m.cond.match(/min-width:\s*(\d+)px/) || [])[1]).filter(Boolean);
+  row('T10-08a', '弹层落点档门 @media(min-width:Npx) 的字面量 ≡ --page-max（780 与内容区上限恒等，不是独立常量）',
+    '--page-max=' + (pmN || '缺') + 'px / 媒体档 = 同值',
+    '--page-max=' + (pmN || '缺') + 'px / 实测媒体档 ' + (mqN.join('/') || '缺'),
+    pmN != null && mqN.includes(pmN) ? '通过' : '不通过',
+    '内容区不设档（宽度由 .app 上限表达）；780 只作为视口级表面（弹层）的媒体档成立');
+
+  // ② 内容型五族：逐族三件套（宽跟内容列 + 四角 + 投影换向下）
+  const contentSels = ['.sheet-panel', '.station-picker-panel', '.nb-sheet-panel', '.sd-panel', '.ig-panel'];
+  const contentBad = contentSels.filter(s =>
+    !isVar(pick(s, 'max-width'), '--page-max')
+    || !isVar(pick(s, 'border-radius'), '--radius-card')
+    || !isVar(pick(s, 'box-shadow'), '--shadow-menu'));
+  row('T10-08b', '内容型五族逐族：max-width 吃 --page-max + 四角 --radius-card + 投影换 --shadow-menu（向下）',
+    contentSels.join(' / ') + ' 各 3 条',
+    contentBad.length ? '缺 ' + contentBad.join(',') : '五族齐',
+    contentBad.length ? '不通过' : '通过',
+    '漏一族就是那一族的半屏在大屏上仍贴着屏幕边、仍向上投影');
+
+  // ③ 遮罩七选择器：居中 + 左右留边 24（24 是自建取值，造件规则 §8 登记）
+  const maskSels = ['.sheet-mask', '.station-picker-mask', '.dtp-mask', '.nb-sheet-mask', '.sd-mask', '.ig-mask', '.snp-mask'];
+  const maskBad = maskSels.filter(s =>
+    norm(pick(s, 'align-items') || '') !== 'center'
+    || norm(pick(s, 'justify-content') || '') !== 'center'
+    || norm(pick(s, 'padding') || '') !== norm('0 24px'));
+  row('T10-08c', '遮罩七选择器（含壳别名）：align/justify 居中 + 左右留边 24',
+    maskSels.join(' / ') + ' 各 3 条',
+    maskBad.length ? '缺 ' + maskBad.join(',') : '七个齐',
+    maskBad.length ? '不通过' : '通过',
+    '留边写在遮罩上：面板用 max-width 顶到内容列时，24 由这里吃掉，不靠面板自己收');
+
+  // ④ 表单型两枚：宽封到 --dialog-max，不跟内容列
+  const formSels = ['.dtp-panel', '.snp-panel'];
+  const formBad = formSels.filter(s => !isVar(pick(s, 'max-width'), '--dialog-max'));
+  row('T10-09a', '表单型（日期选择器 / 悬浮对话框）宽封到 --dialog-max，不跟内容列 780',
+    formSels.join(' / ') + ' max-width:var(--dialog-max)',
+    formBad.length ? '缺 ' + formBad.join(',') : '两枚齐',
+    formBad.length ? '不通过' : '通过',
+    '日期选择器的 7 列是 repeat(7,1fr)：只封 780 时每列 107，仍然失效');
+
+  // ⑤ 表单型附带：对话框与安全区脱钩（margin-bottom:0）、日期选择器仍要换角换投影
+  const snpMb = pick('.snp-panel', 'margin-bottom');
+  const dtpOk = isVar(pick('.dtp-panel', 'border-radius'), '--radius-card')
+    && isVar(pick('.dtp-panel', 'box-shadow'), '--shadow-menu')
+    && norm(pick('.dtp-panel', 'max-height') || '') === '100%';
+  row('T10-09b', '表单型附带：snp 贴底边距归零（margin-bottom:0）+ dtp 四角/向下投影/max-height 兜底',
+    '0 / --radius-card / --shadow-menu / 100%',
+    (snpMb == null ? '缺' : snpMb) + ' / ' + (dtpOk ? '三件齐' : '缺'),
+    norm(snpMb || '') === '0' && dtpOk ? '通过' : '不通过',
+    'snp 的 margin-bottom 与 snp-panel-in/out 的位移表达式是一对，只在档内归零，关键帧不动');
+
+  // ⑥ 基态未动：三条（现网宿主依赖基态，只加不改）
+  const baseH = findDecl(rtgo, 'css', '.sheet-panel', 'height', 'last');
+  const baseW = findDecl(rtgo, 'css', '.snp-panel', 'width', 'last');
+  const baseDtpMax = findDecl(rtgo, 'css', '.dtp-panel', 'max-width', 'last');
+  row('T10-09c', '基态未动：.sheet-panel 仍 height:78vh、.snp-panel 仍 calc(100% - 32px)、.dtp-panel 顶层无 max-width',
+    '78vh / calc(100% - 32px) / 缺',
+    (baseH || '缺') + ' / ' + (baseW || '缺') + ' / ' + (baseDtpMax == null ? '缺' : baseDtpMax),
+    norm(baseH || '') === '78vh' && norm(baseW || '') === 'calc(100%-32px)' && baseDtpMax == null ? '通过' : '不通过',
+    '改动写进媒体块之外就是动了手机档 —— 现网宿主（百合会 uni 版）会跟着变');
+
+  // ⑦ 六条口径：档内不写 height / width / z-index，指南不给 max-height，不新增状态类
+  const noHeight = !pick('.sheet-panel', 'height') && !pick('.dtp-panel', 'height') && !pick('.snp-panel', 'height');
+  const noWidth = !pick('.snp-panel', 'width');
+  const noZ = !maskSels.concat(contentSels, formSels).some(s => pick(s, 'z-index') != null);
+  const igNoMaxH = !pick('.ig-panel', 'max-height');
+  const stateSel = wide780.filter(r => /\.is-[a-z-]/.test(r.sel));
+  const bad7 = [noHeight ? '' : 'height', noWidth ? '' : '.snp-panel width', noZ ? '' : 'z-index',
+    igNoMaxH ? '' : '.ig-panel max-height', stateSel.length ? stateSel.map(r => r.sel).join(',') : ''].filter(Boolean);
+  row('T10-09d', '六条口径：档内不写 height / .snp-panel 不写 width / 不碰 z-index / 指南不给 max-height / 无新状态类',
+    '全部成立', bad7.length ? '越界 ' + bad7.join(' / ') : '全部成立',
+    bad7.length ? '不通过' : '通过',
+    'ig-panel 的 86vh 是自有上限档，写成 100% 会把它抬到满高；状态类由宿主负责，资产不加');
+
+  // ⑧ 令牌 T16-08 在位：声明为 358，且被两个表单型面板引用（改值 360 → 红）
+  const dlgTok = rtgoTokenMap.get('--dialog-max');
+  const dlgRef = formSels.filter(s => isVar(pick(s, 'max-width'), '--dialog-max'));
+  row('T16-08', '--dialog-max 声明为 358px 且被 .dtp-panel / .snp-panel 的媒体块引用',
+    '358px / 2 处引用',
+    (dlgTok || '缺') + ' / ' + dlgRef.length + ' 处引用',
+    norm(dlgTok || '') === '358px' && dlgRef.length === 2 ? '通过' : '不通过',
+    '这枚值是从手机档 calc(100% - 32px) 在 390 视口下的实测宽归纳的，不是设计稿给的');
+
+  // ⑨ 降级块与媒体块是一对镜像：档内出现的每个族，gallery 的手机档舞台都要压回基态
+  const canon = { 'station-picker-mask': 'sheet-mask', 'station-picker-panel': 'sheet-panel' };
+  const fam = new Set();
+  wide780.forEach(r => (r.sel.match(/\.([a-zA-Z_][\w-]*)/g) || []).forEach(c => {
+    const n = c.slice(1);
+    fam.add(canon[n] || n);
+  }));
+  const noDegrade = [...fam].filter(c => !new RegExp('\\.demo-viewport \\.' + c + '(?=[,{ ])').test(galleryText));
+  row('T10-08/09', 'gallery 手机档舞台的降级块覆盖媒体块里的每个族（加一族忘一处 → 样片静默走样）',
+    fam.size + ' 族 × 各有降级',
+    noDegrade.length ? '缺 ' + noDegrade.join(',') : fam.size + ' 族齐',
+    noDegrade.length ? '不通过' : '通过',
+    '样片舞台模拟手机档：窗宽 ≥780 时资产的大屏档会整页点火，必须逐族压回基态');
 })();
 
 /* ========== 4e) M4 主题档：theme-overrides.css 必须与令牌层逐值一致 ==========

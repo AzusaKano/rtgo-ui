@@ -248,6 +248,7 @@ body {
   --bp-narrow: 430px;                          /* 窄屏断点（≤430px 专项覆盖） */
   --dock-h: 57px;                              /* 底部导航坞可见高（56 内容盒 + 1px 上边框；.bnav 是 content-box） */
   --topbar-h: 72px;                            /* 顶栏高（.ios-fixed-topbar 的 height，不含状态栏） */
+  --dialog-max: 358px;                         /* 表单型弹层宽度上限（日期时间选择器 / 悬浮对话框）；= 手机档 calc(100% - 32px) 在 390 视口下的实测宽 */
 
   /* z-index 档 */
   --z-node: 2;                                 /* 轴节点 */
