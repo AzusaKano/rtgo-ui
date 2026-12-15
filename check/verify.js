@@ -1228,6 +1228,77 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     pairOk && pairMaskOk && pairInGallery ? '通过' : '不通过',
     '成对件只查一个方向等于没查；两枚的盒与 stroke 必须同组');
 
+  /* T18-55/56（v1.31）是本族第一对「实心」件。上面那四条泛型断言查的是 stroke-width='2'，
+     对实心件一个字都查不到 —— 把实心改回描边，四条照样全过，而那正是 v1.31 否掉的方向。
+     所以这两枚单独查：双档（24 + 20 裸档）、fill、双前缀 mask、样片。 */
+  const solids = [
+    ['T18-55', 'glyph-play', 'width:24px;height:24px'],
+    ['T18-55', 'glyph-play-bare', 'width:20px;height:20px'],
+    ['T18-56', 'glyph-pause', 'width:24px;height:24px'],
+    ['T18-56', 'glyph-pause-bare', 'width:20px;height:20px'],
+  ];
+  solids.forEach(([id, cls, size]) => {
+    const b = blockOf(cls);
+    const okSize = b.includes(size);
+    const okFill = b.includes("fill='%23000'");
+    const wk = (b.match(/-webkit-mask-image:url\("data:image\/svg/g) || []).length;
+    const std = (b.match(/(?:^|[^-])mask-image:url\("data:image\/svg/g) || []).length;
+    const okGallery = galleryText.includes('.' + cls);
+    row(id, '实心图形件 .' + cls + '（尺寸 + fill + 双前缀 mask + 样片）', size + ' / fill / 各 1 条 / 有',
+      (okSize ? size : '缺') + ' / ' + (okFill ? 'fill' : '缺') + ' / ' + wk + ':' + std + ' / ' + (okGallery ? '有' : '缺'),
+      okSize && okFill && wk === 1 && std === 1 && okGallery ? '通过' : '不通过',
+      '实心件没有 stroke 可查：fill 在不在，就是「它还是不是实心」的唯一证据');
+  });
+  /* 这两处细节是「不扎手」的全部来源：play 去掉 3.2 圆角 join，三角尖就扎；
+     pause 少一条胶囊，就读成减号。两处都是静默改坏，肉眼第一眼看不出来。 */
+  const playBlk = blockOf('glyph-play');
+  const pauseBlk = blockOf('glyph-pause');
+  const joinOk = playBlk.includes("stroke-width='3.2'") && playBlk.includes("stroke-linejoin='round'");
+  const pauseBars = (pauseBlk.match(/rx='2\.2'/g) || []).length;
+  const pauseX = pauseBlk.includes("x='5.9'") && pauseBlk.includes("x='13.7'");
+  row('T18-55/56', '实心细节：play 的 3.2 圆角 join + pause 的两条胶囊（双前缀 mask × 2 = 4）', '3.2 圆角 / 4',
+    (joinOk ? '3.2 圆角' : '缺') + ' / ' + pauseBars,
+    joinOk && pauseBars === 4 && pauseX ? '通过' : '不通过',
+    'join 决定三角尖扎不扎手；胶囊少一条就从「暂停」读成「减号」');
+
+  /* T25 进度族（v1.31）：两件 + 三个状态钩子。这些值全是实测定下来的（条高、轨道色、弧长通道、两档尺寸），
+     改一个不会报错、只会在真机上看出来，所以逐条写死。 */
+  const t25 = [
+    ['T25-01', '.progress-line{', 'height:3px', '轨道高 3（细线但不发丝）'],
+    ['T25-01', '.progress-line{', 'background:var(--fill)', '轨道底色只认 --fill（--border-weak 深色档会消失）'],
+    ['T25-01', '.progress-line > i{', 'background:var(--brand)', '填充走品牌色，不写死色值'],
+    ['T25-02', '.progress-ring{', 'width:42px', '页级档 42'],
+    ['T25-02', '.progress-ring .ring-arc{', 'stroke-dasharray:var(--p,0) 100', '弧长只认 --p（pathLength=100）'],
+    ['T25-02', '.progress-ring.is-zero .ring-arc{', 'display:none', '0% 必须能只留轨道（圆头会画出圆点）'],
+    ['T25-02', '.progress-ring.is-sm{', 'width:26px', '行内档 26'],
+    ['T25-02', '.progress-ring.is-sm .ring-center{', 'width:15px', '中心按外径 0.57 取（26 配 15 盒）'],
+    ['T25-02', '.progress-ring.is-sm::before{', 'inset:-9px', '26 视觉 + 外扩 9 = 44 热区'],
+    ['T25-03', '.progress-act{', 'min-width:44px', '行内裸动作的热区仍然 44'],
+  ];
+  t25.forEach(([id, sel, need, why]) => {
+    const i = norm.indexOf(sel);
+    const blk = i < 0 ? '' : norm.slice(i, norm.indexOf('}', i) + 1);
+    const hit = blk.includes(need);
+    row(id, 'T25 件与钩子 ' + sel.trim() + ' 含 ' + need, need, hit ? need : (blk ? '缺' : '无此选择器'),
+      hit ? '通过' : '不通过', why);
+  });
+  const smEdge = norm.indexOf('.progress-ring.is-sm.is-edge');
+  row('T25-02', '环不带负外边距（方块右缘落在内容边即对齐）', '无 is-edge 规则',
+    smEdge < 0 ? '无' : '有',
+    smEdge < 0 ? '通过' : '不通过',
+    '环的方块就是视觉尺寸；再收一次会把环推到内容边之外，与文字右缘差 9');
+  const smBlk = (() => {
+    const i = norm.indexOf('.progress-ring.is-sm{');
+    return i < 0 ? '' : norm.slice(i, norm.indexOf('}', i) + 1);
+  })();
+  row('T25-02', '行内档不另设 stroke-width（弧宽靠 42 画布等比）', '不含 stroke-width',
+    smBlk ? (smBlk.includes('stroke-width') ? '含' : '不含') : '无此选择器',
+    (smBlk && !smBlk.includes('stroke-width')) ? '通过' : '不通过',
+    '两档弧宽同为外径的 7.1%；给 26 单写一个 px 值，等比关系就断了');
+  const t25Gallery = ['.progress-line', '.progress-ring', '.progress-act'].filter(c => galleryText.includes(c));
+  row('T25', '三件在 gallery 都有样片', '3 件', t25Gallery.length + ' 件',
+    t25Gallery.length === 3 ? '通过' : '不通过', '新件没有样片 = gallery 里没有对照');
+
   /* T18-15/16 是本族第一枚「同形两态」，泛型那四条（尺寸 + 双前缀 mask + 样片）对两态之间的
      关系一个字都不查：把选中态的 path 改一个点、或去掉那道描边，四条照样全过。
      而这两种改法都是静默的 —— 前者切换时心形走形，后者心形「缩一下」，肉眼很容易当成动画抖过去。 */

@@ -159,7 +159,7 @@ button{cursor:pointer;pointer-events:auto}
 
 <div class="g-hero">
   <h1>RTGo_slate — 移动端设计系统</h1>
-  <p>一套令牌驱动的移动端界面样式库（令牌 + 组件双层、浅/暗两档主题），按家族陈列 <b>102 张样片</b>；<span class="g-kbd">按压档</span>样片可按住体验（JS 复刻 hover-class 挂摘类语义，含从当前值折返）。
+  <p>一套令牌驱动的移动端界面样式库（令牌 + 组件双层、浅/暗两档主题），按家族陈列 <b>113 张样片</b>；<span class="g-kbd">按压档</span>样片可按住体验（JS 复刻 hover-class 挂摘类语义，含从当前值折返）。
   <b><a href="sample/" style="color:var(--brand)">打开体验页</a></b> 可玩完整交互样板；用法/变体/Do-Don't 见 <a href="docs/组件手册.md" style="color:var(--brand)">组件手册</a>。</p>
   <details class="g-meta g-hero-meta"><summary><span class="g-id">工程口径</span></summary>
     <p class="g-hero-detail">母本：微信小程序 <code>母本工程</code> → 通用 CSS。<b>全部数值 1:1 照抄</b>，件号表见 <code>件号表.md</code>，逐件断言见 <code>check/verify.js</code>；改观感只改令牌，不要改组件值。每个样片的件号/类名/出处默认折叠，顶栏「工程模式」一键展开。</p>
@@ -1750,6 +1750,26 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint">从左到右：粘贴 / 发送 / 附件 / 引用 / 举报 / 置顶 / 书签 / 通知 / 评论 / 提及 / 时间 / 成功 / 剪贴板。这一批是「内容与社区」层：发帖工具栏、长按菜单、通知与提及都会被用到。<br>几处刻意错开：粘贴是不带前景纸时的剪贴板（<code>.glyph-clipboard</code> 就是它的底座）—— 本件靠「右下叠一张压住板沿的纸」分家；发送是全库唯一的实心三角轮廓（回复 / 外链都是折线箭头）；附件是连续回环、环内还有一小段弧，没有箭头；引用是两只分离的方框 + 两条尾，对评论那只连续气泡；举报是尖底盾 + 感叹号，与 T18-22 警告同符号不同壳（三角 = 提醒注意，盾 = 有人违规）—— 不用旗形，旗会读成「标记一下」；置顶是竖版图钉，靠针尖落地区别于收藏；书签是直角 V 缺口；通知是拱顶 + 小舌；提及外圈开口在右下，与刷新（开口右上 + 箭头）不混。<br>时间与成功是同壳件：<code>.glyph-clock</code> 与 <code>.glyph-history</code> 共用 r7.3 表盘、只换指针（直角两段 / 回拨斜针）；<code>.glyph-check-circle</code> 与 <code>.glyph-fail</code> 共用同径圆壳，切换时壳不动、只换里面那笔。<br>举报的感叹号点是 fill 件，SVG 里显式 <code>stroke='none'</code>；置顶横向墨迹只有 12.8、书签 14.6，都是竖版件的固有形态，不要为了凑墨迹把钉帽拉宽成伞。</p>
       </div>
     </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-55</span></summary><span class="g-cls">.glyph .glyph-play / .glyph-play-bare（播放 ▶ · 实心）</span><span class="g-src">24 盒 / 20 裸档 · 实心 + 3.2 圆角 join · 墨迹 14.2×16.4 · 盒内右移 0.6</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-play"></view></view>
+          <view class="icon-btn" data-hover-class="press" style="box-shadow:none;border-color:transparent;background:var(--brand);color:#fff"><view class="glyph glyph-play"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-play-bare" style="color:var(--brand-ink)"></view><view class="glyph glyph-play"></view></view>
+        </div>
+        <p class="g-hint">实心右向三角：底边竖直、尖在 <code>(18.8,12)</code>，3.2 的圆角 join 把三个角磨圆。整件在盒内<b>右移 0.6</b> —— 三角的视觉质量压在底边一侧，不右移会读成「偏左」。<br><b>为什么不做描边版</b>：24 盒下描边三角会与 T18-43 发送互相解释（两个都读成纸飞机），描边版不做。<br>实心件<b>没有 stroke-unit 口径</b>：换档只改 <code>width</code>，不会破线宽换算（描边件那条 Don't 不适用本件）。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-56</span></summary><span class="g-cls">.glyph .glyph-pause / .glyph-pause-bare（暂停 ‖ · 实心）</span><span class="g-src">24 盒 / 20 裸档 · 两条胶囊 4.4×16.4 rx2.2 · 墨迹 12.2×16.4</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-pause"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-pause-bare" style="color:var(--brand-ink)"></view><view class="glyph glyph-pause"></view></view>
+          <view style="display:flex;align-items:center;gap:10px;padding:0 4px;color:var(--text-3)"><view class="glyph glyph-pause-bare"></view><view class="glyph glyph-play-bare"></view></view>
+        </div>
+        <p class="g-hint">两条胶囊 4.4×16.4、圆角 2.2，落在 <code>x=5.9 / 13.7</code>，<b>条:隙 = 4.4:3.4</b>；横向居中、纵向与 T18-55 同高（16.4）同密度，切换时不会跳一格。<br><b>不要退回字符 ‖ / ⏸</b>：基线随字体与像素密度漂 —— 正是这一族自建的理由。描边版在 20 盒下只剩 1.7px，比 T18-07 的三横条还轻，不做描边版。</p>
+      </div>
+    </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
       <div class="g-stage">
         <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
@@ -1762,6 +1782,78 @@ button{cursor:pointer;pointer-events:auto}
           <div style="text-align:center"><view class="ig-close"><text class="ig-close-x">×</text></view><p class="g-hint" style="margin-top:6px">ig-panel 字符版</p></div>
         </div>
         <p class="g-hint">back / close 的两个字符类已从资产清出（核过：五个字符类均零引用、已全量换用图形件），上面只留图形版样片，<b>新页面一律用图形版</b>。下面三个字符类（sd-panel / nb-sheet / ig-panel 的 ×）同样已换图形件，资产里保留作对照。</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="g-sec" id="s-t25">
+  <h2><span class="g-secid">T25</span> 进度族（本仓自建 · v1.31）</h2>
+  <p class="g-note">两件：线性条（进度独立成线）与环形进度钮（一圈包住中心字形，进度与动作合一）。<b>同一处只用其中一件</b> —— 环旁边再摆一条线，两处进度会互相解释。<b>环的几何全族只有一套</b>：42 画布 / r19 / 描边 3，起点在正下方 (21,40)，两条半弧各自向上走到 (21,2)、左右同时长 —— 50% 像一个「U」，100% 两弧在正上方相抵，自然合成整圆（不需要额外的「整圆」元素）。每条弧 <code>pathLength=100</code>，长度由 <code>stroke-dasharray:var(--p) 100</code> 给。</p>
+  <div class="g-grid">
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-01</span></summary><span class="g-cls">.progress-line（线性进度条）</span><span class="g-src">高 3 · 圆角 999 · 轨道 --fill · 填充 --brand · --p 带 %</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;flex-direction:column;gap:16px;max-width:360px">
+          <div class="progress-line" style="--p:25%"><i></i></div>
+          <div class="progress-line" style="--p:62%"><i></i></div>
+          <div class="progress-line" style="--p:100%"><i></i></div>
+        </div>
+        <div class="set-list" style="margin-top:18px;max-width:420px">
+          <div class="set-row"><view class="glyph glyph-download" style="width:24px;height:24px;color:var(--text-2)"></view>
+            <div class="set-main"><div class="set-title">第 12 话 · 正在下载</div><div class="set-sub">12.4 MB / 20.1 MB · 2.4 MB/s</div>
+              <div class="progress-line" style="--p:62%;margin-top:8px"><i></i></div></div>
+          </div>
+        </div>
+        <p class="g-hint">轨道底色<b>只能取 <code>--fill</code></b>：<code>--border-weak</code> 在深色档会整条消失（实测）。高 3 是「细线但不发丝」那一档。行内嵌法就是把 <code>.progress-line</code> 放进 <code>.set-main</code>、自己给 <code>margin-top:8px</code>（版式不进件号）。<br>⚠ <code>--p</code> 带百分号（<code>--p:62%</code>）；同一条轨道上不要叠第二根填充。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-02</span></summary><span class="g-cls">.progress-ring（环形进度钮 · 42 页级档）</span><span class="g-src">42 画布 / r19 / 描边 3 / 中心 24 盒 · --p 无单位</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;justify-items:center">
+          <div style="text-align:center"><view class="progress-ring is-zero" style="--p:0"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">0%</p></div>
+          <div style="text-align:center"><view class="progress-ring is-fresh" style="--p:5"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">5%</p></div>
+          <div style="text-align:center"><view class="progress-ring" style="--p:25"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">25%</p></div>
+          <div style="text-align:center"><view class="progress-ring" style="--p:50"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">50%</p></div>
+          <div style="text-align:center"><view class="progress-ring" style="--p:75"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">75%</p></div>
+          <div style="text-align:center"><view class="progress-ring" style="--p:100"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause ring-center"></view></view><p class="g-hint" style="margin-top:6px">100%</p></div>
+        </div>
+        <p class="g-hint"><b>双向上行</b>：两条弧同起于正下方、各自沿自己那侧往上，所以 50% 是「U」不是「半环」，100% 时在顶端相抵收口。这与 iOS / Material 的「12 点顺时针」不同向，是这一族明写的取舍。<br>⚠ <b>0% 不能只靠 <code>--p:0</code></b>：圆头线帽在 dasharray 为 0 时仍会画出一个圆点（Chrome 实测，写 0.001 也一样），0% 要挂 <code>.is-zero</code>（只留轨道）或干脆不渲染那两条弧。<br>⚠ p 低于 3 时两端的圆头会在正下方并成一个小凸点：挂 <code>.is-fresh</code> 换平头，过了 3% 再摘掉；3~8 之间那个小凸点是这套几何的固有形态，不要用位移去藏。<br>⚠ 终态（100%）不让环留着画勾：环退场，右端换 <code>.glyph-downloaded</code> / <code>.glyph-check-circle</code> / <code>.glyph-fail</code> / <code>.glyph-refresh</code> —— 「满环 + 勾」与 check-circle 是同一句话的两种写法。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-02</span></summary><span class="g-cls">.progress-ring.is-sm（26 行内档）+ 行内两形态</span><span class="g-src">26 视觉 / 44 热区 / ::before 外扩 9 · 中心 15 盒</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div class="set-list" style="max-width:420px">
+          <div class="set-row"><view class="glyph glyph-download" style="width:24px;height:24px;color:var(--text-2)"></view>
+            <div class="set-main"><div class="set-title">第 12 话 · 正在下载</div><div class="set-sub">12.4 MB / 20.1 MB · 2.4 MB/s</div></div>
+            <view class="progress-ring is-sm" style="--p:62"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-pause-bare ring-center"></view></view>
+          </div>
+          <div class="set-row"><view class="glyph glyph-download" style="width:24px;height:24px;color:var(--text-2)"></view>
+            <div class="set-main"><div class="set-title">第 13 话 · 已暂停</div><div class="set-sub">6.1 MB / 20.1 MB</div></div>
+            <view class="progress-ring is-sm" style="--p:30"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg><view class="glyph glyph-play-bare ring-center"></view></view>
+          </div>
+          <div class="set-row"><view class="glyph glyph-download" style="width:24px;height:24px;color:var(--text-2)"></view>
+            <div class="set-main"><div class="set-title">第 14 话 · 已完成</div><div class="set-sub">20.1 MB · 3 分 12 秒</div></div>
+            <view style="display:flex;width:44px;height:44px;align-items:center;justify-content:center;color:var(--text-3);margin-right:-12px"><view class="glyph glyph-downloaded" style="width:20px;height:20px"></view></view>
+          </div>
+        </div>
+        <p class="g-hint"><b>42 不在列表里用</b>：42 在 76 行里占 55%，26 占 34%，与行首 24 盒图标同层 —— 页面级那一档只留给「单处、要一眼看进度又能点」的位置（播放器条、下载详情页主控）。<b>26 是视觉尺寸，热区仍按 44</b>（<code>::before</code> 外扩 9）。<b>环的方块就是视觉尺寸，方块右缘落在内容边上即已对齐，不要给它加负外边距</b> —— 再收 9 会把它推到内容边之外，与文字右缘差 9，观感偏右；外扩的 9 落在卡片内距里，不会被裁。<br>中心字形按外径的 0.57 取：42 配 24 盒、26 配 15 盒（同一枚 mask 改显示尺寸，不新增字形档）。已完成的第三种形态是「环退场、右端换 <code>.glyph-downloaded</code>」—— 见上面第三行。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-03</span></summary><span class="g-cls">.progress-act（行内运输控制 · 裸动作）</span><span class="g-src">视觉 20 / 热区 44 / 无壳 · .is-edge 外扩 12</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+          <div style="text-align:center"><view class="progress-act"><view class="glyph glyph-pause-bare"></view></view><p class="g-hint" style="margin-top:4px">行内：裸 20</p></div>
+          <div style="text-align:center"><view class="progress-act"><view class="glyph glyph-play-bare"></view></view><p class="g-hint" style="margin-top:4px">行内：裸 20</p></div>
+          <div style="text-align:center"><view class="icon-btn" data-hover-class="press"><view class="glyph glyph-pause"></view></view><p class="g-hint" style="margin-top:4px">页面级：42 壳</p></div>
+        </div>
+        <div class="set-list" style="margin-top:16px;max-width:420px">
+          <div class="set-row" style="padding:14px"><view class="glyph glyph-download" style="width:24px;height:24px;color:var(--text-2)"></view>
+            <div class="set-main"><div class="set-title">第 21 话 · 正在下载</div><div class="set-sub">12.4 MB / 20.1 MB · 2.4 MB/s</div>
+              <div class="progress-line" style="--p:62%;margin-top:8px"><i></i></div></div>
+            <view class="progress-act is-edge"><view class="glyph glyph-pause-bare"></view></view>
+          </div>
+        </div>
+        <p class="g-hint"><b>壳 = 动作等级，不是装饰</b>。带 1px 描边 + <code>--shadow-pop</code> 的 42 圆钮（<code>.icon-btn</code>）是<b>页面级</b>动作位 —— 顶栏、坞、条带端点；列表行尾反复出现的动作<b>不给壳</b>，用裸图标 + 44 热区（同 T24-05 <code>.menu-dots</code> 的做法）。<br>环是唯一合法的「行内壳」，因为它的壳来自<b>数据</b>（那一圈就是进度），不是来自按钮。<br>按压只降透明度（<code>:active{opacity:.55}</code>）—— 无壳可缩，缩了会跟环混。44 热区比 20 视觉宽出 24，卡片右缘同样加 <code>.is-edge</code> 收 12。</p>
       </div>
     </figure>
   </div>

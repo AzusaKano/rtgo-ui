@@ -2698,6 +2698,31 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M8.4 6.4H7.2a2.2 2.2 0 0 0-2.2 2.2v8.0a2.2 2.2 0 0 0 2.2 2.2h9.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-1.2'/%3E%3Cpath d='M9.5 4.0h5a1.1 1.1 0 0 1 1.1 1.1v1.8a1.1 1.1 0 0 1-1.1 1.1h-5a1.1 1.1 0 0 1-1.1-1.1V5.1A1.1 1.1 0 0 1 9.5 4Z'/%3E%3Cpath d='M8.6 11.6h6.8M8.6 15.2h4.4'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M8.4 6.4H7.2a2.2 2.2 0 0 0-2.2 2.2v8.0a2.2 2.2 0 0 0 2.2 2.2h9.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-1.2'/%3E%3Cpath d='M9.5 4.0h5a1.1 1.1 0 0 1 1.1 1.1v1.8a1.1 1.1 0 0 1-1.1 1.1h-5a1.1 1.1 0 0 1-1.1-1.1V5.1A1.1 1.1 0 0 1 9.5 4Z'/%3E%3Cpath d='M8.6 11.6h6.8M8.6 15.2h4.4'/%3E%3C/g%3E%3C/svg%3E")}
 
+/* T18-55 播放 ▶（实心 · v1.31）
+   实心右向三角：底边竖直落在 x=7.8（5.4~18.6，高 13.2），尖 (18.8,12)；3.2 的圆角 join 把三个角磨圆，
+   墨迹 14.2×16.4（x 6.2~20.4）。整件在盒内右移 0.6：三角的视觉质量压在底边一侧，不右移会读成"偏左"。
+   最近邻居是 T18-43 发送：那件是描边闭合三角 + 一条对内折线，本件纯实心、无折痕。
+   描边版不做：24 盒下与发送互相解释，两个都读成"纸飞机"。
+   实心件没有 stroke-unit 口径：换档只改 width，不会破线宽换算（描边件那条 Don't 不适用本件）。 */
+.glyph-play{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8 5.4 18.8 12 7.8 18.6Z' fill='%23000' stroke='%23000' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8 5.4 18.8 12 7.8 18.6Z' fill='%23000' stroke='%23000' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.glyph-play-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8 5.4 18.8 12 7.8 18.6Z' fill='%23000' stroke='%23000' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8 5.4 18.8 12 7.8 18.6Z' fill='%23000' stroke='%23000' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* T18-56 暂停 ‖（实心 · v1.31）
+   两条胶囊 4.4×16.4 / rx2.2，x 落在 5.9 与 13.7，条:隙 = 4.4:3.4；墨迹 12.2×16.4，横向居中、纵向同 T18-55。
+   与 T18-55 同高同密度，切换时不跳一格。
+   不要退回字符 ‖ / ⏸：基线随字体与像素密度漂（本族开头就为这件事自建）。
+   描边版不做：20 盒下只剩 1.7px，比 T18-07 pick 的三横条还轻。 */
+.glyph-pause{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+.glyph-pause-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+
 /* ============================================================================
    T19 票务指南弹层（v1.6 · origin=母本 2026-10-31/11-01 新增：components/intercity-guide + index 入口件）
    ----------------------------------------------------------------------------
@@ -2812,6 +2837,63 @@ button::after{display:none;width:0;height:0;border:0}
 .select-del.is-disabled{opacity:.5;pointer-events:none}
 /* 选中模式下页面让位：底栏 8+40+8=56，再留 40 呼吸位。宿主改底栏高时这里必须同步（见手册 Don't）。 */
 .screen-body.is-selecting{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* ============================================================================
+   T25 进度族（v1.31 · 自建：origin=本仓）
+   ----------------------------------------------------------------------------
+   两件：T25-01 线性条（进度独立成线，占一行）+ T25-02 环形进度钮（一圈包住中心字形，
+   进度与动作合一）。同一处只用其中一件 —— 环旁边再摆一条线，两处进度会互相解释。
+
+   环的几何（全族只有一套，两档靠 CSS 缩放，不另写第二份 path）：
+     画布 42×42 / r19 / 描边 3 / 外缘 41；起点在正下方 (21,40)，两条半弧各自向上走到 (21,2)、
+     左右同时长 —— 50% 像一个"U"，100% 两弧在正上方相抵，自然合成整圆（不需要额外的"整圆"元素）。
+     每条弧 pathLength=100，长度由 stroke-dasharray:var(--p) 100 给。
+
+   ⚠ 两个 --p 单位不同，抄错就不显示：
+     .progress-line 的 --p 带百分号（--p:62%）；.progress-ring 的 --p 是无单位数（--p:62）。
+   ⚠ 0% 不能只靠 --p:0：圆头线帽在 dasharray 为 0 时仍会画出一个圆点（Chrome 实测，写 0.001 也一样），
+     所以 0% 要挂 .is-zero（只留轨道），或者干脆不渲染那两条弧。
+   ============================================================================ */
+
+/* ── T25-01 线性进度条：轨道 --fill / 填充 --brand / 高 3 / 圆角 999 ──
+   轨道底色只能取 --fill：--border-weak 在深色档会整条消失（实测）。
+   高 3 是"细线但不发丝"那一档；同一条轨道上不要叠第二根填充（要双色就换背景，不要加子元素）。 */
+.progress-line{height:3px;border-radius:999px;background:var(--fill);overflow:hidden}
+.progress-line > i{display:block;height:100%;border-radius:inherit;background:var(--brand);width:var(--p,0%)}
+
+/* ── T25-02 环形进度钮：42 页级档（默认）/ 26 行内档（.is-sm）──
+   42 只在"单处、要一眼看进度又能点"的位置用：播放器条、下载详情页的主控。
+   列表行尾重复出现的那个一律 26 —— 42 在 76 行里占 55%，26 占 34%，与行首 24 盒图标同层。
+   26 是视觉尺寸，热区仍按 44（::before 外扩 9）。环的方块就是视觉尺寸 —— 方块右缘落在内容边上即已对齐，
+   不要给它加负外边距：再收 9 会把它推到内容边之外，与文字右缘差 9，观感偏右（外扩的 9 落在卡片内距里，不被裁）。
+   中心字形按外径的 0.57 取：42 配 24 盒、26 配 15 盒 —— 同一枚 mask 改显示尺寸，不新增字形档。
+   弧宽不另设：stroke-width 在 42 画布上恒为 3，缩到 26 时等比成 1.86，两档同为外径的 7.1%。
+   终态（100%）不让环留着画勾：环退场，右端换 T18-19 .glyph-downloaded / T18-53 .glyph-check-circle
+   / T18-23 .glyph-fail / T18-26 .glyph-refresh —— "满环 + 勾"与 check-circle 是同一句话的两种写法。 */
+.progress-ring{position:relative;flex:0 0 42px;width:42px;height:42px;padding:0;border:0;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  color:var(--brand-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.progress-ring > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.progress-ring .ring-track{fill:none;stroke:var(--fill);stroke-width:3}
+.progress-ring .ring-arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:var(--p,0) 100}
+.progress-ring .ring-center{position:relative;z-index:1;display:block;width:24px;height:24px}
+.progress-ring.is-zero .ring-arc{display:none}
+/* p 低于 3 时两端的圆头会在正下方并成一个点：挂 .is-fresh 换平头，过了 3% 再摘掉 */
+.progress-ring.is-fresh .ring-arc{stroke-linecap:butt}
+.progress-ring.is-sm{flex-basis:26px;width:26px;height:26px}
+.progress-ring.is-sm::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.progress-ring.is-sm .ring-center{width:15px;height:15px}
+
+/* ── T25-03 行内运输控制（裸动作）：视觉 20 / 热区 44 / 无壳 ──
+   列表行尾的播放 / 暂停用本件，不要把 .icon-btn 的 42 圆钮搬进列表 —— 描边 + 投影是页面级动作位的壳
+   （顶栏、坞），行内重复动作不该有壳。同一条判据的反面就是环：环的壳来自数据，不来自按钮。
+   44 热区比 20 视觉宽出 24，卡片右缘加 .is-edge 把外扩的 12 收回来，视觉边才与文字边齐平。
+   按压只降透明度（无壳可缩，缩了会跟环混）—— 与 T24-05 .menu-dots 同一手感。 */
+.progress-act{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;
+  border:0;background:transparent;color:var(--brand-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.progress-act:active{opacity:.55}
+.progress-act.is-edge{margin:-11px -12px -11px 0}
 
 /* =========================================================================
    T13 按压档 —— 基态组在前、按压档置末（级联纪律：同特异性后者胜）。
