@@ -1186,7 +1186,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     ['T18-51', 'glyph-at', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-52', 'glyph-clock', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-53', 'glyph-check-circle', 'width:24px;height:24px', "stroke-width='2'"],
-    ['T18-54', 'glyph-clipboard', 'width:24px;height:24px', "stroke-width='2'"]
+    ['T18-54', 'glyph-clipboard', 'width:24px;height:24px', "stroke-width='2'"],
+    /* T18-57（v1.33）：纸框 + 实心铅笔，三档一次给全；铅笔填色用 fill，见下方实心铅笔组断言。 */
+    ['T18-57', 'glyph-compose', 'width:24px;height:24px', "stroke-width='2'"]
   ];
   want.forEach(([id, cls, size, strokeNeed]) => {
     const blk = blockOf(cls);
@@ -1260,6 +1262,30 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     (joinOk ? '3.2 圆角' : '缺') + ' / ' + pauseBars,
     joinOk && pauseBars === 4 && pauseX ? '通过' : '不通过',
     'join 决定三角尖扎不扎手；胶囊少一条就从「暂停」读成「减号」');
+
+  /* T18-36 / T18-57（v1.33）：文本行 / 纸框 + 实心铅笔。两枚都是「描边承载 + 实心笔」的混合件：
+     根 stroke-width='2' 管文本行与纸框，铅笔那条 path 自带 fill='%23000' + stroke='%23000' + stroke-width='1'
+     （1 单位同色描边只负责磨圆尖角，不随档位换成屏幕线宽）。泛型断言只查根 stroke，丢 fill 会静默退回空心。 */
+  const pencilParts = [
+    'glyph-edit', 'glyph-edit-bare', 'bn-ico.edit',
+    'glyph-compose', 'glyph-compose-bare', 'bn-ico.compose',
+  ];
+  const pencilBad = pencilParts.filter(c => {
+    const b = blockOf(c);
+    return !(b.includes("fill='%23000'") && b.includes("stroke='%23000'") && b.includes("stroke-width='1'"));
+  });
+  row('T18-36/57', '实心铅笔：六块都带 fill + 同色 1 单位磨圆描边', '6 处',
+    pencilBad.length ? '缺 ' + pencilBad.join(',') : '6 处',
+    pencilBad.length ? '不通过' : '通过',
+    '铅笔是混合件里的实心部分：丢掉 fill 不会报错，只会在同框里悄悄退回空心笔');
+  const editBlk = blockOf('glyph-edit');
+  const composeBlk = blockOf('glyph-compose');
+  const editLines = editBlk.includes("d='M4.9 8.4H10.2'") && editBlk.includes("d='M4.9 13.6H8.4'");
+  const composeOpen = composeBlk.includes("d='M11.4 5H6.9") && composeBlk.includes('V13.2');
+  row('T18-36/57', 'edit = 两行文本 + 实心笔；compose = 右上开口纸框 + 实心笔', '两行 / 开口',
+    (editLines ? '两行' : '缺') + ' / ' + (composeOpen ? '开口' : '缺'),
+    editLines && composeOpen ? '通过' : '不通过',
+    'edit 少一行就退化成单条下划线；compose 纸框封口就会撞 T18-30 file');
 
   /* T25 进度族（v1.31）：两件 + 三个状态钩子。这些值全是实测定下来的（条高、轨道色、弧长通道、两档尺寸），
      改一个不会报错、只会在真机上看出来，所以逐条写死。 */
@@ -1362,8 +1388,10 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
        裸档 20 盒 / 2.4、底栏档 1.12 / 1.607、三档 path 同串，全靠下面三条看守。 */
     'info','warning','fail','tick','calendar','refresh','external','person','lock','file',
     'upload','help','minus','image','eye',
-    /* v1.27 编辑菜单六枚：同样三档一次给全。 */
+    /* v1.27 编辑菜单六枚：同样三档一次给全。v1.33 起 edit 改为文本行 + 实心铅笔，并新增 compose。 */
     'edit','delete','reply','drag','cut','copy',
+    /* v1.33：新建文本 / 撰写（纸框 + 实心铅笔），同样三档一次给全。 */
+    'compose',
     /* v1.28 内容与社区十三枚：同样三档一次给全。clipboard 与 paste 共用底座，
        三档同串那条恰好是它们「只差一张前景纸」的看守。 */
     'paste','send','attach','quote','report','pin','bookmark','bell','message','at',
@@ -1374,7 +1402,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     /* 更多是实心点件，没有描边；跟根上 stroke 一起描，点径会从 3.5 变 5.5。 */
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='2.4'");
   });
-  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '47 枚齐',
+  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '48 枚齐',
     bareBad.length ? '缺 ' + bareBad.join(',') : '齐',
     /* 裸档在 gallery 里也是类名用法（class="glyph glyph-xxx-bare"） */
     !bareBad.length && tiers.every(n => new RegExp('glyph-' + n + '-bare(?:[\\s"\']|$)').test(galleryText)) ? '通过' : '不通过',
@@ -1385,7 +1413,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     if (!b.includes('scale(1.12)')) return true;
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='1.607'");
   });
-  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '47 枚齐',
+  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '48 枚齐',
     bnBad.length ? '缺 ' + bnBad.join(',') : '齐',
     /* 底栏档在 gallery 里是类名用法（class="bn-ico xxx"），不是 CSS 选择器串 */
     !bnBad.length && tiers.every(n => new RegExp('bn-ico\\s+' + n + '(?![\\w-])').test(galleryText)) ? '通过' : '不通过',

@@ -2444,19 +2444,20 @@ button::after{display:none;width:0;height:0;border:0}
    （.glyph-<名> 圆钮档、.glyph-<名>-bare 20 盒裸档、.bn-ico.<名> 底栏档）。
    三档 path 逐字相同，改形状三档一起改；拖拽把手的点是 fill 件，
    SVG 里必须显式 stroke='none'（理由同 T18-21 那段）。 */
-/* T18-36 编辑 · 15.8×15.8
-   铅笔，45° 斜放：尖在左下 (4.6,19.4)，笔尾两角在右上。斜件按 bbox 量只有 15.8（0.2 低于下限），
-   但它的对角线铺满 16.97 —— 视觉重量与正交件同档，不要为了凑 bbox 把它拧成别的角度。
-   笔尾那道平口是「橡皮端」，不能收成尖：两头都尖会被读成针。 */
+/* T18-36 编辑（文本行 + 实心铅笔）· 墨迹约 16.0×10.7
+   两行文本 + 45° 实心铅笔：上横线 4.9~10.2（y8.4），下横线 4.9~8.4（y13.6）；
+   铅笔尖 (11.6,17.6)，尾两角 (17.36,9.79) / (19.41,11.84)，填色外再走 1 单位同色描边，
+   只负责把尖角磨圆，不增加屏幕线宽。用于「编辑这段文本 / 修改某一项」；
+   新建文本用 T18-57 compose，两枚靠「文本行 / 纸框」分工，铅笔同源。 */
 .glyph-edit{width:24px;height:24px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/svg%3E")}
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
 .glyph-edit-bare{width:20px;height:20px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/svg%3E")}
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
 .bn-ico.edit{
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/g%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 19.4l4.17-.64 9.6-9.59-3.54-3.54-9.59 9.6Z'/%3E%3C/g%3E%3C/svg%3E")}
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.9 8.4H10.2'/%3E%3Cpath d='M4.9 13.6H8.4'/%3E%3Cpath d='M11.6 17.6L14.53 16.72L19.41 11.84L17.36 9.79L12.48 14.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")}
 /* T18-37 删除 · 16.2×17.2
    桶 + 盖 + 提手 + 两道竖。与 T18-23 错误（圆框 + 叉）分工：叉是「这条出错了」，桶是「把它删掉」，
    上下文菜单里两个动作不会互相顶替。桶身两侧内收 0.85（顶 6.7→底 17.3 收进），内收给小了会读成方盒。 */
@@ -2722,6 +2723,22 @@ button::after{display:none;width:0;height:0;border:0}
 .glyph-pause-bare{width:20px;height:20px;
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5.9' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3Crect x='13.7' y='3.8' width='4.4' height='16.4' rx='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-57 新建文本 / 撰写（纸框缺右上角 + 实心铅笔）· 墨迹约 16.1×16.3
+   纸面是圆角方框 5.0~19.0（r1.9），右上角让给铅笔：顶边止于 x11.4、右边起于 y13.2；
+   铅笔尖 (11.2,12.6)，尾两角 (17.53,4.22) / (19.58,6.27)，与 T18-36 同一种实心笔，
+   填色外走 1 单位同色描边磨圆。语义是「新建一条文本 / 写一条」，
+   与 T18-18 add（通用加号）和 T18-30 file（闭合折角文档）分开。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-compose{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
+.glyph-compose-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
+.bn-ico.compose{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")}
 
 /* ============================================================================
    T19 票务指南弹层（v1.6 · origin=母本 2026-10-31/11-01 新增：components/intercity-guide + index 入口件）
