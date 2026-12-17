@@ -1204,13 +1204,19 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
       hasSize && webkitMasks === 1 && stdMasks === 1 && inGallery ? '通过' : '不通过',
       '自建件无母本可对，只查件本身与样片是否在位');
   });
-  /* T18-02 / T18-11 的几何口径：close 两笔跨度 14/24；home 三条 path（含拱门），
-     缩放系数已烘进坐标，不再挂 transform。只查盒与线宽时，旧坐标会静默留在新盒里。 */
+  /* T18-01 / T18-02 / T18-11 的几何口径：back / close 在 24 盒里烘回旧版紧凑轮廓；
+     home 三条 path（含拱门），缩放系数已烘进坐标，不再挂 transform。只查盒与线宽时，
+     旧坐标会静默留在新盒里。 */
+  const backGeomBlk = blockOf('glyph-back');
+  const backGeomOk = backGeomBlk.includes("d='M14.375 6.4583 L8.8333 12 L14.375 17.5417'");
+  row('T18-01', 'back 紧凑几何（旧 19 盒等效烘入 24 盒）', 'M14.375 6.4583 …',
+    backGeomOk ? '在位' : '缺', backGeomOk ? '通过' : '不通过',
+    '路径撑回 14/24 时，墨迹会回到 16px 并失去旧版紧凑比例');
   const closeGeomBlk = blockOf('glyph-close');
-  const closeGeomOk = closeGeomBlk.includes("d='M5 5 L19 19 M19 5 L5 19'");
-  row('T18-02', 'close 几何端点 5~19（跨度 14）', 'M5 5 L19 19',
+  const closeGeomOk = closeGeomBlk.includes("d='M6.5833 6.5833 L17.4167 17.4167 M17.4167 6.5833 L6.5833 17.4167'");
+  row('T18-02', 'close 紧凑几何（旧 26 盒等效烘入 24 盒）', 'M6.5833 6.5833 …',
     closeGeomOk ? '在位' : '缺', closeGeomOk ? '通过' : '不通过',
-    '盒放大但 path 不放大时，墨迹仍只有 12px 上下');
+    '路径回到 14/24 时，叉形墨迹会撑到 16px 并失去旧版比例');
   const homeGeomBlk = blockOf('glyph-home');
   const homeGeomOk = homeGeomBlk.includes("d='M4.76 10.81 L12 4.84 L19.24 10.81'")
     && homeGeomBlk.includes('A1.62 1.62 0 0 0')

@@ -1941,7 +1941,7 @@ button::after{display:none;width:0;height:0;border:0}
    ----------------
    v1.16 起本族与 Flutter `SlateGlyphKind` 对齐（16 种），本仓出一一对应的类名；
    v1.20 增 .glyph-more（T18-09）：
-     back / chevronLeft → .glyph-back（两 kind 共用一条 path，只出一枚）
+     back → .glyph-back（圆钮紧凑档）；chevronLeft 是 Flutter 月份切换的另一件
        ⚠ 2026-11-08 起左右成对改用 T18-08（.glyph-switch-left / .glyph-switch-right，13 盒）：
          单枚左箭头才用 .glyph-back；成对场合不要缩它 —— 线宽按盒尺寸反算，缩盒会变细（见该件注释）。
      close → .glyph-close · chevronRight → .glyph-chevron · chevronDown → .glyph-chevron-down
@@ -1964,17 +1964,18 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
   mask-position:center;mask-size:contain;mask-repeat:no-repeat}
 
-/* T18-01 返回 ‹：24 盒 · path 竖向 14/24 · stroke-unit 2（屏幕 2px）→ 墨迹 9.0×16.0。
-   兼「左箭头」：Flutter 侧 `back` 与 `chevronLeft` 共用同一条 path（glyphs.dart 里两个 case 落同一分支），
-   本仓照此只出一枚。语义与「返回」不同的地方（上一页 / 上一项 / 日期后退）也用它，不要另造一个形状相同的件。 */
+/* T18-01 返回 ‹：24 盒 · 几何按旧 19 盒 ×2.53 等效烘入 · stroke-unit 2（屏幕 2px）→ 墨迹约 7.5×13.1。
+   圆钮家族的紧凑光学例外：盒与线宽仍走 24/2，轮廓保持旧版占比（42 圆约 31%）。
+   单枚左箭头（返回钮 / 上一页）用它；左右成对切换用 T18-08，不要缩放本件。 */
 .glyph-back{width:24px;height:24px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E")}
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.375 6.4583 L8.8333 12 L14.375 17.5417'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.375 6.4583 L8.8333 12 L14.375 17.5417'/%3E%3C/svg%3E")}
 
-/* T18-02 关闭 ×：24 盒 · 两笔跨度 14/24 · stroke-unit 2（屏幕 2px）→ 墨迹 16.0×16.0。 */
+/* T18-02 关闭 ×：24 盒 · 几何按旧 26 盒 ×1.85 等效烘入 · stroke-unit 2（屏幕 2px）→ 墨迹约 12.8×12.8。
+   与 T18-01 同为圆钮家族的紧凑光学例外。 */
 .glyph-close{width:24px;height:24px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5 L19 19 M19 5 L5 19'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5 L19 19 M19 5 L5 19'/%3E%3C/svg%3E")}
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5833 6.5833 L17.4167 17.4167 M17.4167 6.5833 L6.5833 17.4167'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5833 6.5833 L17.4167 17.4167 M17.4167 6.5833 L6.5833 17.4167'/%3E%3C/svg%3E")}
 
 /* T18-03 右箭头 ›：16 盒 · path 竖向 14/24 · 描边 2px → 墨迹 11.3px */
 .glyph-chevron{width:16px;height:16px;
