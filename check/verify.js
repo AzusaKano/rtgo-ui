@@ -575,7 +575,7 @@ if (HAVE_HOST) (function t17Audit() {
     ['T17-11', '.find-icon', 'width', null, null],
     ['T17-12', '.tag', 'height', null, null], ['T17-12', '.tag', 'padding', null, null],
     ['T17-13', '.bnav .cell', 'min-height', null, null], ['T17-13', '.bn-ico', 'width', null, null],
-    ['T17-13', '.bn-ico.home', '-webkit-mask-image', 'contains:stroke-width=\'1.8\'', null],
+    /* .bn-ico.home / .search 自 v1.35 起归 T18-20 三档同源口径，不在 T17-13 对旧母本 1.8 口径。 */
     ['T17-14', '.detail-top .cover-sm', 'width', null, '.detail-top .cover.sm'],
     ['T17-14', '.fact-plain .v', 'font-size', null, '.fact .v'],
     ['T17-15', '.toc-row', 'padding', null, null], ['T17-15', '.toc-row.current', 'background', null, null],
@@ -1186,7 +1186,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     ['T18-53', 'glyph-check-circle', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-54', 'glyph-clipboard', 'width:24px;height:24px', "stroke-width='2'"],
     /* T18-57（v1.33）：纸框 + 实心铅笔，三档一次给全；铅笔填色用 fill，见下方实心铅笔组断言。 */
-    ['T18-57', 'glyph-compose', 'width:24px;height:24px', "stroke-width='2'"]
+    ['T18-57', 'glyph-compose', 'width:24px;height:24px', "stroke-width='2'"],
+    /* T18-58（v1.35）：放大镜，主档 24 盒 / 2；裸档与底栏档进下方三档表。 */
+    ['T18-58', 'glyph-search', 'width:24px;height:24px', "stroke-width='2'"]
   ];
   want.forEach(([id, cls, size, strokeNeed]) => {
     const blk = blockOf(cls);
@@ -1408,14 +1410,16 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     /* v1.28 内容与社区十三枚：同样三档一次给全。clipboard 与 paste 共用底座，
        三档同串那条恰好是它们「只差一张前景纸」的看守。 */
     'paste','send','attach','quote','report','pin','bookmark','bell','message','at',
-    'clock','check-circle','clipboard'];
+    'clock','check-circle','clipboard',
+    /* v1.35：T18-11 home（圆角屋身 + 拱门）与 T18-58 search（放大镜）补齐三档。 */
+    'home','search'];
   const bareBad = tiers.filter(n => {
     const b = blockOf('glyph-' + n + '-bare');
     if (!b.includes('width:20px;height:20px')) return true;
     /* 更多是实心点件，没有描边；跟根上 stroke 一起描，点径会从 3.5 变 5.5。 */
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='2.4'");
   });
-  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', '48 枚齐',
+  row('T18-19', '裸档（20 盒 / stroke 2.4 / 更多为实心无描边 / 样片）', tiers.length + ' 枚齐',
     bareBad.length ? '缺 ' + bareBad.join(',') : '齐',
     /* 裸档在 gallery 里也是类名用法（class="glyph glyph-xxx-bare"） */
     !bareBad.length && tiers.every(n => new RegExp('glyph-' + n + '-bare(?:[\\s"\']|$)').test(galleryText)) ? '通过' : '不通过',
@@ -1426,7 +1430,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     if (!b.includes('scale(1.12)')) return true;
     return n === 'more' ? !b.includes("stroke='none'") : !b.includes("stroke-width='1.607'");
   });
-  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', '48 枚齐',
+  row('T18-20', '底栏档（1.12 放大 / stroke 1.607 / .bn-ico 修饰类）', tiers.length + ' 枚齐',
     bnBad.length ? '缺 ' + bnBad.join(',') : '齐',
     /* 底栏档在 gallery 里是类名用法（class="bn-ico xxx"），不是 CSS 选择器串 */
     !bnBad.length && tiers.every(n => new RegExp('bn-ico\\s+' + n + '(?![\\w-])').test(galleryText)) ? '通过' : '不通过',

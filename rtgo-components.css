@@ -1697,8 +1697,8 @@ button::after{display:none;width:0;height:0;border:0}
 .bn-ico{display:block;width:24px;height:24px;background-color:currentColor;transition:background-color .16s var(--ease-press);
   -webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
   mask-position:center;mask-size:contain;mask-repeat:no-repeat}
-.bn-ico.home{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3Cpath d='M10.2 21.2 V16.4 A1.8 1.8 0 0 1 13.8 16.4 V21.2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3Cpath d='M10.2 21.2 V16.4 A1.8 1.8 0 0 1 13.8 16.4 V21.2'/%3E%3C/svg%3E")}
-.bn-ico.search{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.7' cy='10.7' r='6.7'/%3E%3Cpath d='M15.7 15.7 L20.5 20.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.7' cy='10.7' r='6.7'/%3E%3Cpath d='M15.7 15.7 L20.5 20.5'/%3E%3C/svg%3E")}
+/* .bn-ico.home / .bn-ico.search 自 v1.35 起并入 T18-20 底栏档（同源 path / ×1.12 / 1.607），
+   规则见下方 T18-20 段，不在此处另存旧烘焙。 */
 
 /* ===== T04-11 坞·动作组合（.bnav.has-acts / .bn-acts / 圆钮用 .icon-btn）— v1.29 · 宿主新增件 =====
    坞里挂「已存在的圆钮」：42 圆钮就是 .icon-btn（T06-13：1px 描边 + 卡片底 + 50% 圆），
@@ -2070,12 +2070,26 @@ button::after{display:none;width:0;height:0;border:0}
 
 /* T18-11 回首页 ⌂（返回钮栈根态）
    24 盒 · stroke-unit 2（屏幕 2px）· 屋顶 + 圆角屋身 + 拱门三条 path，墨迹约 16.5×17.0。
+   三档同 path：主档 .glyph-home / 裸档 .glyph-home-bare（20 盒 · 2.4）/ 底栏档 .bn-ico.home（×1.12 · 1.607）。
    门腿中心距 4.09、门内净空约 2.1px；颜色由父级 color 给
    （background-color:currentColor），不要给图标单独写 color。用法见 gallery T03-05 样片：
    <view class="glyph {{canBack ? 'glyph-back' : 'glyph-home'}}">。 */
 .glyph-home{width:24px;height:24px;
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E")}
+.glyph-home-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E")}
+/* T18-58 搜索（放大镜）
+   24 盒 · stroke-unit 2（屏幕 2px）· 圆 r6 @ 10.5 / 柄 15,15→20,20，墨迹 17.5×17.5。
+   三档同 path：主档 .glyph-search / 裸档 .glyph-search-bare（20 盒 · 2.4）/ 底栏档 .bn-ico.search（×1.12 · 1.607）。
+   几何与 Flutter SlateGlyphKind.search 同源。 */
+.glyph-search{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/svg%3E")}
+.glyph-search-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/svg%3E")}
 
 /* ── T18-12~17 工具类图标（v1.23 · 2026-11-15）──
    统一 24 盒 / stroke-unit 2（= 2px 屏幕线宽）/ 圆头圆角，墨迹落在 17×16 上下
@@ -2220,10 +2234,15 @@ button::after{display:none;width:0;height:0;border:0}
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16.6' cy='7' r='2.4'/%3E%3Ccircle cx='7.4' cy='12' r='2.4'/%3E%3Ccircle cx='16.6' cy='17' r='2.4'/%3E%3Cpath d='M10.39 10.38 13.61 8.62M10.39 13.62 13.61 15.38'/%3E%3C/svg%3E")}
 
 /* ── T18-20 底栏档（.bn-ico 的修饰类）· 24 盒 / 形状 ×1.12 / stroke-unit 1.607 ──
-   底栏那一格比圆钮大一号：.bn-ico.home 墨迹 18.8、.search 18.3。本档把形状在 viewBox 内按 1.12 放大，
-   描边写 1.607（×1.12 = 1.8px 屏幕线宽，与 home / search 同粗），墨迹落在 17.0~18.8。
-   形状与 T18-18/19 逐字相同，只有外层 transform 与 stroke 不同；改形状时三档一起改。
+   底栏格形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px 屏幕线宽），墨迹落在 17.0~19.2。
+   形状与 T18-18/19 及 T18-11/58 逐字相同，只有外层 transform 与 stroke 不同；改形状时三档一起改。
    ⚠ 只挂在 <span class="bn-ico xxx"> 上用，不要改 24 盒件的 width 冒充本档。 */
+.bn-ico.home{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/g%3E%3C/svg%3E")}
+.bn-ico.search{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15 L20 20'/%3E%3C/g%3E%3C/svg%3E")}
 .bn-ico.download{
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M12 4.6v8.7M8.1 9.4l3.9 3.9 3.9-3.9M4.8 13.9v3a1.9 1.9 0 0 0 1.9 1.9h10.6a1.9 1.9 0 0 0 1.9-1.9v-3'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M12 4.6v8.7M8.1 9.4l3.9 3.9 3.9-3.9M4.8 13.9v3a1.9 1.9 0 0 0 1.9 1.9h10.6a1.9 1.9 0 0 0 1.9-1.9v-3'/%3E%3C/g%3E%3C/svg%3E")}

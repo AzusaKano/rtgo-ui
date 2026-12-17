@@ -1461,7 +1461,7 @@ button{cursor:pointer;pointer-events:auto}
           <view class="back" data-hover-class="press"><view class="glyph glyph-home"></view></view>
           <view class="glyph glyph-home" style="color:var(--brand)"></view>
         </div>
-        <p class="g-hint">返回钮的栈根态（canBack=false，没有上一页可退，点它回首页）。屋顶、圆角屋身与拱门共用 24 盒 / 2px 口径，与 <code>.glyph-back</code> 同档。</p>
+        <p class="g-hint">返回钮的栈根态（canBack=false，没有上一页可退，点它回首页）。屋顶、圆角屋身与拱门共用 24 盒 / 2px 口径，与 <code>.glyph-back</code> 同档；裸档 <code>.glyph-home-bare</code>（20 盒）与底栏档 <code>.bn-ico.home</code> 同 path。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-02</span></summary><span class="g-cls">.glyph .glyph-close（关闭 ×）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0×16.0px</span></details></figcaption>
@@ -1599,6 +1599,8 @@ button{cursor:pointer;pointer-events:auto}
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-add-bare"></view>新建路线</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-history-bare"></view>浏览记录</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-settings-bare"></view>设置</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-home-bare"></view>首页</span>
+          <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-search-bare"></view>搜索</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-filter-bare"></view>筛选</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-favorite-bare"></view>收藏</span>
           <span style="display:flex;align-items:center;gap:7px"><view class="glyph glyph-share-bare"></view>分享</span>
@@ -1644,7 +1646,7 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint">盒 20、描边按 <code>2 × 24 ÷ 20 = 2.4</code> 写回 viewBox，屏幕上仍是 2px。⚠ 不能拿 24 盒那版改个 <code>width</code>：线宽写在 SVG 里，缩盒会一起缩，屏幕线宽会掉到 1.67px。<br>更多在裸档是实心三枚点（点径 2.9 / 跨度 13.8）。T18-09（点径 2.0 / 跨度 12）<view class="glyph glyph-more" style="display:inline-block;vertical-align:-3px;margin:0 3px"></view> 自 v1.25 起为旧档，正文用 <code>.glyph-more-bare</code>。</p>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-20</span></summary><span class="g-cls">.bn-ico.<b>&lt;名&gt;</b>（底栏档）</span><span class="g-src">24 盒 · 形状 ×1.12 · 描边 1.607（= 1.8px 屏幕）· 墨迹 17.0~18.8</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-20</span></summary><span class="g-cls">.bn-ico.<b>&lt;名&gt;</b>（底栏档）</span><span class="g-src">24 盒 · 形状 ×1.12 · 描边 1.607（= 1.8px 屏幕）· 墨迹 17.0~19.2</span></details></figcaption>
       <div class="g-stage">
         <div class="g-bn-demo">
           <nav class="bnav" aria-label="底部导览">
@@ -1666,7 +1668,7 @@ button{cursor:pointer;pointer-events:auto}
 <span class="bn-ico edit"></span><span class="bn-ico compose"></span><span class="bn-ico delete"></span><span class="bn-ico reply"></span><span class="bn-ico drag"></span><span class="bn-ico cut"></span><span class="bn-ico copy"></span>
 <span class="bn-ico paste"></span><span class="bn-ico send"></span><span class="bn-ico attach"></span><span class="bn-ico quote"></span><span class="bn-ico report"></span><span class="bn-ico pin"></span><span class="bn-ico bookmark"></span><span class="bn-ico bell"></span><span class="bn-ico message"></span><span class="bn-ico at"></span><span class="bn-ico clock"></span><span class="bn-ico check-circle"></span><span class="bn-ico clipboard"></span>
         </div>
-        <p class="g-hint">底栏那一格比圆钮大一号：<code>.bn-ico.home</code> 墨迹 18.8、<code>.search</code> 18.3。本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~18.8，与 home / search 同粗。上面一排从左到右：home、search 是原有件，其余是新补的底栏档。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
+        <p class="g-hint">底栏那一格比圆钮大一号：本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~19.2，与圆钮档同粗。上面一排从左到右：home、search 与其余底栏档同源（形状与主档、裸档逐字相同）。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 及 T18-11/58 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-21~35</span></summary><span class="g-cls">.glyph-info .glyph-warning .glyph-fail .glyph-tick .glyph-calendar .glyph-refresh .glyph-external .glyph-person .glyph-lock .glyph-file .glyph-upload .glyph-help .glyph-minus .glyph-image .glyph-eye</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0~17.2</span></details></figcaption>
@@ -1777,6 +1779,16 @@ button{cursor:pointer;pointer-events:auto}
           <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-compose-bare"></view>写一条</view>
         </div>
         <p class="g-hint">圆角纸框 <code>5.0~19.0</code>（r1.9）右上角让给铅笔：顶边止于 <code>x11.4</code>、右边起于 <code>y13.2</code>；实心铅笔尖 <code>(11.2,12.6)</code>、尾 <code>(17.53,4.22)/(19.58,6.27)</code>，与 T18-36 同源，填色外走 1 单位同色描边磨圆。<br><b>与同族分工</b>：本件是「新建文本 / 写一条」；T18-36 <code>edit</code> 是两行文本 + 铅笔，用于「编辑这段文本 / 改某一项」；T18-18 <code>add</code> 是通用加号；T18-30 <code>file</code> 是闭合折角文档 —— 纸框右上缺口是分界，封成折角就撞文件件。</p>
+      </div>
+    </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-58</span></summary><span class="g-cls">.glyph .glyph-search / .glyph-search-bare（搜索 · 放大镜）</span><span class="g-src">24 盒 · 描边 2px · 圆 r6 @ 10.5 + 柄 15,15→20,20 · 墨迹约 17.5×17.5</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-search"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-search-bare" style="color:var(--brand-ink)"></view><view class="glyph glyph-search"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-search-bare"></view>搜索站点</view>
+        </div>
+        <p class="g-hint">与 Flutter <code>SlateGlyphKind.search</code> 同源：圆 <code>r6 @ (10.5,10.5)</code>、柄 <code>(15,15)→(20,20)</code>。三档同 path：主档 <code>.glyph-search</code>（24 盒 / 2）、裸档 <code>.glyph-search-bare</code>（20 盒 / 2.4）、底栏档 <code>.bn-ico.search</code>（形状 ×1.12 / 1.607）。<br>搜索框内 15px 的 <code>.find-icon</code> 是 T17-11 旧件，不在本三档口径内。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
