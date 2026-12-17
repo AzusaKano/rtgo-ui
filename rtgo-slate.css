@@ -621,6 +621,7 @@ button::after{display:none;width:0;height:0;border:0}
   line-height:1;
   white-space:nowrap;
 }
+.swap-btn .glyph{margin-right:6px}
 
 /* ===== T08-06 站内换乘几何推定 — index:366-369 ===== */
 .inner-transfer{
@@ -1048,7 +1049,8 @@ button::after{display:none;width:0;height:0;border:0}
 .recent-list{display:inline-flex;gap:8px;width:max-content;padding:2px 0}
 .recent-combo{display:inline-flex;align-items:center;gap:7px;flex:none;padding:7px 14px;box-sizing:border-box;background:var(--fill);color:var(--text);border-radius:var(--radius-pill);font-size:var(--fs-sub-13);font-weight:400;line-height:1;max-width:72vw}
 .recent-combo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.recent-del{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--fill);color:var(--text-2);font-size:12px;line-height:16px;text-align:center}
+.recent-del{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--fill);color:var(--text-2);display:flex;align-items:center;justify-content:center}
+.recent-del .glyph{width:10px;height:10px}
 
 /* ===== T14-02 局部淡入 — index:878-892 ===== */
 @keyframes rail-fade-in{
@@ -1088,7 +1090,7 @@ button::after{display:none;width:0;height:0;border:0}
 .custom-dwell-input{width:52px;min-height:36px;padding:0 8px;text-align:center;font-size:var(--fs-sub-13);border-radius:var(--radius-chip)}
 .custom-dwell-unit{font-size:var(--fs-small-12);color:var(--text-2)}
 .custom-stop-del{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--danger);font-size:var(--fs-strong-18);line-height:1;background:var(--fill)}
-.del-x-icon{transform: translateY(-2px)}
+.glyph-close.del-x-icon{width:16px;height:16px}
 
 /* ===== T04-03/04 卡外标题与区块 — index:1067-1086 ===== */
 .page-h2{margin:0 0 10px;padding-left:21px}
@@ -1143,10 +1145,9 @@ button::after{display:none;width:0;height:0;border:0}
   white-space:nowrap;overflow:hidden}
 .dt-value .is-now{color:var(--brand)}
 .dt-sub{margin-left:6px;font-size:var(--fs-sub-13);font-weight:400;color:var(--text-3)}
-/* 历史箭头（勿新增）：字符 ▾，靠字体渲染，墨迹随字号档位漂。新页面用 T18-03。 */
-/* 下拉小三角：2026-11-07 由 12px 字符 ▾ 换成 T18-05 图形件（母本同步改）。
+/* 下拉小三角：2026-11-07 由 12px 字符 ▾ 换成 T18-05 图形件（母本同步改）；-2px 为母本真机定稿的下压量。
    inline-block 必须带 .dt-value 前缀：.glyph 基类也给 display:block，同特异性只靠先后顺序分胜负。 */
-.dt-value .dt-chev{display:inline-block;margin-left:6px;color:var(--text-3)}
+.dt-value .dt-chev{display:inline-block;margin-left:6px;vertical-align:-2px;color:var(--text-3)}
 .dt-grid.page-dt{margin-left:11px;margin-right:11px;margin-top:12px}
 
 /* ===== T07-11 第 x 程徽标 — index:1199-1204 ===== */
@@ -1257,7 +1258,7 @@ button::after{display:none;width:0;height:0;border:0}
 .sheet-mask.is-hidden .sheet-panel,.sheet-mask.is-hidden .station-picker-panel,.picker-hidden .station-picker-panel{animation:none}
 .sheet-head,.station-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 13px}
 .sheet-title,.station-picker-title{font-size:var(--fs-title-21);font-weight:800}
-.sheet-close,.station-picker-close{flex:0 0 42px;width:42px;height:42px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--card);box-shadow:var(--shadow-pop);overflow:hidden}
+.sheet-close,.station-picker-close{flex:0 0 42px;width:42px;height:42px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--text-strong);box-shadow:var(--shadow-pop);overflow:hidden}
 .station-picker-head-acts{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .station-picker-map{flex:0 0 auto;height:42px;padding:0 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--shadow-pop);overflow:hidden;color:var(--text-strong);font-size:var(--fs-small-12);font-weight:650;line-height:1}
 .station-picker-map-label{white-space:nowrap}
@@ -1410,8 +1411,7 @@ button::after{display:none;width:0;height:0;border:0}
 .nb-sheet-title{font-size:var(--fs-title-21);font-weight:800;line-height:1.25}
 .nb-sheet-close{flex:0 0 42px;width:42px;height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   border:1px solid var(--border);border-radius:50%;background:var(--card);overflow:hidden;
-  box-shadow:var(--shadow-pop)}
-.nb-sheet-close-x{display:block;line-height:1;font-size:30px;font-family:Arial,sans-serif;font-weight:400;color:var(--text-strong)}
+  box-shadow:var(--shadow-pop);color:var(--text-strong)}
 .nb-gate-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-bottom:24px}
 .nb-gate{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
 .nb-gate-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -1507,8 +1507,7 @@ button::after{display:none;width:0;height:0;border:0}
 .sd-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 13px}
 .sd-head-title{font-size:var(--fs-title-21);font-weight:800;line-height:1.25}
 .sd-close{flex:0 0 42px;width:42px;height:42px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--border);border-radius:50%;background:var(--card);overflow:hidden;box-shadow:var(--shadow-pop)}
-.sd-close-x{display:block;line-height:1;font-size:30px;font-family:Arial,sans-serif;font-weight:400;color:var(--text-strong)}
+  border:1px solid var(--border);border-radius:50%;background:var(--card);overflow:hidden;box-shadow:var(--shadow-pop);color:var(--text-strong)}
 .sd-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 -14px;padding:0 14px}/* 通栏化（2026-11-01 照 intercity-guide）：滚动裁剪边界退到面板边缘，内容内缩不变 */
 .sd-id{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:12px 14px;
   border-radius:var(--radius-box);background:var(--card);border:1px solid transparent}
@@ -3093,8 +3092,7 @@ button::after{display:none;width:0;height:0;border:0}
 .ig-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 13px}
 .ig-head-title{font-size:var(--fs-title-21);font-weight:800;line-height:1.25}
 .ig-close{flex:0 0 42px;width:42px;height:42px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--border);border-radius:50%;background:var(--card);overflow:hidden;box-shadow:var(--shadow-pop)}
-.ig-close-x{display:block;line-height:1;font-size:30px;font-family:Arial,sans-serif;font-weight:400;color:var(--text-strong)}
+  border:1px solid var(--border);border-radius:50%;background:var(--card);overflow:hidden;box-shadow:var(--shadow-pop);color:var(--text-strong)}
 .ig-close{transition:transform var(--dur-press) var(--ease-press),background-color .25s ease,opacity .25s ease}
 
 /* ── 唯一滚动区（通栏化）── */

@@ -3,6 +3,18 @@
 > 格式：版本 · 日期 · 变更（按件号表 T-ID 锚定）。**ID 永不复用**：某件被否决升级 A 时改表不改号。
 > 破坏性变更标 ⚠。
 
+## v1.37 — 2026-12-18（字符换图形件后的容器规则回收）
+
+按母本现行样式补齐 2026-11-07 字符→T18 之后的容器规则；`.expand-btn` / `.tt-chevron` 等 CSS 几何件在母本未迁，维持原值。
+
+- **T05-07 `.dt-value .dt-chev`**：补 `vertical-align:-2px`（母本真机定稿）。
+- **T06-04 `.swap-btn .glyph`**：新增 `margin-right:6px`。
+- **T07-07 `.recent-del`**：改 flex 居中、去字符字号补丁；新增 `.recent-del .glyph` 10px。
+- **T12-10 `.glyph-close.del-x-icon`**：16px，替换旧字符位移补丁 `translateY(-2px)`。
+- **T10-05 / T19-02 关闭钮**：`.sheet-close,.station-picker-close` / `.nb-sheet-close` / `.sd-close` / `.ig-close` 补外壳 `color:var(--text-strong)`；清出字符类 `.nb-sheet-close-x` / `.sd-close-x` / `.ig-close-x`。
+- **核对注记**：母本 `.line-expand-arrow` 已用 T18-04 + `rotate(180deg)` 翻转（资产 v1.18 已收）；`.expand-btn` / `.route-detail-entry` / `.leg-toggle` / `.tt-chevron` / `.nav-chev` / `.ig-chev` 仍为 CSS 几何件，件号表登记「母本未迁」。
+- **gallery / 文档**：T05-06 / T05-07 / T06-04 / T07-07 / T10-02 / T11-04 / T12-05 / T18 对照 / T19-01 样片与 class 列表换成 T18 图形件；件号表与组件手册同步。
+
 ## v1.36 — 2026-12-17（T18-01 / T18-02 恢复圆钮紧凑轮廓）
 
 `back` / `close` 保持 24 盒 / 2，几何按旧版等效尺寸重新烘入，恢复 42 圆钮中的紧凑观感。

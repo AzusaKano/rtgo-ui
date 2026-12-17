@@ -464,7 +464,7 @@ button{cursor:pointer;pointer-events:auto}
       <div class="g-stage">
         <div class="station-pair">
           <view class="station-slot is-origin" data-hover-class="press-flat"><text class="station-slot-label">出发站</text><text class="station-slot-value">体育西路</text></view>
-          <view class="station-swap" data-hover-class="press-scale"><text class="swap-face">⇄</text></view>
+          <view class="station-swap" data-hover-class="press-scale"><view class="swap-face"><view class="glyph glyph-swap"></view></view></view>
           <view class="station-slot is-dest" data-hover-class="press-flat"><text class="station-slot-label">到达站</text><text class="station-slot-value is-empty">选择站点…</text></view>
         </div>
         <p class="g-hint">按压态半径 13=容器 14−1px 描边（外侧），内侧直角——底色必须跟着容器圆角走。</p>
@@ -476,7 +476,7 @@ button{cursor:pointer;pointer-events:auto}
           <div class="station-slot is-input" data-hover-class="press-flat">
             <div class="station-manual-line"><input class="station-manual-input" value="体育西路"><view class="station-manual-pick" data-hover-class="press"><view class="pick-icon"><view></view><view></view><view></view></view></view></div>
           </div>
-          <div class="station-manual-swap"><button class="swap-btn is-mini" data-hover-class="press-scale">⇄ 交换</button></div>
+          <div class="station-manual-swap"><button class="swap-btn is-mini" data-hover-class="press-scale"><view class="glyph glyph-swap"></view>交换</button></div>
           <div class="station-slot is-input" data-hover-class="press-flat">
             <div class="station-manual-line"><input class="station-manual-input" placeholder="到达站" placeholder-class="input-ph"><view class="station-manual-pick" data-hover-class="press"><view class="pick-icon"><view></view><view></view><view></view></view></view></div>
           </div>
@@ -486,8 +486,8 @@ button{cursor:pointer;pointer-events:auto}
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T05-07</span></summary><span class="g-cls">.dt-grid .dt-field .dt-hit .dt-label .dt-value .is-now .dt-sub .dt-chev .page-dt</span><span class="g-src">index:1174-1188</span></details></figcaption>
       <div class="g-stage bg-page">
         <div class="dt-grid page-dt">
-          <div class="dt-field"><div class="dt-hit" data-hover-class="press-flat"><div class="dt-label">出发日期</div><div class="dt-value"><span class="is-now">今天</span><span class="dt-sub">10-30</span><span class="dt-chev">▾</span></div></div></div>
-          <div class="dt-field"><div class="dt-hit" data-hover-class="press-flat"><div class="dt-label">出发时间</div><div class="dt-value"><span class="is-now">现在</span><span class="dt-sub">08:00</span><span class="dt-chev">▾</span></div></div></div>
+          <div class="dt-field"><div class="dt-hit" data-hover-class="press-flat"><div class="dt-label">出发日期</div><div class="dt-value"><span class="is-now">今天</span><span class="dt-sub">10-30</span><view class="glyph glyph-caret-down dt-chev"></view></div></div></div>
+          <div class="dt-field"><div class="dt-hit" data-hover-class="press-flat"><div class="dt-label">出发时间</div><div class="dt-value"><span class="is-now">现在</span><span class="dt-sub">08:00</span><view class="glyph glyph-caret-down dt-chev"></view></div></div></div>
         </div>
         <p class="g-hint">品牌色「今天/现在」=「这是默认的当下」信号（体系口径）。</p>
       </div>
@@ -521,7 +521,7 @@ button{cursor:pointer;pointer-events:auto}
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T06-03/04/05</span></summary><span class="g-cls">.share-btn[disabled] .swap-btn .station-select-btn .station-input-row .station-input</span><span class="g-src">index:616-618,755-769</span></details></figcaption>
       <div class="g-stage">
         <div class="station-input-row"><input class="input station-input" value="体育西路"><button class="station-select-btn" data-hover-class="press-scale">选择</button></div>
-        <button class="swap-btn" data-hover-class="press" style="margin-top:10px">⇄ 交换</button>
+        <button class="swap-btn" data-hover-class="press" style="margin-top:10px"><view class="glyph glyph-swap"></view>交换</button>
         <button class="share-btn" disabled style="margin-top:10px">保存路线（disabled · opacity .7）</button>
         <view class="share-canvas"></view>
       </div>
@@ -591,7 +591,7 @@ button{cursor:pointer;pointer-events:auto}
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T07-07 · T13-02</span></summary><span class="g-cls">.recent .recent-head .recent-label .recent-clear .recent-list .recent-combo .recent-combo-text .recent-del .recent-scroll-wrap .recent-scroll .hscroll-fade</span><span class="g-src">index:840-869</span></details></figcaption>
       <div class="g-stage">
         <div class="recent"><div class="recent-head"><text class="recent-label">最近查询</text><text class="recent-clear">清空</text></div>
-          <div class="recent-scroll-wrap"><div class="recent-scroll"><div class="recent-list"><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">体育西路 → 广州塔</text><view class="recent-del">×</view></view><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">竹料（城际） → 番禺（城际）</text><view class="recent-del">×</view></view><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">科韵路 → 万胜围</text><view class="recent-del">×</view></view></div></div><div class="hscroll-fade"></div></div>
+          <div class="recent-scroll-wrap"><div class="recent-scroll"><div class="recent-list"><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">体育西路 → 广州塔</text><view class="recent-del"><view class="glyph glyph-close"></view></view></view><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">竹料（城际） → 番禺（城际）</text><view class="recent-del"><view class="glyph glyph-close"></view></view></view><view class="recent-combo" data-hover-class="press"><text class="recent-combo-text">科韵路 → 万胜围</text><view class="recent-del"><view class="glyph glyph-close"></view></view></view></div></div><div class="hscroll-fade"></div></div>
         </div>
       </div>
     </figure>
@@ -796,7 +796,7 @@ button{cursor:pointer;pointer-events:auto}
             <div class="dtp-panel">
               <div class="dtp-head"><text class="dtp-title">选择出发时间</text></div>
               <div class="dtp-input-row"><div class="dtp-input-wrap"><input class="dtp-input" value="08:30"><view class="dtp-input-hit"></view></div><text class="dtp-quick" data-hover-class="press-scale">现在</text></div>
-              <div class="dtp-month"><view class="dtp-nav" data-hover-class="dtp-press-round">‹</view><text class="dtp-month-label">2026年10月</text><view class="dtp-nav" data-hover-class="dtp-press-round">›</view></div>
+              <div class="dtp-month"><view class="dtp-nav" data-hover-class="dtp-press-round"><view class="glyph glyph-switch-left"></view></view><text class="dtp-month-label">2026年10月</text><view class="dtp-nav" data-hover-class="dtp-press-round"><view class="glyph glyph-switch-right"></view></view></div>
               <div class="dtp-week"><text class="dtp-week-cell">日</text><text class="dtp-week-cell">一</text><text class="dtp-week-cell">二</text><text class="dtp-week-cell">三</text><text class="dtp-week-cell">四</text><text class="dtp-week-cell">五</text><text class="dtp-week-cell">六</text></div>
               <div class="dtp-grid">
                 <div class="dtp-cell is-out" data-hover-class="dtp-press-flat"><view class="dtp-cell-inner">27</view></div><div class="dtp-cell" data-hover-class="dtp-press-flat"><view class="dtp-cell-inner">28</view></div><div class="dtp-cell is-selected" data-hover-class="dtp-press-flat"><view class="dtp-cell-inner">29</view></div><div class="dtp-cell is-today" data-hover-class="dtp-press-flat"><view class="dtp-cell-inner">30</view></div><div class="dtp-cell is-disabled"><view class="dtp-cell-inner">31</view></div><div class="dtp-cell is-disabled"><view class="dtp-cell-inner">1</view></div><div class="dtp-cell is-disabled"><view class="dtp-cell-inner">2</view></div>
@@ -864,7 +864,7 @@ button{cursor:pointer;pointer-events:auto}
         <div class="ex-empty" style="margin-top:10px">本站暂无登记出入口，点「新增」开始补录。</div>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-01 · T11/T12 sd 族</span></summary><span class="g-cls">.sd-mask .sd-panel .sd-head .sd-head-title .sd-close .sd-close-x .sd-body .sd-id .sd-id-main .sd-name .sd-sub .sd-nav .sd-nav-glyph .sd-tabs .sd-map .sd-sec .sd-sec-head .sd-sec-title .sd-st .sd-pill .sd-st-main .sd-st-to .sd-st-time .sd-strong .sd-ex .sd-ex-letter .sd-ex-main .sd-ex-road .sd-ex-guide .sd-ex-bus .sd-ex-bus-tag .sd-it .sd-it-name .sd-it-loc .sd-fac-cards .sd-fac-card .sd-fac-icon .sd-fac-glyph .sd-fac-gl-lift .sd-fac-gl-gate .sd-fac-gl-wc .sd-fac-main .sd-fac-name .sd-fac-loc .sd-fac-text .sd-empty</span><span class="g-src">station-detail-panel.wxss</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-01 · T11/T12 sd 族</span></summary><span class="g-cls">.sd-mask .sd-panel .sd-head .sd-head-title .sd-close .sd-body .sd-id .sd-id-main .sd-name .sd-sub .sd-nav .sd-nav-glyph .sd-tabs .sd-map .sd-sec .sd-sec-head .sd-sec-title .sd-st .sd-pill .sd-st-main .sd-st-to .sd-st-time .sd-strong .sd-ex .sd-ex-letter .sd-ex-main .sd-ex-road .sd-ex-guide .sd-ex-bus .sd-ex-bus-tag .sd-it .sd-it-name .sd-it-loc .sd-fac-cards .sd-fac-card .sd-fac-icon .sd-fac-glyph .sd-fac-gl-lift .sd-fac-gl-gate .sd-fac-gl-wc .sd-fac-main .sd-fac-name .sd-fac-loc .sd-fac-text .sd-empty</span><span class="g-src">station-detail-panel.wxss</span></details></figcaption>
       <div class="g-stage pad0">
         <div class="demo-viewport" style="height:78vh">
           <div class="sd-mask demo-mask" style="animation:none">
@@ -892,7 +892,7 @@ button{cursor:pointer;pointer-events:auto}
         </div>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-01</span></summary><span class="g-cls">.nb-sheet-mask .nb-sheet-panel .nb-sheet-hidden .nb-sheet-head .nb-sheet-title .nb-sheet-close .nb-sheet-close-x .nb-gate-wrap .nb-gate .nb-gate-icon .nb-gate-title .nb-gate-sub .nb-gate-actions .nb-gate-btn .is-primary · .nb-loc .nb-loc-main .nb-loc-name .nb-loc-sub .nb-act · .nb-head .nb-list .nb-empty .nb-row .nb-row-main .nb-row-top .nb-row-name .nb-row-dist .nb-row-lines · .nb-map-wrap .nb-map .nb-map-tag · .nb-done .is-dim</span><span class="g-src">map-station-picker.wxss</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-01</span></summary><span class="g-cls">.nb-sheet-mask .nb-sheet-panel .nb-sheet-hidden .nb-sheet-head .nb-sheet-title .nb-sheet-close .nb-gate-wrap .nb-gate .nb-gate-icon .nb-gate-title .nb-gate-sub .nb-gate-actions .nb-gate-btn .is-primary · .nb-loc .nb-loc-main .nb-loc-name .nb-loc-sub .nb-act · .nb-head .nb-list .nb-empty .nb-row .nb-row-main .nb-row-top .nb-row-name .nb-row-dist .nb-row-lines · .nb-map-wrap .nb-map .nb-map-tag · .nb-done .is-dim</span><span class="g-src">map-station-picker.wxss</span></details></figcaption>
       <div class="g-stage pad0">
         <div class="demo-viewport" style="height:78vh">
           <div class="nb-sheet-mask demo-mask" id="nbMask" style="animation:none">
@@ -959,7 +959,7 @@ button{cursor:pointer;pointer-events:auto}
           <div class="dtp-mask" style="animation:none">
             <div class="dtp-panel" style="animation:none">
               <div class="dtp-head"><text class="dtp-title">选择出发时间</text></div>
-              <div class="dtp-month"><view class="dtp-nav">‹</view><text class="dtp-month-label">2026年12月</text><view class="dtp-nav">›</view></div>
+              <div class="dtp-month"><view class="dtp-nav"><view class="glyph glyph-switch-left"></view></view><text class="dtp-month-label">2026年12月</text><view class="dtp-nav"><view class="glyph glyph-switch-right"></view></view></div>
               <div class="dtp-week"><text class="dtp-week-cell">日</text><text class="dtp-week-cell">一</text><text class="dtp-week-cell">二</text><text class="dtp-week-cell">三</text><text class="dtp-week-cell">四</text><text class="dtp-week-cell">五</text><text class="dtp-week-cell">六</text></div>
               <div class="dtp-grid">
                 <div class="dtp-cell is-out"><view class="dtp-cell-inner">29</view></div><div class="dtp-cell is-out"><view class="dtp-cell-inner">30</view></div><div class="dtp-cell"><view class="dtp-cell-inner">1</view></div><div class="dtp-cell"><view class="dtp-cell-inner">2</view></div><div class="dtp-cell"><view class="dtp-cell-inner">3</view></div><div class="dtp-cell"><view class="dtp-cell-inner">4</view></div><div class="dtp-cell"><view class="dtp-cell-inner">5</view></div>
@@ -1033,7 +1033,7 @@ button{cursor:pointer;pointer-events:auto}
       <div class="g-stage bg-page">
         <div class="custom-stops"><div class="custom-stops-head"><text style="font-weight:800;font-size:13px">中转点</text></div>
           <div class="custom-stops-empty">还没添加中转点。自定义换乘会把路线拆成多段分别查询。</div>
-          <div class="custom-stop-row"><text class="custom-stop-no">1</text><view class="custom-stop-pick input" style="min-height:40px;display:flex;align-items:center">珠江新城</view><div class="custom-dwell"><text class="custom-dwell-label">停留</text><input class="custom-dwell-input input" value="5"><text class="custom-dwell-unit">分</text></div><view class="custom-stop-del" data-hover-class="press-scale"><text class="del-x-icon">×</text></view></div>
+          <div class="custom-stop-row"><text class="custom-stop-no">1</text><view class="custom-stop-pick input" style="min-height:40px;display:flex;align-items:center">珠江新城</view><div class="custom-dwell"><text class="custom-dwell-label">停留</text><input class="custom-dwell-input input" value="5"><text class="custom-dwell-unit">分</text></div><view class="custom-stop-del" data-hover-class="press-scale"><view class="glyph glyph-close del-x-icon"></view></view></div>
         </div>
         <div class="er-addnode" style="margin-top:10px"><button class="er-addnode-btn chip" data-hover-class="press-flat">＋ 新增站节点</button></div>
         <div class="er-body">
@@ -1041,7 +1041,7 @@ button{cursor:pointer;pointer-events:auto}
           <div class="er-body-sub"><text class="er-count">节点 2 · 城际 · 坐标 23.28,113.40</text><text class="er-lines">站序 23</text></div>
         </div>
         <div class="ex-list" style="margin-top:10px"><div class="ex-list-head"><text class="ex-list-title">出入口清单</text><text class="ex-add">＋ 新增</text></div>
-          <div class="ex-row"><text class="ex-row-no">1</text><div class="ex-row-main"><input class="ex-name input" value="A1 · 天河路北"><div class="ex-row-sub"><view class="ex-point chip is-on" data-hover-class="press-flat">已选点</view><text class="ex-point-text">23.1291,113.3204</text><text class="ex-dist">—</text><text class="ex-reverse">反向地理：天河区天河路 299 号</text></div></div><view class="ex-del" data-hover-class="press-scale">×</view></div>
+          <div class="ex-row"><text class="ex-row-no">1</text><div class="ex-row-main"><input class="ex-name input" value="A1 · 天河路北"><div class="ex-row-sub"><view class="ex-point chip is-on" data-hover-class="press-flat">已选点</view><text class="ex-point-text">23.1291,113.3204</text><text class="ex-dist">—</text><text class="ex-reverse">反向地理：天河区天河路 299 号</text></div></div><view class="ex-del" data-hover-class="press-scale"><view class="glyph glyph-close del-x-icon"></view></view></div>
           <div class="ex-row is-todo"><text class="ex-row-no">2</text><div class="ex-row-main"><input class="ex-name input" placeholder="出入口名称" placeholder-class="ex-ph"><div class="ex-row-sub"><view class="ex-point chip" data-hover-class="press-flat">选点</view><text class="ex-dist is-warn">坐标缺失</text></div></div></div>
         </div>
         <div class="ex-station" style="margin-top:10px"><view class="station-pick" data-hover-class="press"><text>竹料</text><text class="ex-station-edit">换站</text></view><text class="ex-meta">节点 2 · 城际 · 坐标 23.28,113.40</text></div>
@@ -1057,7 +1057,7 @@ button{cursor:pointer;pointer-events:auto}
 <!-- ================= G12/T12 图标 ================= -->
 <section class="g-sec" id="s-t12">
   <h2><span class="g-secid">T12</span> 图标</h2>
-  <p class="g-note">两族：①CSS 几何 chevron（<code>.action-glyph</code> 方块取上/右边框旋转，±1.5px 真机光学补偿；translate 必须写在 rotate 前）②mask SVG 单枚图形（零色值，颜色=currentColor，深浅自适应）。图形字符（‹ ⌂ × ⇄ ▾）按原样保留，禁 emoji 化。</p>
+  <p class="g-note">两族：①CSS 几何 chevron（<code>.action-glyph</code> 方块取上/右边框旋转，±1.5px 真机光学补偿；translate 必须写在 rotate 前）②mask SVG 图形件（零色值，颜色=currentColor，深浅自适应）。母本 2026-11-07 起已把字符 <code>⌂ × ⇄ ▾</code> 全部换为 T18 图形件；仅剩 <code>.custom-entry-line-arrow</code>（›）与 exit-review 上下站（‹ ›）保留字体字形（T12-04）。</p>
   <div class="g-grid">
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T12-01/03</span></summary><span class="g-cls">.action-glyph（4 向）.tt-chevron（开合）.nav-chev .expand-btn .action-glyph.open .leg-toggle</span><span class="g-src">index:583-595,112-128 · timetable:114-124 · detail.wxss</span></details></figcaption>
       <div class="g-stage bg-checker">
@@ -1075,7 +1075,7 @@ button{cursor:pointer;pointer-events:auto}
         <div style="display:flex;gap:18px;align-items:center;color:var(--brand)">
           <i class="nb-pin" style="width:18px;height:24.6px"></i><i class="dest-glyph" style="width:18px;height:18px;color:var(--text-2)"></i><i class="station-picker-map-glyph"></i><i class="nearby-pin"></i>
           <view class="station-manual-pick" style="position:static;width:26px;height:26px"><view class="pick-icon"><view></view><view></view><view></view></view></view>
-          <view class="custom-stop-del" data-hover-class="press-scale"><text class="del-x-icon">×</text></view>
+          <view class="custom-stop-del" data-hover-class="press-scale"><view class="glyph glyph-close del-x-icon"></view></view>
         </div>
       </div>
     </figure>
@@ -1798,11 +1798,11 @@ button{cursor:pointer;pointer-events:auto}
           <div style="text-align:center"><view class="sheet-close"><view class="glyph glyph-close"></view></view><p class="g-hint" style="margin-top:6px">图形</p></div>
         </div>
         <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:14px">
-          <div style="text-align:center"><view class="sd-close"><text class="sd-close-x">×</text></view><p class="g-hint" style="margin-top:6px">sd-panel 字符版</p></div>
-          <div style="text-align:center"><view class="nb-sheet-close"><text class="nb-sheet-close-x">×</text></view><p class="g-hint" style="margin-top:6px">nb-sheet 字符版</p></div>
-          <div style="text-align:center"><view class="ig-close"><text class="ig-close-x">×</text></view><p class="g-hint" style="margin-top:6px">ig-panel 字符版</p></div>
+          <div style="text-align:center"><view class="sd-close"><view class="glyph glyph-close"></view></view><p class="g-hint" style="margin-top:6px">sd-panel</p></div>
+          <div style="text-align:center"><view class="nb-sheet-close"><view class="glyph glyph-close"></view></view><p class="g-hint" style="margin-top:6px">nb-sheet</p></div>
+          <div style="text-align:center"><view class="ig-close"><view class="glyph glyph-close"></view></view><p class="g-hint" style="margin-top:6px">ig-panel</p></div>
         </div>
-        <p class="g-hint">back / close 的两个字符类已从资产清出（核过：五个字符类均零引用、已全量换用图形件），上面只留图形版样片，<b>新页面一律用图形版</b>。下面三个字符类（sd-panel / nb-sheet / ig-panel 的 ×）同样已换图形件，资产里保留作对照。</p>
+        <p class="g-hint">back / close 的字符类已全部从资产清出（v1.37 清掉最后三个 <code>.sd-close-x</code> / <code>.nb-sheet-close-x</code> / <code>.ig-close-x</code>），外壳用 <code>color:var(--text-strong)</code> 承墨、图标走 currentColor；上面只留图形版样片，<b>新页面一律用图形版</b>。</p>
       </div>
     </figure>
   </div>
@@ -1884,7 +1884,7 @@ button{cursor:pointer;pointer-events:auto}
   <h2><span class="g-secid">T19</span> 票务指南弹层（新增页 intercity-guide）</h2>
   <p class="g-note">壳形态新档：**面板高度内容自适应、上限 86vh**（内容短的弹层用，固定 78vh 会下半截空）；滚动区**通栏化**（margin -14px 抵消面板内边距 + padding 补位，滚动裁剪边界退到面板边缘——卡片阴影不再被裁出硬边，.sd-body 同款）。</p>
   <div class="g-grid">
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T19-01/02/03/04/06/07</span></summary><span class="g-cls">.ig-mask .ig-panel .is-closing .is-hidden .ig-head .ig-head-title .ig-close .ig-close-x .ig-body .ig-lead .ig-card .ig-sys-title .blue .red .ig-p1 .ig-p2 .ig-dot .ig-pt .hl-b .hl-r .ig-switch-row .ig-switch-title .ig-foot .ig-inline-ico .ig-ico-phone .ig-ico-id .ig-ico-qr .ig-ico-card</span><span class="g-src">components/intercity-guide/intercity-guide.wxss</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T19-01/02/03/04/06/07</span></summary><span class="g-cls">.ig-mask .ig-panel .is-closing .is-hidden .ig-head .ig-head-title .ig-close .ig-body .ig-lead .ig-card .ig-sys-title .blue .red .ig-p1 .ig-p2 .ig-dot .ig-pt .hl-b .hl-r .ig-switch-row .ig-switch-title .ig-foot .ig-inline-ico .ig-ico-phone .ig-ico-id .ig-ico-qr .ig-ico-card</span><span class="g-src">components/intercity-guide/intercity-guide.wxss</span></details></figcaption>
       <div class="g-stage pad0">
         <div class="demo-viewport" style="height:auto">
           <div style="max-width:420px;margin:0 auto;position:relative;background:var(--bg);min-height:560px">
