@@ -1115,7 +1115,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
 /* ========== 4c-2) T18 自建图形件（origin=本仓：没有母本可对，查「件在 + mask + 样片」） ========== */
 /* 这一类件的真值源是本仓代码本身，所以不进母本对账；能查的是「件还在不在、尺寸还是不是那个、
-   样片有没有接上」。盒子尺寸是按墨迹反算的（19/26/16/14/7/24/13×10/20/24），改盒子等于改墨迹，
+   样片有没有接上」。盒子尺寸是按墨迹反算的（24/16/14/7/13×10/20 等），改盒子等于改墨迹，
    所以这里写死断言 —— 图形件是静态层，不会随产品设计漂。 */
 (function selfGlyphs() {
   const norm = stripComments(componentsText).replace(/\s+/g, ' ');
@@ -1125,8 +1125,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     return norm.slice(i, norm.indexOf('}', i) + 1);
   };
   const want = [
-    ['T18-01', 'glyph-back', 'width:19px;height:19px'],
-    ['T18-02', 'glyph-close', 'width:26px;height:26px'],
+    ['T18-01', 'glyph-back', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-02', 'glyph-close', 'width:24px;height:24px', "stroke-width='2'"],
     ['T18-03', 'glyph-chevron', 'width:16px;height:16px'],
     /* T18-04 的 14 盒与 stroke 3.43 是一组（= 2×24/14）：两值分开改就不再是 2px 屏幕线宽。 */
     ['T18-04', 'glyph-chevron-down', 'width:14px;height:14px', "stroke-width='3.43'"],
@@ -1137,9 +1137,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     /* T18-10 的尺寸只是壳；真正的口径是「三枚点径都是 r=1.75」，由下面那条计数断言单独看守。
        塞进本行只查「文件里有 r='1.75'」，改掉其中一枚照样过。 */
     ['T18-10', 'glyph-more-disc', 'width:24px;height:24px'],
-    /* T18-11 的 stroke-unit 2.53 是一组口径（= 2×24/19）：照抄成 2 屏幕线宽就掉到 1.58px，
-       与 T18-01 不再同粗（两个状态视觉同重是母本定下的规矩）。 */
-    ['T18-11', 'glyph-home', 'width:19px;height:19px', "stroke-width='2.53'"],
+    ['T18-11', 'glyph-home', 'width:24px;height:24px', "stroke-width='2'"],
     /* v1.23 工具类六枚：24 盒下 stroke-unit 2 就是 2px 屏幕线宽（24/24=1），
        所以 stroke 与盒是同一组口径，改盒必须同步改 stroke（= 2×24/盒）。 */
     ['T18-12', 'glyph-filter', 'width:24px;height:24px', "stroke-width='2'"],
@@ -1204,6 +1202,21 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
       hasSize && webkitMasks === 1 && stdMasks === 1 && inGallery ? '通过' : '不通过',
       '自建件无母本可对，只查件本身与样片是否在位');
   });
+  /* T18-02 / T18-11 的几何口径：close 两笔跨度 14/24；home 三条 path（含拱门），
+     缩放系数已烘进坐标，不再挂 transform。只查盒与线宽时，旧坐标会静默留在新盒里。 */
+  const closeGeomBlk = blockOf('glyph-close');
+  const closeGeomOk = closeGeomBlk.includes("d='M5 5 L19 19 M19 5 L5 19'");
+  row('T18-02', 'close 几何端点 5~19（跨度 14）', 'M5 5 L19 19',
+    closeGeomOk ? '在位' : '缺', closeGeomOk ? '通过' : '不通过',
+    '盒放大但 path 不放大时，墨迹仍只有 12px 上下');
+  const homeGeomBlk = blockOf('glyph-home');
+  const homeGeomOk = homeGeomBlk.includes("d='M4.76 10.81 L12 4.84 L19.24 10.81'")
+    && homeGeomBlk.includes('A1.62 1.62 0 0 0')
+    && homeGeomBlk.includes("d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'");
+  row('T18-11', 'home = 屋顶 + 圆角屋身 + 拱门（三 path）', '3 path',
+    homeGeomOk ? '3 path' : '缺', homeGeomOk ? '通过' : '不通过',
+    '拱门或圆角退回旧坐标时，盒与线宽断言仍会通过');
+
   /* T18-10 的点径必须三枚都对：泛型那条只查「文件里出现过 r='1.75'」，
      改掉其中一枚（或只改左右两枚）照样能过，反向注入实测过，那样断言是虚设的。
      两条 mask（webkit + 标准）× 三枚点 = 6 次，少一次就是有人动过点径。 */

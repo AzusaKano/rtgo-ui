@@ -1936,13 +1936,14 @@ button::after{display:none;width:0;height:0;border:0}
    两个宿主逐像素同源。
    线宽：Flutter 按屏幕像素给 2px，而 mask 的 SVG 会随盒子缩放 —— 故换算成 viewBox 单位
    （= 2 × 24 / 盒尺寸），每个件写死，不依赖运行时变量。
-   墨迹尺寸 = 路径跨度 × 盒/24 + 线宽，早期三件都对齐了母本对应字符的实测墨迹。
+   墨迹尺寸 = 路径跨度 × 盒/24 + 线宽；圆钮主档为 24 盒 / stroke-unit 2 / 墨迹 16~17，
+   组件定制盒（14 / 13 / 7 等）按各自容器反算，不并入主档。
    ----------------
    v1.16 起本族与 Flutter `SlateGlyphKind` 对齐（16 种），本仓出一一对应的类名；
    v1.20 增 .glyph-more（T18-09）：
      back / chevronLeft → .glyph-back（两 kind 共用一条 path，只出一枚）
        ⚠ 2026-11-08 起左右成对改用 T18-08（.glyph-switch-left / .glyph-switch-right，13 盒）：
-         单枚左箭头才用 .glyph-back；成对场合不要缩它 —— 线宽按 19 盒反算，缩盒会变细（见该件注释）。
+         单枚左箭头才用 .glyph-back；成对场合不要缩它 —— 线宽按盒尺寸反算，缩盒会变细（见该件注释）。
      close → .glyph-close · chevronRight → .glyph-chevron · chevronDown → .glyph-chevron-down
      caretDown → .glyph-caret-down（实心三角，与 chevron 不同件）· swap → .glyph-swap
      pick → .glyph-pick（照母本三横条，与 Flutter 的点线形状不同，见该件注释）
@@ -1950,7 +1951,8 @@ button::after{display:none;width:0;height:0;border:0}
      filter / sortAsc / sortDesc / favorite / favoriteOn / share → .glyph-filter / .glyph-sort-asc /
        .glyph-sort-desc / .glyph-favorite / .glyph-favorite-on / .glyph-share（v1.23 本仓自建；
        24 盒统一档，不预造 16 盒档）
-     home / search → .bn-ico.home / .bn-ico.search（在 T17-13 底栏族里，不重复造）
+     home → .glyph-home（T18-11 圆钮档）/ .bn-ico.home（T17-13 底栏档）；
+     search → .bn-ico.search（在 T17-13 底栏族里，不重复造）
      mapPin / nearbyPin → .nb-pin · mapFind → .station-picker-map-glyph
      navArrow → .sd-nav-glyph · destFlag → .dest-glyph · check → .check-glyph
    v1.26 增 T18-21~35（通用功能层 15 枚）：info / warning / error / tick / calendar / refresh /
@@ -1962,17 +1964,17 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
   mask-position:center;mask-size:contain;mask-repeat:no-repeat}
 
-/* T18-01 返回 ‹：19 盒 · path 竖向 14/24 · 描边 2px → 墨迹 13.1px（母本 26 号 ‹ 实测 13.0）
+/* T18-01 返回 ‹：24 盒 · path 竖向 14/24 · stroke-unit 2（屏幕 2px）→ 墨迹 9.0×16.0。
    兼「左箭头」：Flutter 侧 `back` 与 `chevronLeft` 共用同一条 path（glyphs.dart 里两个 case 落同一分支），
    本仓照此只出一枚。语义与「返回」不同的地方（上一页 / 上一项 / 日期后退）也用它，不要另造一个形状相同的件。 */
-.glyph-back{width:19px;height:19px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.53' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.53' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E")}
+.glyph-back{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5 8 12l7 7'/%3E%3C/svg%3E")}
 
-/* T18-02 关闭 ×：26 盒 · path 占 10/24 · 描边 2px → 墨迹 12.8px（母本 30 号 × 实测 12.77） */
-.glyph-close{width:26px;height:26px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E")}
+/* T18-02 关闭 ×：24 盒 · 两笔跨度 14/24 · stroke-unit 2（屏幕 2px）→ 墨迹 16.0×16.0。 */
+.glyph-close{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5 L19 19 M19 5 L5 19'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5 L19 19 M19 5 L5 19'/%3E%3C/svg%3E")}
 
 /* T18-03 右箭头 ›：16 盒 · path 竖向 14/24 · 描边 2px → 墨迹 11.3px */
 .glyph-chevron{width:16px;height:16px;
@@ -2066,16 +2068,14 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5.5' cy='12' r='1.75'/%3E%3Ccircle cx='12' cy='12' r='1.75'/%3E%3Ccircle cx='18.5' cy='12' r='1.75'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5.5' cy='12' r='1.75'/%3E%3Ccircle cx='12' cy='12' r='1.75'/%3E%3Ccircle cx='18.5' cy='12' r='1.75'/%3E%3C/g%3E%3C/svg%3E")}
 
-/* T18-11 回首页 ⌂（返回钮栈根态 · 2026-11-11 由资产侧字符 ⌂ 迁入）
-   19 盒 · stroke-unit 2.53（= 2px 屏幕线宽）· 屋顶 + 屋身两条 path · 墨迹≈12.8px。
-   逐值照抄母本 index.wxss:258-265：形状取 T17-13 底导 .bn-ico.home 同一条 path，只删掉那道门 ——
-   门洞在 19px 下只剩 1px 多，必然糊成实心块；删门后轮廓干净（19/21/24 盒母本都试过）。
-   盒与描边沿用 .glyph-back（T18-01），返回 / 回首页两个状态视觉同重；颜色由父级 color 给
+/* T18-11 回首页 ⌂（返回钮栈根态）
+   24 盒 · stroke-unit 2（屏幕 2px）· 屋顶 + 圆角屋身 + 拱门三条 path，墨迹约 16.5×17.0。
+   门腿中心距 4.09、门内净空约 2.1px；颜色由父级 color 给
    （background-color:currentColor），不要给图标单独写 color。用法见 gallery T03-05 样片：
    <view class="glyph {{canBack ? 'glyph-back' : 'glyph-home'}}">。 */
-.glyph-home{width:19px;height:19px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.53' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.53' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.6 L12 3.6 L20.5 10.6'/%3E%3Cpath d='M5.9 9.9 V19.3 A1.9 1.9 0 0 0 7.8 21.2 H16.2 A1.9 1.9 0 0 0 18.1 19.3 V9.9'/%3E%3C/svg%3E")}
+.glyph-home{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.76 10.81 L12 4.84 L19.24 10.81'/%3E%3Cpath d='M6.80 10.21 V18.22 A1.62 1.62 0 0 0 8.42 19.84 H15.58 A1.62 1.62 0 0 0 17.20 18.22 V10.21'/%3E%3Cpath d='M9.96 19.84 V16.09 A2.04 2.04 0 0 1 14.04 16.09 V19.84'/%3E%3C/svg%3E")}
 
 /* ── T18-12~17 工具类图标（v1.23 · 2026-11-15）──
    统一 24 盒 / stroke-unit 2（= 2px 屏幕线宽）/ 圆头圆角，墨迹落在 17×16 上下

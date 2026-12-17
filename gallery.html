@@ -1446,33 +1446,31 @@ button{cursor:pointer;pointer-events:auto}
   <h2><span class="g-secid">T18</span> 图形件（本仓自建）</h2>
   <p class="g-note">这批件的几何不再从字符照抄，而是与 Flutter 侧 <code>foundation/glyphs.dart</code> 共用同一个 <b>24×24 viewBox、同一条 path</b>：两个宿主逐像素同源。理由是字符的墨迹位置随字体与像素密度浮动（同一份样式实测：无头 Chrome 居中、桌面 Chrome 的 <code>×</code> 高 1.9px），只能靠 <code>translateY</code> 打补丁；图形件没有基线问题。线宽按 Flutter 的 2px 屏幕像素换算成 viewBox 单位（<code>2×24/盒尺寸</code>），逐件写死。</p>
   <div class="g-grid">
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-01</span></summary><span class="g-cls">.glyph .glyph-back（返回 ‹）</span><span class="g-src">19 盒 · 描边 2px · 墨迹 13.1px</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-01</span></summary><span class="g-cls">.glyph .glyph-back（返回 ‹）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 9.0×16.0px</span></details></figcaption>
       <div class="g-stage bg-page">
         <div style="display:flex;align-items:center;gap:14px">
           <view class="back" data-hover-class="press"><view class="glyph glyph-back"></view></view>
-          <view class="back" data-hover-class="press"><view class="glyph glyph-back" style="width:24px;height:24px"></view></view>
-          <view class="glyph glyph-back" style="width:19px;height:19px;color:var(--brand)"></view>
+          <view class="glyph glyph-back" style="color:var(--brand)"></view>
         </div>
         <p class="g-hint">底色来自 <code>.back</code>（42 圆 / <code>--card</code>），字形只负责墨迹；颜色走 <code>currentColor</code>，换品牌色不用改件。</p>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-11</span></summary><span class="g-cls">.glyph .glyph-home（回首页 ⌂ · 栈根态）</span><span class="g-src">19 盒 · 描边 2px（stroke-unit 2.53）· 屋顶 + 屋身两条 path</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-11</span></summary><span class="g-cls">.glyph .glyph-home（回首页 ⌂ · 栈根态）</span><span class="g-src">24 盒 · 描边 2px · 墨迹约 16.5×17.0px</span></details></figcaption>
       <div class="g-stage bg-page">
         <div style="display:flex;align-items:center;gap:14px">
           <view class="back" data-hover-class="press"><view class="glyph glyph-home"></view></view>
-          <view class="back" data-hover-class="press"><view class="glyph glyph-home" style="width:24px;height:24px"></view></view>
-          <view class="glyph glyph-home" style="width:19px;height:19px;color:var(--brand)"></view>
+          <view class="glyph glyph-home" style="color:var(--brand)"></view>
         </div>
-        <p class="g-hint">返回钮的栈根态（canBack=false，没有上一页可退，点它回首页）。形状取底导 <code>.bn-ico.home</code> 同一条 path 只删掉那道门 —— 门洞在 19px 下只剩 1px 多，保留会糊成实心块。盒与描边沿用 <code>.glyph-back</code>，两个状态视觉同重。</p>
+        <p class="g-hint">返回钮的栈根态（canBack=false，没有上一页可退，点它回首页）。屋顶、圆角屋身与拱门共用 24 盒 / 2px 口径，与 <code>.glyph-back</code> 同档。</p>
       </div>
     </figure>
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-02</span></summary><span class="g-cls">.glyph .glyph-close（关闭 ×）</span><span class="g-src">26 盒 · 描边 2px · 墨迹 12.8px</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-02</span></summary><span class="g-cls">.glyph .glyph-close（关闭 ×）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0×16.0px</span></details></figcaption>
       <div class="g-stage bg-page">
         <div style="display:flex;align-items:center;gap:14px">
           <view class="sheet-close"><view class="glyph glyph-close"></view></view>
-          <view class="sheet-close"><view class="glyph glyph-close" style="width:18px;height:18px"></view></view>
+          <view class="glyph glyph-close" style="color:var(--brand)"></view>
         </div>
-        <p class="g-hint">26 盒是为把墨迹做到 12.8px 反算出来的（30 号字符实测 12.77px）—— 盒小了叉会显瘦，盒大了会顶到圆边。</p>
+        <p class="g-hint">弹层标题栏的关闭操作；42 热区由 <code>.sheet-close</code> 等容器提供，字形本身为 24 盒主档。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-03</span></summary><span class="g-cls">.glyph .glyph-chevron（右箭头 ›）</span><span class="g-src">16 盒 · 描边 2px · 墨迹 11.3px</span></details></figcaption>
@@ -1542,7 +1540,7 @@ button{cursor:pointer;pointer-events:auto}
           <view class="glyph glyph-filter" style="color:var(--text-2)"></view>
           <view class="glyph glyph-filter" style="color:var(--brand)"></view>
         </div>
-        <p class="g-hint">漏斗轮廓，24 盒 / stroke-unit 2 / 圆头圆角。<b>不画三横条</b>：三横条已被 T18-07 <code>.glyph-pick</code> 占住（车站列表 / 线路网格入口），同框放两枚三横条分不清哪个是「打开列表」。颈宽 5 / 内净空 3 是硬下限 —— 2px 描边左右各吃 1px，再窄必糊成一团（同 T18-11 删门）。</p>
+        <p class="g-hint">漏斗轮廓，24 盒 / stroke-unit 2 / 圆头圆角。<b>不画三横条</b>：三横条已被 T18-07 <code>.glyph-pick</code> 占住（车站列表 / 线路网格入口），同框放两枚三横条分不清哪个是「打开列表」。颈宽 5 / 内净空 3 是硬下限 —— 2px 描边左右各吃 1px，再窄必糊成一团。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-13 / T18-14</span></summary><span class="g-cls">.glyph .glyph-sort-asc / .glyph .glyph-sort-desc（排序 · 正序 / 倒序）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.9×16.4 · 两枚为上下镜像</span></details></figcaption>
