@@ -967,6 +967,42 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '样片是状态口径的活文档，缺一式就漏讲');
 })();
 
+/* ========== 4c-1h) v1.40 箭头 T18 升级档（设计语言领先于母本，只加不改） ========== */
+(function arrowT18Upgrade() {
+  // .expand-btn：T18-04 基态朝下、.open 只翻图形件；旧 .action-glyph 仍原样保留
+  const eTr = findDecl(rtgo, 'css', '.expand-btn .glyph-chevron-down', 'transition', 'last');
+  const eOpen = findDecl(rtgo, 'css', '.expand-btn .glyph-chevron-down.open', 'transform', 'last');
+  const eOld = findDecl(rtgo, 'css', '.expand-btn .action-glyph', 'transform', 'last');
+  const okE = eTr && norm(eTr).includes('transform') && norm(eTr).includes('var(--dur-fade)')
+    && norm(eOpen) === 'rotate(180deg)' && eOld && norm(eOld).includes('rotate(135deg)');
+  row('T12-01b', '展开钮 T18 升级档：.expand-btn .glyph-chevron-down 走 --dur-fade，.open 仅 rotate(180deg)；旧 .action-glyph 保留',
+    'rotate(180deg) · var(--dur-fade)；旧档不动',
+    (eOpen || '缺') + ' · ' + (eTr || '缺'),
+    okE ? '通过' : '不通过',
+    '设计语言领先于母本：新样板用新档，旧宿主继续走旧档');
+
+  // .tt-main：行尾 T18-04，开合态由 .tt-main.is-open 驱动（元素色 text-3 → brand）；旧 .tt-chevron 原样保留
+  const tTr = findDecl(rtgo, 'css', '.tt-main .glyph-chevron-down', 'transition', 'last');
+  const tCol = findDecl(rtgo, 'css', '.tt-main .glyph-chevron-down', 'color', 'last');
+  const tOpen = findDecl(rtgo, 'css', '.tt-main.is-open .glyph-chevron-down', 'transform', 'last');
+  const tOpenCol = findDecl(rtgo, 'css', '.tt-main.is-open .glyph-chevron-down', 'color', 'last');
+  const tOldW = findDecl(rtgo, 'css', '.tt-chevron', 'width', 'last');
+  const okT = tTr && norm(tTr).includes('transform') && norm(tTr).includes('color')
+    && norm(tCol) === 'var(--text-3)' && norm(tOpen) === 'rotate(180deg)'
+    && norm(tOpenCol) === 'var(--brand)' && norm(tOldW) === '9px';
+  row('T09-06b', '时刻表行尾 T18 升级档：.tt-main .glyph-chevron-down 走 --dur-fade，.is-open 时仅图形件 rotate(180deg) 且转 --brand；旧 .tt-chevron 保留',
+    'rotate(180deg) · --text-3 → --brand；旧档 9px 不动',
+    (tCol || '缺') + ' → ' + (tOpenCol || '缺') + ' / ' + (tOpen || '缺'),
+    okT ? '通过' : '不通过',
+    '新页面/新样板使用 T18-04；母本未迁不影响设计语言先行');
+
+  const gUp = /class="[^"]*expand-btn[^"]*"[\s\S]{0,300}glyph-chevron-down/.test(galleryText)
+    && /class="[^"]*tt-main[^"]*"[\s\S]{0,900}glyph-chevron-down/.test(galleryText);
+  row('T12-01c', 'gallery 样片同时演示 .expand-btn 与 .tt-main 的 T18 升级档',
+    '两处样片在位', gUp ? '在位' : '缺样片', gUp ? '通过' : '不通过',
+    '升级档必须活体可点，不能只写在注释里');
+})();
+
 /* ========== 4c-1g) T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档） ==========
    弹层是 position:fixed，落点在视口上，只能按视口宽分档；findDecl 只读顶层规则
    （见本文件 127 行 rulesOf），所以这一组全部自己从媒体块里取，照 T04-10b 的写法。

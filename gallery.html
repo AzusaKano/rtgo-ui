@@ -1108,6 +1108,21 @@ button{cursor:pointer;pointer-events:auto}
         </div>
       </div>
     </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T12-01b · T09-06b</span></summary><span class="g-cls">.expand-btn .glyph-chevron-down(.open) · .tt-main .glyph-chevron-down</span><span class="g-src">设计语言领先档（v1.40；母本未迁，旧类保留）</span></details></figcaption>
+      <div class="g-stage bg-checker">
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <div class="route-actions" style="margin:0;padding:0;width:150px">
+            <button class="expand-btn" data-hover-class="expand-hover" onclick="this.querySelector('.glyph-chevron-down').classList.toggle('open')"><i class="glyph glyph-chevron-down"></i>路线预览</button>
+          </div>
+          <div class="tt-card" style="width:360px;overflow:hidden">
+            <div class="tt-row tt-main" onclick="this.classList.toggle('is-open')">
+              <view class="tt-cell tt-code"><text class="tt-train-code">C7752</text></view><view class="tt-cell tt-time tt-primary">09:05</view><view class="tt-cell tt-arrow">→</view><view class="tt-cell tt-time tt-primary">09:52</view><view class="tt-cell tt-duration">47分</view><view class="tt-cell tt-more"><i class="glyph glyph-chevron-down"></i></view>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="g-hint">T18 升级档（v1.40）：新页面与新样板一律用 <b>T18-04 <code>.glyph-chevron-down</code></b>——<code>.expand-btn</code> 的 <code>.open</code> 与 <code>.tt-main.is-open</code> 都只把图形件 <code>rotate(180deg)</code> 翻转（180ms 走 <code>--dur-fade</code>），<code>.tt-main</code> 开合颜色 <code>--text-3 → --brand</code>。旧的 <code>.action-glyph</code> / <code>.tt-chevron</code> 规则原样保留给未迁宿主；这是设计语言领先于母本的加法档，不是回收。</p>
+    </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T12-05/07/11</span></summary><span class="g-cls">.nb-pin .dest-glyph .station-picker-map-glyph .pick-icon .del-x-icon .nearby-pin</span><span class="g-src">map:213-220 · station-picker:53-55 · index:1145-1150,938-939</span></details></figcaption>
       <div class="g-stage bg-checker">
         <div style="display:flex;gap:18px;align-items:center;color:var(--brand)">

@@ -521,6 +521,7 @@ button::after{display:none;width:0;height:0;border:0}
 }
 .expand-btn .action-glyph{margin-right:5px;transform:translateY(-1.5px) rotate(135deg);transition:transform .18s ease}
 .expand-btn .action-glyph.open{transform:translateY(1.5px) rotate(-45deg)}
+/* T18 升级档规则放在 T18-04 定义之后（避免抢在图形件本体之前被同类名匹配误读）。 */
 
 /* ===== T08-11 指标字重 — index:599-601 ===== */
 .metrics .metric > view{
@@ -903,6 +904,7 @@ button::after{display:none;width:0;height:0;border:0}
   transition:transform .18s ease,border-color .18s ease;
 }
 .tt-chevron.open{transform:translate(0,2.5px) rotate(225deg);border-color:var(--brand)}
+/* T18 升级档规则放在 T18-04 定义之后（避免抢在图形件本体之前被同类名匹配误读）。 */
 .tt-detail{width:100%;padding:0 14px 15px;box-sizing:border-box;background:var(--input-on-card);border-left:3px solid var(--brand);border-bottom:1px solid var(--border);animation:rail-fade-in var(--dur-fade) ease-out}
 .tt-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 4px 12px}
 .tt-detail-train{color:var(--text);font-size:var(--fs-body-15);font-weight:850}
@@ -2007,6 +2009,14 @@ button::after{display:none;width:0;height:0;border:0}
 .glyph-chevron-down{width:14px;height:14px;
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.43' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.43' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+
+/* ===== v1.40 箭头 T18 升级档（T12-01b · 设计语言领先于母本，只加不改）=====
+   新页面/新样板统一用 T18-04 + rotate(180deg)；旧的 .action-glyph / .tt-chevron 原样保留。
+   规则必须写在 T18-04 本体之后：同类名匹配按首次出现取块。 */
+.expand-btn .glyph-chevron-down{margin-right:5px;transition:transform var(--dur-fade) ease}
+.expand-btn .glyph-chevron-down.open{transform:rotate(180deg)}
+.tt-main .glyph-chevron-down{color:var(--text-3);transition:transform var(--dur-fade) ease,color var(--dur-fade) ease}
+.tt-main.is-open .glyph-chevron-down{transform:rotate(180deg);color:var(--brand)}
 
 /* T18-05 下拉小三角 ▾（实心，与 T18-04 不是同一件）
    7 盒 · 实心三角 17.14×16.08 单位 → 墨迹 5.0×4.7px，下缘留 7.78 单位（=2.3px）。
