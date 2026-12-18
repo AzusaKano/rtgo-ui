@@ -1657,6 +1657,9 @@ button::after{display:none;width:0;height:0;border:0}
      只加不改 —— 基态 .bnav 仍是 fixed（手机单栏页一行不用改），这里只是把同一副坞
      在「栏内」这个语境下换一条定位通道。absolute 依赖 .pane 的 relative（同在本档）。 */
   .bnav.is-pane{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
+  /* T04-10 栏内顶栏：顶栏进栏后跟栏定位（顶栏基态 fixed 抓视口；栏内须走 absolute）。
+     只加不改：基态 .ios-fixed-topbar 一行不动；与 .bnav.is-pane 同门同通道。 */
+  .pane>.ios-fixed-topbar{position:absolute;top:0;left:0;right:0;margin:0 auto}
 }
 
 /* ===== T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档）=====

@@ -844,6 +844,15 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '.pane{flex:' + paneFlex + ';min-width:' + paneMinW + '} · .pane.is-detail{flex:' + mainFlex + ';max-width:' + mainMaxW + '}',
     flexOk ? '通过' : '不通过',
     '契约只写在注释里时，宿主拿到资产仍要自己写 inline 才分得开栏 —— 视觉对、可复用性不对');
+
+  // 栏内顶栏必须跟栏定位：基态顶栏 fixed 抓视口，放进 .pane 后不跟栏就会横跨右栏。
+  const ptPos = pick('.pane>.ios-fixed-topbar', 'position');
+  const ptBase = findDecl(rtgo, 'css', '.ios-fixed-topbar', 'position', 'last');
+  row('T04-10e', '栏内顶栏跟栏定位：790 档内 .pane>.ios-fixed-topbar 走 absolute（基态 .ios-fixed-topbar 仍 fixed，只加不改）',
+    '.pane>.ios-fixed-topbar{position:absolute;top:0;left:0;right:0;margin:0 auto} · 基态 .ios-fixed-topbar:fixed',
+    '.pane>.ios-fixed-topbar:' + ptPos + ' · 基态:' + ptBase,
+    ptPos && norm(ptPos) === 'absolute' && ptBase && norm(ptBase) === 'fixed' ? '通过' : '不通过',
+    '栏里有顶栏（坞上有 tab）时，顶栏漏写跟栏定位就会 fixed 盖住另一栏；基态 fixed 保留，只门 790 档');
 })();
 
 /* ========== 4c-1d) T04-11 坞·栏内档 + 动作组合 ========== */
