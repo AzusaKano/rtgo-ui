@@ -742,7 +742,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
 /* ========== 4c-1) T16-05c 大屏阈值：媒体查询字面量 ≡ --page-max；.app/.screen-body 必须 border-box ========== */
 (function wideThreshold() {
-  // 媒体查询不吃 var()，阈值只能写字面量；这里把「媒体查询里的 1180」与「--two-col-min」绑死，
+  // 媒体查询不吃 var()，阈值只能写字面量；这里把「媒体查询里的 790」与「--two-col-min」绑死，
   // 改 --two-col-min 忘了同步媒体查询 → 红。min-width 专项匹配，不误抓 430/340 两个 max-width 档。
   // ⚠ 780 那一档不在这里：它管的是弹层这类视口级表面，与 --page-max 绑死，由 T10-08a 看守。
   const pmRaw = rtgoTokenMap.get('--page-max');
@@ -750,13 +750,14 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const allMq = [...stripComments(rtgoText).replace(/\s+/g, '').matchAll(/@media\(min-width:(\d+)px\)/g)].map(m => m[1]);
   const tcRaw = rtgoTokenMap.get('--two-col-min');
   const tcN = tcRaw ? (String(tcRaw).match(/(\d+)/) || [])[1] : null;
-  // 双栏档门：媒体查询字面量 ≡ --two-col-min，且 --two-col-min 自己 ≡ 358 + 14 + --page-max + 28
-  const calcN = pmN != null ? String(358 + 14 + Number(pmN) + 28) : null;
-  const mqOk = tcN != null && allMq.includes(tcN) && calcN != null && tcN === calcN;
-  row('T16-05c', '双栏档门 @media(min-width:Npx) ≡ --two-col-min ≡ 358+14+--page-max+28（三处绑死）',
-    '--two-col-min=' + (tcRaw || '缺') + ' / 媒体档 ' + (calcN || '?') + 'px',
+  // 双栏档门：媒体查询字面量 ≡ --two-col-min，且 --two-col-min 自己 ≡ 358 + 14 + 390 + 28
+  // （390 = 双栏右栏最小宽，约一台手机；右栏上限仍是 --page-max 780）
+  const calcN = String(358 + 14 + 390 + 28);
+  const mqOk = tcN != null && allMq.includes(tcN) && tcN === calcN;
+  row('T16-05c', '双栏档门 @media(min-width:Npx) ≡ --two-col-min ≡ 358+14+390+28（三处绑死；390=右栏最小宽）',
+    '--two-col-min=' + (tcRaw || '缺') + ' / 媒体档 ' + calcN + 'px',
     '--two-col-min=' + (tcN || '缺') + ' / 实测媒体档 ' + (allMq.join('/') || '缺'),
-    mqOk ? '通过' : '不通过', '改 --page-max 或档门任一，三处必须同步');
+    mqOk ? '通过' : '不通过', '改 --two-col-min、右栏最小宽或媒体档任一，三处必须同步');
 
   // 780 已含左右各 14 的前提是 border-box；改成 content-box 会让「顶满发生在 780」整个失效。
   const appBox = findDecl(rtgo, 'css', '.app', 'box-sizing', 'last');
@@ -788,7 +789,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     'calc(var(--page-pad) + max(env(safe-area-inset-bottom),…))', barePad, okBare ? '通过' : '不通过');
 })();
 
-/* ========== 4c-1c) T04-10 双栏四件：.pane-body ≡ .screen-body（逐值同源）+ 形状在 1180 档 ========== */
+/* ========== 4c-1c) T04-10 双栏四件：.pane-body ≡ .screen-body（逐值同源）+ 形状在 790 档 ========== */
 (function paneTray() {
   const props = ['padding', 'max-width', 'box-sizing', 'margin'];
   const diffs = [];
@@ -807,8 +808,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '6 项全同', diffs.length ? diffs.join(' ; ') : '6 项全同', diffs.length ? '不通过' : '通过',
     '改一侧忘了改另一侧 → 红（坞/顶栏预留口径必须两套骨架一致）');
 
-  // 形状必须写进 1180 档：宽屏才分栏，窄屏 .pane 退化成普通块，不半套 flex。
-  const wide = rtgo.css.media.filter(m => /min-width:\s*1180px/.test(m.cond)).flatMap(m => m.rules);
+  // 形状必须写进 790 档：宽屏才分栏，窄屏 .pane 退化成普通块，不半套 flex。
+  const wide = rtgo.css.media.filter(m => /min-width:\s*790px/.test(m.cond)).flatMap(m => m.rules);
   const pick = (sel, prop) => {
     const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
     return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
@@ -818,11 +819,11 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const paneDisp = pick('.pane', 'display'), panePos = pick('.pane', 'position');
   const scrollOk = pick('.pane-scroll', 'overflow-y') != null || pick('.pane-scroll', 'height') != null;
   const inWide = rowDisp && rowGap && paneDisp && panePos && scrollOk;
-  row('T04-10b', '分栏形状全在 @media(min-width:1180px) 内（行 + 栏 + 滚动件同一档），行自带左右 --page-pad',
+  row('T04-10b', '分栏形状全在 @media(min-width:790px) 内（行 + 栏 + 滚动件同一档），行自带左右 --page-pad',
     '.panes{display:flex;gap:--page-pad;padding:0 --page-pad} · .pane{display:flex;position:relative} · .pane-scroll 在内',
     '.panes{' + rowDisp + ';gap:' + rowGap + ';padding:' + rowPad + '} · .pane{' + paneDisp + ';' + panePos + '}',
     inWide && /var\(--page-pad\)/.test(String(rowPad)) ? '通过' : '不通过',
-    '门在 1180：低于它整行不生效、两栏竖叠成单栏，不会出现「排得开但正文被压」的中间态');
+    '门在 790：低于它整行不生效、两栏竖叠成单栏；档内 790–1180 右栏随余量收窄到 390–780');
 
   // 定位通道：栏内必须容器内定位，不能是 fixed（一屏并排两栏时 fixed 会互相盖住）。
   const notFixed = panePos && norm(panePos) !== 'fixed';
@@ -838,7 +839,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     && paneMinW && /358px/.test(String(paneMinW))
     && mainFlex && /0\s+0\s+var\(--page-max\)/.test(String(mainFlex))
     && mainMaxW && /100%\s*-\s*358px/.test(String(mainMaxW)) && /var\(--page-pad\)/.test(String(mainMaxW));
-  row('T04-10d', '宽度契约写进资产：.pane 自带 flex 基值 + 栈根栏最小宽 358；栈顶 .pane.is-detail 走 --page-max 并由 calc 兜底',
+  row('T04-10d', '宽度契约写进资产：.pane 自带 flex 基值 + 栈根栏最小宽 358；栈顶 .pane.is-detail 以 --page-max 为上限并由 calc 兜底（窄双栏收窄到 390）',
     '.pane{flex:1 1 auto;min-width:358px} · .pane.is-detail{flex:0 0 var(--page-max);max-width:calc(100% - 358px - var(--page-pad))}',
     '.pane{flex:' + paneFlex + ';min-width:' + paneMinW + '} · .pane.is-detail{flex:' + mainFlex + ';max-width:' + mainMaxW + '}',
     flexOk ? '通过' : '不通过',
@@ -847,16 +848,16 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
 /* ========== 4c-1d) T04-11 坞·栏内档 + 动作组合 ========== */
 (function dockFamily() {
-  const wide = rtgo.css.media.filter(m => /min-width:\s*1180px/.test(m.cond)).flatMap(m => m.rules);
+  const wide = rtgo.css.media.filter(m => /min-width:\s*790px/.test(m.cond)).flatMap(m => m.rules);
   const pickW = (sel, prop) => {
     const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
     return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
   };
-  // 栏内档必须写在 1180 档里（absolute 依赖同档 .pane 的 relative），且不是 fixed
+  // 栏内档必须写在 790 档里（absolute 依赖同档 .pane 的 relative），且不是 fixed
   const panePos = pickW('.bnav.is-pane', 'position');
   const basePos = findDecl(rtgo, 'css', '.bnav', 'position', 'last');
   row('T04-11a', '栏内坞写在大屏档内且改走 absolute；基态 .bnav 仍 fixed（只加不改）',
-    '.bnav.is-pane:absolute（1180 档） / .bnav:fixed（基态）',
+    '.bnav.is-pane:absolute（790 档） / .bnav:fixed（基态）',
     '.bnav.is-pane:' + (panePos || '缺') + ' / .bnav:' + basePos,
     panePos && norm(panePos) === 'absolute' && basePos && norm(basePos) === 'fixed' ? '通过' : '不通过',
     'absolute 依赖同档 .pane{position:relative}，两件必须同一媒体档');
@@ -936,7 +937,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const isVar = (v, name) => String(v || '').includes('var(' + name + ')');
 
   // ① 档门：780 这个字面量必须与 --page-max 恒等。媒体查询吃不到 var()，
-  //    改 --page-max 忘了同步这里 → 红（双栏那条只钉 1180，管不到这一档）。
+  //    改 --page-max 忘了同步这里 → 红（双栏那条只钉 790，管不到这一档）。
   const pmN = (String(rtgoTokenMap.get('--page-max') || '').match(/(\d+)/) || [])[1];
   const mqN = rtgo.css.media.map(m => (m.cond.match(/min-width:\s*(\d+)px/) || [])[1]).filter(Boolean);
   row('T10-08a', '弹层落点档门 @media(min-width:Npx) 的字面量 ≡ --page-max（780 与内容区上限恒等，不是独立常量）',

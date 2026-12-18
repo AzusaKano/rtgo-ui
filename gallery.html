@@ -280,7 +280,7 @@ button{cursor:pointer;pointer-events:auto}
     </figure>
     <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-10</span></summary><span class="g-cls">.panes .pane .pane-scroll .pane-body .pane-body.has-topbar .head.is-list</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
       <div class="g-stage bg-page">
-        <p class="g-cap">平铺式导航栈（视口 ≥1180 才成立）：左栏是栈根（导航列表），右栏是栈顶（详情）——<b>不是把同一页摊成左右</b>。小屏时这两级是前后页，大屏时并排：左「4 tab + 分享/更多」，右「返回 + 标题槽 + 分享/更多」。按 85% 缩放显示。</p>
+        <p class="g-cap">平铺式导航栈（视口 ≥790 成立；图示按 1180 满宽绘制，790–1180 之间右栏随余量收窄到 390–780）：左栏是栈根（导航列表），右栏是栈顶（详情）——<b>不是把同一页摊成左右</b>。小屏时这两级是前后页，大屏时并排：左「4 tab + 分享/更多」，右「返回 + 标题槽 + 分享/更多」。按 85% 缩放显示。</p>
         <div class="g-canvas" style="width:1180px;max-width:none;height:600px;zoom:.85">
           <div class="app" style="max-width:none">
             <div class="panes">
@@ -329,7 +329,7 @@ button{cursor:pointer;pointer-events:auto}
             </div>
           </div>
         </div>
-        <p class="g-hint">平铺式导航栈（T04-10）：一行 <code>.panes</code> 里放两个 <code>.pane</code> 即成双栏——左栏栈根、右栏栈顶；行自带左右 14、行内 gap 14。<b>宽度契约写在资产里</b>（宿主只挂类、不写 inline）：栈根 <code>.pane</code> 基值 <code>flex:1 1 auto;min-width:358px</code>，栈顶挂 <code>.is-detail</code> 走 <code>flex:0 0 var(--page-max)</code>（780，已含它自己的 14）并由 <code>max-width:calc(100% - 358px - var(--page-pad))</code> 兜底——档门 <code>--two-col-min</code> 就是这串数的和 358 + 14 + 780 + 28 = <b>1180</b>——低于它整组不生效，但<b>不是「自动退回 push 导航」</b>——资产不替你切页，只是什么都不做；窄档若仍留两个 <code>.pane</code> 会竖排成一条长页面、两个坞在底部重叠，属错误用法，宿主须只渲染当前那一个 pane。档门只管「排不排得开」，放几个 pane 归宿主按栈深决定。<b>栈深归应用判断</b>：只有根页时可以走单栏，也可以照排双栏（邮件类常这么干），资产不拦。四件与单栏三件一一对应，只有定位通道不同：<code>.screen</code> 是视口 fixed，<code>.pane</code> 是容器内 relative。<code>.pane-body</code> 的 padding 与 <code>.screen-body</code> 逐值同源，<code>.has-topbar / .is-dockless</code> 两个修饰类在栏内同样成立。列表栏的标题用 <code>.head.is-list</code>（21 档），详情栏主标用 <code>.head</code>（27 档）。<code>.pane-scroll</code> 照 <code>.screen-scroll</code> 的规矩，滚动交给宿主补 <code>overflow-y</code>。</p>
+        <p class="g-hint">平铺式导航栈（T04-10）：一行 <code>.panes</code> 里放两个 <code>.pane</code> 即成双栏——左栏栈根、右栏栈顶；行自带左右 14、行内 gap 14。<b>宽度契约写在资产里</b>（宿主只挂类、不写 inline）：栈根 <code>.pane</code> 基值 <code>flex:1 1 auto;min-width:358px</code>，栈顶挂 <code>.is-detail</code> 以 <code>flex:0 0 var(--page-max)</code>（780，已含它自己的 14）为上限并由 <code>max-width:calc(100% - 358px - var(--page-pad))</code> 兜底——档门 <code>--two-col-min</code> 按「右栏不低于一台手机（390）」定：358 + 14 + 390 + 28 = <b>790</b>；790–1180 之间右栏随余量收窄（790 时 390），≥1180 拿满 780——低于它整组不生效，但<b>不是「自动退回 push 导航」</b>——资产不替你切页，只是什么都不做；窄档若仍留两个 <code>.pane</code> 会竖排成一条长页面、两个坞在底部重叠，属错误用法，宿主须只渲染当前那一个 pane。档门只管「排不排得开」，放几个 pane 归宿主按栈深决定。<b>栈深归应用判断</b>：只有根页时可以走单栏，也可以照排双栏（邮件类常这么干），资产不拦。四件与单栏三件一一对应，只有定位通道不同：<code>.screen</code> 是视口 fixed，<code>.pane</code> 是容器内 relative。<code>.pane-body</code> 的 padding 与 <code>.screen-body</code> 逐值同源，<code>.has-topbar / .is-dockless</code> 两个修饰类在栏内同样成立。列表栏的标题用 <code>.head.is-list</code>（21 档），详情栏主标用 <code>.head</code>（27 档）。<code>.pane-scroll</code> 照 <code>.screen-scroll</code> 的规矩，滚动交给宿主补 <code>overflow-y</code>。</p>
       </div>
     </figure>
     <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-11</span></summary><span class="g-cls">.bnav.has-acts .bn-acts .bnav.is-pane</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
