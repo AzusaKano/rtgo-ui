@@ -699,6 +699,81 @@ if (HAVE_HOST) (function t17Audit() {
   const hNorm = JSON.stringify(sortKeys(hexGot2)), hW = JSON.stringify(sortKeys(hexBase));
   row('U-5b', '硬编码色哨兵（剥注释计数；漂移即人工审计）', hW, hNorm, hNorm === hW ? '通过' : '不通过', '基线 = M0 定稿日现查；例外口径见件号表 T15（#fff 白字、#6D6D72 占位、rgba 投影不在 hex 内）');
 })();
+/* ========== 4c-1h) T22-06 底栏栏内档 / T17-05c 公告条 T18 升级档 ========== */
+(function paneActionBar() {
+  const wide = rtgo.css.media.filter(m => /min-width:\s*790px/.test(m.cond)).flatMap(m => m.rules);
+  const pickW = (sel, prop) => {
+    const hit = wide.filter(r => norm(r.sel) === norm(sel) && r.decls.has(prop));
+    return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
+  };
+  const barPos = pickW('.pane .select-bar', 'position');
+  const barMax = pickW('.pane .select-bar', 'max-width');
+  const basePos = findDecl(rtgo, 'css', '.select-bar', 'position', 'last');
+  row('T22-06', '底栏栏内档：790 档内 .pane .select-bar 改走 absolute 且不取 --page-max；基态 .select-bar 仍 fixed（只加不改）',
+    '.pane .select-bar{position:absolute;max-width:none} · 基态 .select-bar:fixed',
+    '.pane .select-bar:' + (barPos || '缺') + '/' + (barMax || '缺') + ' · 基态:' + basePos,
+    barPos && norm(barPos) === 'absolute' && barMax && norm(barMax) === 'none' && basePos && norm(basePos) === 'fixed' ? '通过' : '不通过',
+    '底栏基态抓视口，进栏不换档就会横跨两栏；宽度契约同坞 —— 栏内不再按 --page-max 居中');
+
+  const panePad = findDecl(rtgo, 'css', '.pane-body.is-selecting', 'padding-bottom', 'last');
+  const screenPad = findDecl(rtgo, 'css', '.screen-body.is-selecting', 'padding-bottom', 'last');
+  row('T22-05b', '栏内让位：.pane-body.is-selecting 与 .screen-body.is-selecting 逐值同源',
+    '.screen-body.is-selecting ≡ .pane-body.is-selecting（padding-bottom）',
+    (screenPad || '缺') + ' / ' + (panePad || '缺'),
+    screenPad && panePad && norm(screenPad) === norm(panePad) ? '通过' : '不通过',
+    '双栏右栏的滚动体是 .pane-body；只写 screen 那档，选中后底栏会压住最后一行');
+
+  // T22-07 坞前档：坞在位时动作条叠在坞之上（靠兄弟位判定，有坞才抬）
+  const baseBar = findDecl(rtgo, 'css', '.select-bar', 'bottom', 'last');
+  const dockBar = findDecl(rtgo, 'css', '.bnav ~ .select-bar', 'bottom', 'last');
+  const dockBarPane = pickW('.pane .bnav ~ .select-bar', 'bottom');
+  const liftOk = v => v && /--dock-h/.test(String(v)) && /safe-area-inset-bottom/.test(String(v));
+  row('T22-07', '坞前档：.bnav ~ .select-bar 抬一份坞高（单栏 + 栏内两档都抬），基态 bottom 仍为 0',
+    '.bnav ~ .select-bar{bottom:--dock-h + safe} · .pane .bnav ~ .select-bar 同值 · 基态 bottom:0',
+    (dockBar || '缺') + ' / ' + (dockBarPane || '缺') + ' / 基态:' + baseBar,
+    liftOk(dockBar) && liftOk(dockBarPane) && baseBar && norm(baseBar) === '0' ? '通过' : '不通过',
+    '盖住坞等于把返回钮埋了；抬多高必须跟坞同源（--dock-h + 安全区），写死数字会在刘海机上露缝');
+
+  // T22-05c 坞前让位：叠层之后内容还要再让一份坞高
+  const dockPad = findDecl(rtgo, 'css', '.screen-body.is-selecting.is-docked', 'padding-bottom', 'last');
+  row('T22-05c', '坞前让位：.is-selecting.is-docked 在 96 之上再加 --dock-h；未挂 is-docked 的页仍按 96',
+    'calc(--dock-h + 96px + safe)',
+    dockPad || '缺',
+    dockPad && /--dock-h/.test(String(dockPad)) && /96px/.test(String(dockPad)) ? '通过' : '不通过',
+    '底栏抬高后，最后一行的让位若不加坞高，看起来「已经留了」其实被压住');
+
+  // T22-07a 坞前档去重：安全区已被坞吃下，动作条不再重复一份
+  const dockBarPad = findDecl(rtgo, 'css', '.bnav ~ .select-bar', 'padding-bottom', 'last');
+  const baseBarPad = findDecl(rtgo, 'css', '.select-bar', 'padding', 'last');
+  row('T22-07a', '坞前档去重：.bnav ~ .select-bar 的 padding-bottom 回到 8px（安全区已由坞吃下），基态仍带 safe',
+    '.bnav ~ .select-bar{padding-bottom:8px} · 基态 .select-bar 的 padding 含 safe',
+    (dockBarPad || '缺') + ' · 基态:' + (baseBarPad || '缺'),
+    dockBarPad && norm(dockBarPad) === '8px' && baseBarPad && /safe-area-inset-bottom/.test(String(baseBarPad)) ? '通过' : '不通过',
+    '两处都带 safe 就是同一段留白算两遍：iPad 上报 20 时选栏高 76 而非 56，死带正好压在坞顶线上');
+
+  // T04-14 外缘满宽：栏内坞/选栏/顶栏向屏幕外缘溢出，内侧不动
+  const blLeft = pickW('.pane:first-child>.bnav.is-pane', 'left');
+  const blPad = pickW('.pane:first-child>.bnav.is-pane', 'padding-left');
+  const blRight = pickW('.pane.is-detail>.bnav.is-pane', 'right');
+  const tbLeft = pickW('.pane:first-child>.ios-fixed-topbar', 'left');
+  const tbPad = pickW('.pane:first-child>.ios-fixed-topbar', 'padding-left');
+  const tbMax = pickW('.pane:first-child>.ios-fixed-topbar', 'max-width');
+  row('T04-14', '外缘满宽：坞与顶栏向屏幕外缘溢一份 --page-pad 并内补（顶栏同时放开 max-width，内容列仍归位）',
+    'bnav.is-pane left≡-page-pad + padding-left · 右栏 right 对称 · ios-fixed-topbar left + padding-left + max-width:none',
+    (blLeft || '缺') + ' / ' + (blPad || '缺') + ' / ' + (blRight || '缺') + ' / 顶栏:' + (tbLeft || '缺') + '/' + (tbPad || '缺') + '/' + (tbMax || '缺'),
+    blLeft && /--page-pad/.test(String(blLeft)) && blPad && /--page-pad/.test(String(blPad)) && blRight && /--page-pad/.test(String(blRight))
+      && tbLeft && /--page-pad/.test(String(tbLeft)) && tbPad && /--page-pad/.test(String(tbPad)) && tbMax && norm(tbMax) === 'none' ? '通过' : '不通过',
+    '.panes 自带 14 内距，坞/选栏/顶栏跟栏走就内缩 14，1px 边线在屏幕两侧各断一条；外溢而不同时内补，会把返回钮与标题槽一起挪走；顶栏不放开 max-width 则栏宽等于 780 时溢不出去');
+
+  const flip = findDecl(rtgo, 'css', '.notice-strip.is-open .glyph-chevron-down', 'transform', 'last');
+  const legacy = rtgoText.includes('.notice-chevron{') || rtgoText.includes('.notice-chevron::before');
+  row('T17-05c', '公告条箭头走 T18-04 并随 .is-open 翻转 180°；旧 .notice-chevron 保留',
+    '.notice-strip.is-open .glyph-chevron-down{transform:rotate(180deg)} · .notice-chevron 仍在',
+    (flip || '缺') + ' · 旧件' + (legacy ? '在' : '丢了'),
+    flip && /180deg/.test(String(flip)) && legacy ? '通过' : '不通过',
+    '只加不改：旧 border 箭头不删，新页面接 T18-04 同一枚件翻转');
+})();
+
 cmpContains('T09-08', '表格通栏 430', 'tt', '.tt-table-block{margin-left:-14px;margin-right:-14px;border-left:0;border-right:0}');
 cmpContains('T10-03', '母本回修（v1.4）：snp-panel-out 位移带 margin', 'snp', 'to{transform:translateY(calc(100% + 16px + env(safe-area-inset-bottom)))}');
 cmpContains('T10-03', '母本回修（v1.4）：snp-panel-in 起点带 margin', 'snp', 'from{transform:translateY(calc(100% + 16px + env(safe-area-inset-bottom)))}');
@@ -1874,27 +1949,38 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const inlineCss = (galleryText.match(/<style>[\s\S]*?<\/style>/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
   const declared = new Set(defined);
   [...inlineCss.matchAll(/\.([a-zA-Z_][\w-]*)/g)].forEach(m => declared.add(m[1]));
-  const allowUndef = new Set(['theme-']);   // 'theme-'+t 运行时拼接，静态只看得到前缀
-  /* 样板（sample/）：同一套反向检查。样板是给外部 AI 照抄的，类名写错同样静默失效；
-     它自己的外壳类（sample.css 里定义的）算已声明，不算资产件。 */
-  const sampleDir = path.join(HERE, '..', 'sample');
-  const sampleFiles = ['index.html', 'app.js', 'mock.js', 'sample.css'];
-  const sampleMissing = sampleFiles.filter(f => !fs.existsSync(path.join(sampleDir, f)));
-  const sampleUsed = new Set();
-  sampleFiles.forEach(f => {
-    const p = path.join(sampleDir, f);
+  const allowUndef = new Set(['theme-', 'mark-tone-']);   // 运行时拼接的前缀，静态只看得到前缀
+  /* 样板间（showcase/）：同一套反向检查。样板间是给外部照抄的，类名写错同样静默失效；
+     它自己的外壳类（showcase.css 里定义的）算已声明，不算资产件。
+     源码里的 class 常由字符串拼接：先剔除模板插值、展开三元里的字面量、抹掉变量名，再取类名。 */
+  const showcaseDir = path.join(HERE, '..', 'showcase');
+  const showcaseFiles = ['index.html', 'app.js', 'data.js', 'showcase.css'];
+  const showcaseMissing = showcaseFiles.filter(f => !fs.existsSync(path.join(showcaseDir, f)));
+  const showcaseUsed = new Set();
+  showcaseFiles.forEach(f => {
+    const p = path.join(showcaseDir, f);
     if (!fs.existsSync(p)) return;
     const t = fs.readFileSync(p, 'utf8');
-    /* 模板字符串里的 class="……${x}……" 要先去掉插值，否则 ${p.last ? 'a' : ''} 会被当成类名 */
-    const flat = t.replace(/\$\{[^}]*\}/g, ' ');
-    [...flat.matchAll(/class="([^"]+)"/g)].forEach(m => m[1].split(/\s+/).forEach(c => c && sampleUsed.add(c)));
-    [...t.matchAll(/classList\.(?:add|toggle|remove)\('([^']+)'/g)].forEach(m => sampleUsed.add(m[1]));
-    if (f.endsWith('.css')) [...t.matchAll(/\.([a-zA-Z_][\w-]*)/g)].forEach(m => declared.add(m[1]));
+    if (f.endsWith('.css')) {
+      [...t.matchAll(/\.([a-zA-Z_][\w-]*)/g)].forEach(m => declared.add(m[1]));
+      return;
+    }
+    let flat = t.replace(/\$\{[^}]*\}/g, ' ');
+    flat = flat.replace(/\(\s*[^()]*\?([^()]*)\)/g, (m, alts) => {
+      const out = [];
+      alts.replace(/'([^']*)'/g, (_, s) => out.push(s));
+      return " '" + out.join(' ') + "' ";
+    });
+    flat = flat.replace(/\+\s*[A-Za-z_$][\w.$\[\]]*\s*\+/g, ' + ');
+    [...flat.matchAll(/class="([^"]+)"/g)].forEach(m =>
+      m[1].replace(/'/g, ' ').split(/\s+/).forEach(c => { if (/^[a-zA-Z_][\w-]*$/.test(c)) showcaseUsed.add(c); }));
+    [...t.matchAll(/class(?:List)?\.(?:add|remove|toggle)\(['"]([\w-]+)['"]/g)].forEach(m => showcaseUsed.add(m[1]));
+    [...t.matchAll(/cls:\s*'([\w-]+)'/g)].forEach(m => showcaseUsed.add(m[1]));
   });
-  const undef = [...new Set([...used, ...sampleUsed])].filter(c => !declared.has(c) && !allowUndef.has(c)).sort();
-  const undefNote = [undef.length ? undef.join(', ') : '0', sampleMissing.length ? '缺文件:' + sampleMissing.join(',') : ''].filter(Boolean).join(' · ');
-  row('接线·空类', 'gallery / 样板 挂的类都有样式定义（拼错/不存在的类不会报错，只会没样式）',
-    '0', undefNote, undef.length || sampleMissing.length ? '不通过' : '通过');
+  const undef = [...new Set([...used, ...showcaseUsed])].filter(c => !declared.has(c) && !allowUndef.has(c)).sort();
+  const undefNote = [undef.length ? undef.join(', ') : '0', showcaseMissing.length ? '缺文件:' + showcaseMissing.join(',') : ''].filter(Boolean).join(' · ');
+  row('接线·空类', 'gallery / 样板间 挂的类都有样式定义（拼错/不存在的类不会报错，只会没样式）',
+    '0', undefNote, undef.length || showcaseMissing.length ? '不通过' : '通过');
 })();
 
 /* ---------- 输出 ---------- */

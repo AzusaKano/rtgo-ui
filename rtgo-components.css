@@ -202,6 +202,7 @@ button::after{display:none;width:0;height:0;border:0}
   border:1px solid var(--border);
   border-radius:50%;
   background:var(--card);
+  color:var(--text);
   box-shadow:var(--shadow-pop);
   overflow:hidden;
 }
@@ -868,7 +869,7 @@ button::after{display:none;width:0;height:0;border:0}
 .tt-toolbar{width:auto;margin:0 0 14px;padding:0;display:block}
 .tt-toolbar .toolbar-inner{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:auto;margin:0}
 .tt-table-block{position:relative;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-card)}
-.tt-card{overflow:hidden;background:transparent;border-radius:0 0 19px 19px}
+.tt-card{overflow:hidden;overflow:clip;background:transparent;border-radius:0 0 19px 19px}
 .tt-row{display:grid;grid-template-columns:72px minmax(0,1fr) 20px minmax(0,1fr) 54px 24px;align-items:stretch;border-bottom:1px solid var(--border-weak)}
 .tt-cell{min-width:0;padding:0 8px;box-sizing:border-box;display:flex;align-items:center;overflow:hidden;font-variant-numeric:tabular-nums}
 .tt-code{color:var(--tint-2-text);font-size:var(--fs-sub-13);font-weight:850;letter-spacing:.3px;padding:0 0 0 8px}
@@ -1660,6 +1661,33 @@ button::after{display:none;width:0;height:0;border:0}
   /* T04-10 栏内顶栏：顶栏进栏后跟栏定位（顶栏基态 fixed 抓视口；栏内须走 absolute）。
      只加不改：基态 .ios-fixed-topbar 一行不动；与 .bnav.is-pane 同门同通道。 */
   .pane>.ios-fixed-topbar{position:absolute;top:0;left:0;right:0;margin:0 auto}
+  /* T22-06 栏内动作条：底栏基态 fixed 抓视口，进栏后与 .bnav.is-pane 同门同通道换 absolute。
+     宽度契约同坞（栏内不再取 --page-max、不居中）；宿主把它挂在与坞同级的骨架位，不进滚动区。 */
+  .pane .select-bar{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;transform:none}
+  /* T22-07 坞前档（栏内）：右栏的坞带返回钮和标题槽，盖住它等于把退路埋了 —— 底栏改叠在坞之上 */
+  .pane .bnav ~ .select-bar{bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
+  /* T04-14 外缘满宽（栏内）：.panes 有 14 内距，坞和选栏用 left/right:0 跟栏走，于是跟着内缩 14 ——
+     1px 上边线在屏幕左右各断掉一条，眼底看着像两条缝；单栏的坞是 fixed + --page-max，本来就贴边，
+     同一件东西不该在两个档长成两样。处置：向外侧溢出一份 --page-pad，同时内补同样一份内距 ——
+     填充和 1px 线铺到屏幕边，钮/文字一个像素不动。内侧（栏与栏之间）不动，否则两个坞会撞在一起。
+     选栏的内补是 14（自身横向内距）+ --page-pad，两段都要留。 */
+  .pane:first-child>.bnav.is-pane{left:calc(-1*var(--page-pad));padding-left:var(--page-pad)}
+  .pane.is-detail>.bnav.is-pane{right:calc(-1*var(--page-pad));padding-right:var(--page-pad)}
+  .pane:first-child .select-bar{left:calc(-1*var(--page-pad));padding-left:calc(14px + var(--page-pad))}
+  .pane.is-detail .select-bar{right:calc(-1*var(--page-pad));padding-right:calc(14px + var(--page-pad))}
+  /* T04-14 顶栏同档：栏内顶栏也是 left/right:0，同样被 .panes 的 14 内距内缩 —— 隔离带、断线、投影
+     的竖切边都跟着短一截。这里的补法不能照抄坞那条：顶栏带 max-width:--page-max + margin:auto，
+     那是「内容列 780」的机制，直接放开会让超宽屏（栏 > 780，如 1920 的左栏 1098）的顶栏离开内容列。
+     所以放开 max-width、把内距按「把内容列摆回栏中」算：
+       栏宽 ≤ 780 时 max(14, (100% - 780)/2) 退成 14，等于「自身 14 + 溢出 14」；
+       栏宽 > 780 时该项变成居中偏移，标题仍落在 780 内容列的左/右缘。
+     顶栏自身横向内距是 14（母本值），所以内容侧还要再加一份。 */
+  .pane:first-child>.ios-fixed-topbar{left:calc(-1*var(--page-pad));max-width:none;
+    padding-left:calc(var(--page-pad) + max(14px,(100% - var(--page-max))/2));
+    padding-right:max(14px,(100% - var(--page-max))/2)}
+  .pane.is-detail>.ios-fixed-topbar{right:calc(-1*var(--page-pad));max-width:none;
+    padding-right:calc(var(--page-pad) + max(14px,(100% - var(--page-max))/2));
+    padding-left:max(14px,(100% - var(--page-max))/2)}
 }
 
 /* ===== T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档）=====
@@ -1739,6 +1767,9 @@ button::after{display:none;width:0;height:0;border:0}
 .bnav .t-slot.on{opacity:1}
 .bnav .t-slot .t{font-size:var(--fs-hero-27);font-weight:800;line-height:1.12;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bnav .t-slot .s{margin-top:5px;font-size:var(--fs-small-12);line-height:1.35;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 动作坞里标题槽紧跟 42 返回钮：坞本身不设整组 gap（避免均分 tab 被改），
+   这里只补标题槽左距，取与 T03 顶栏相同的 12。 */
+.bnav.has-acts>.t-slot{margin-left:12px}
 
 /* ===== T04-13 栏内当前项（.is-current / .route-card.is-current）— v1.39 · 主从高亮 =====
    用途：双栏（.pane）里「当前正在右栏查看的那一项」，同一时间只有一项；未选时左栏无高亮。
@@ -2020,6 +2051,12 @@ button::after{display:none;width:0;height:0;border:0}
 .expand-btn .glyph-chevron-down.open{transform:rotate(180deg)}
 .tt-main .glyph-chevron-down{color:var(--text-3);transition:transform var(--dur-fade) ease,color var(--dur-fade) ease}
 .tt-main.is-open .glyph-chevron-down{transform:rotate(180deg);color:var(--brand)}
+/* 公告条（T17-05）的展开指示与关闭钮同走 T18：下箭头 T18-04 随 .is-open 翻转、关闭用 T18-02。
+   旧的 .notice-chevron（border 旋转）原样保留，不删不改；新页面按本节接 T18。 */
+.notice-strip .glyph-chevron-down{flex:0 0 auto;margin-top:5px;color:inherit;transition:transform var(--dur-fade) ease}
+.notice-strip.is-open .glyph-chevron-down{transform:rotate(180deg)}
+/* 24 盒放 24 圆会满格：这里按 18 收一档，墨迹 ≈9.6，与旧的 16 号字符 × 相当 */
+.notice-strip .notice-close .glyph-close{width:18px;height:18px}
 
 /* T18-05 下拉小三角 ▾（实心，与 T18-04 不是同一件）
    7 盒 · 实心三角 17.14×16.08 单位 → 墨迹 5.0×4.7px，下缘留 7.78 单位（=2.3px）。
@@ -2884,6 +2921,15 @@ button::after{display:none;width:0;height:0;border:0}
   box-sizing:border-box;display:flex;align-items:center;gap:8px;
   padding:8px 14px calc(8px + env(safe-area-inset-bottom));
   background:var(--card);border-top:1px solid var(--border);z-index:var(--z-actionbar)}
+/* T22-07 坞前档：坞在位时动作条叠在坞之上，不盖坞 —— 坞里的返回钮/标题槽/菜单保持可点。
+   靠兄弟位判定（坞与动作条同级、坞在前）：有坞才抬，无坞的栈页仍然贴底，不需要宿主记状态。
+   抬的量＝坞可见高（--dock-h 57 = 56 内容 + 1 上边框）+ 安全区，与 .screen-body 的底内距同源。
+   代价：选中态内容要让位「坞高 + 96」，见 T22-05c。 */
+.bnav ~ .select-bar{bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
+/* T22-07a 坞前档去重：安全区已经由坞自己吃下（.bnav 的 padding-bottom，坞高 57 + 安全区那份），
+   动作条再带一份 8+safe 就是同一段留白算两遍 —— 实测 iPad 上报 20 时选栏高 76 而非 56，
+   盘底那条死带正好压在坞顶线上。坞前档下横向内距仍是 14（外缘满宽见 T04-14）。 */
+.bnav ~ .select-bar{padding-bottom:8px}
 /* T22-02 三段位。左右两颗用负外边距把热区顶到页面 14 内距之外，视觉仍对齐内容左/右缘。 */
 .select-all{flex:0 0 auto;display:flex;align-items:center;min-height:40px;margin-left:-4px;padding:0 4px;
   font-size:var(--fs-body-14);font-weight:700;color:var(--brand)}
@@ -2897,8 +2943,15 @@ button::after{display:none;width:0;height:0;border:0}
 .select-all:active,.select-del:active,.select-act:active{opacity:.6}
 /* 禁用只降透明度、不换灰字（T13-07 口径）；pointer-events 保证它真的点不动，不是"看着灰" */
 .select-del.is-disabled{opacity:.5;pointer-events:none}
-/* 选中模式下页面让位：底栏 8+40+8=56，再留 40 呼吸位。宿主改底栏高时这里必须同步（见手册 Don't）。 */
+/* 选中模式下页面让位：底栏 8+40+8=56，再留 40 呼吸位。宿主改底栏高时这里必须同步（见手册 Don't）。
+   基态保持 env 单源（母本同值）；原生导航栏那一份由另一产品按 T15 自行并入。 */
 .screen-body.is-selecting{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* T22-05 栏内同档：.pane-body 与 .screen-body 逐值同源，选中态的让位也得两边都在 */
+.pane-body.is-selecting{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* T22-05c 坞前档让位：底栏叠到坞上之后，内容要多让一份坞高，否则最后一行仍被底栏压住。
+   is-docked 由宿主在「这一屏有没有坞」时挂上（渲染时就知道，不用反查）。 */
+.screen-body.is-selecting.is-docked,
+.pane-body.is-selecting.is-docked{padding-bottom:calc(var(--dock-h) + 96px + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)))}
 
 /* ============================================================================
    T25 进度族（v1.31 · 自建：origin=本仓）

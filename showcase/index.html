@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slate 样板间 · RTGo 设计语言</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+
+<div class="app" id="app"></div>
+<div id="overlays"></div>
+<div id="sheets"></div>
+
+<!-- T24 菜单：定位由宿主在打开时按触发器落点写入 --menu-* 变量 -->
+<div class="menu-layer" id="menuLayer" hidden>
+  <div class="menu" role="menu" aria-label="更多" tabindex="-1">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+      <span class="menu-text">跟随系统</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+      <span class="menu-text">深色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-group-label">样板</div>
+    <button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+      <span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+      <span class="menu-text">组件手册</span>
+    </button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

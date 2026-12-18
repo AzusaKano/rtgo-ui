@@ -62,7 +62,7 @@ body.theme-dark  { --brand: #7aa2ff; }   /* 深色下品牌色提亮，保证对
 
 ## 演示
 
-逐件样片见 `gallery.html`：按家族分区，页首有索引，标注组件 ID 与类名，按压类样片可按住。整页样板见 `sample/index.html`（查询 / 结果 / 详情 / 时刻表），可交互。
+逐件样片见 `gallery.html`：按家族分区，页首有索引，标注组件 ID 与类名，按压类样片可按住。整页样板见 `showcase/index.html`（基础 / 模式 / 设置），可交互。
 
 ## 文件
 
@@ -73,7 +73,7 @@ body.theme-dark  { --brand: #7aa2ff; }   /* 深色下品牌色提亮，保证对
 | `rtgo-slate.css` | 前两个文件的拼合，内容等价；只想引一个文件时用它 |
 | `theme-overrides.css` | 主题档（`.theme-light` / `.theme-dark`），手动切主题时才引 |
 | `gallery.html` | 逐件样片与版式参考，纯静态，双击即开 |
-| `sample/index.html` | 四页样板：查询 / 结果 / 详情 / 时刻表 |
+| `showcase/index.html` | Slate 样板间：基础 / 模式 / 设置 |
 | `docs/组件手册.md` | 主参考：按场景索引，逐家族的用途、变体与 Do / Don't |
 | `docs/造件规则.md` | 缺件时的取值规则：六个维度的取值表与例外台账 |
 | `docs/令牌口径.md` | 逐令牌的用途与禁区 |

@@ -160,7 +160,7 @@ button{cursor:pointer;pointer-events:auto}
 <div class="g-hero">
   <h1>RTGo_slate — 移动端设计系统</h1>
   <p>一套令牌驱动的移动端界面样式库（令牌 + 组件双层、浅/暗两档主题），按家族陈列 <b>113 张样片</b>；<span class="g-kbd">按压档</span>样片可按住体验（JS 复刻 hover-class 挂摘类语义，含从当前值折返）。
-  <b><a href="sample/" style="color:var(--brand)">打开体验页</a></b> 可玩完整交互样板；用法/变体/Do-Don't 见 <a href="docs/组件手册.md" style="color:var(--brand)">组件手册</a>。</p>
+  <b><a href="showcase/" style="color:var(--brand)">打开样板间</a></b> 可玩完整交互样板；用法/变体/Do-Don't 见 <a href="docs/组件手册.md" style="color:var(--brand)">组件手册</a>。</p>
   <details class="g-meta g-hero-meta"><summary><span class="g-id">工程口径</span></summary>
     <p class="g-hero-detail">母本：微信小程序 <code>母本工程</code> → 通用 CSS。<b>全部数值 1:1 照抄</b>，件号表见 <code>件号表.md</code>，逐件断言见 <code>check/verify.js</code>；改观感只改令牌，不要改组件值。每个样片的件号/类名/出处默认折叠，顶栏「工程模式」一键展开。</p>
   </details>
@@ -2033,7 +2033,7 @@ button{cursor:pointer;pointer-events:auto}
       </div>
     </figure>
 
-    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T22-01 / T22-02</span></summary><span class="g-cls">.select-bar .select-all .select-count .select-del .is-disabled</span><span class="g-src">母本 index.wxss .saved-select-bar 族</span></details></figcaption>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T22-01 / T22-02 / T22-07</span></summary><span class="g-cls">.select-bar .select-all .select-count .select-del .is-disabled .screen-body.is-selecting.is-docked .bnav ~ .select-bar</span><span class="g-src">母本 index.wxss .saved-select-bar 族</span></details></figcaption>
       <div class="g-stage bg-page">
         <div class="select-bar" style="position:relative;left:0;bottom:auto;transform:none;max-width:none;border-radius:14px 14px 0 0">
           <div class="select-all">全选</div>
@@ -2049,6 +2049,23 @@ button{cursor:pointer;pointer-events:auto}
           <div style="font-size:11px;color:var(--text-2);padding:10px 0">.screen-body.is-selecting：底部让位 <code>calc(96px + safe)</code>（虚线以下为让出区）</div>
         </div>
         <p class="g-hint">三段位：左 全选 / 中 计数 / 右 删除。三颗都是裸文字，<strong>不挂 press 三档</strong>，只做 <code>:active</code> 透明度 .6；禁用只降透明度并真禁用（pointer-events）。层级走 <code>--z-actionbar(40)</code>：高于内容、低于遮罩。</p>
+        <div style="position:relative;border:1px dashed var(--border);border-radius:12px;margin-top:12px;overflow:hidden">
+          <div class="bnav" style="position:relative;left:0;bottom:auto;transform:none;max-width:none;border-radius:0">
+            <div class="cell on"><view class="bn-ico home"></view><text>基础</text></div>
+            <div class="cell"><view class="bn-ico search"></view><text>模式</text></div>
+            <div class="cell"><view class="bn-ico person"></view><text>设置</text></div>
+          </div>
+          <div class="select-bar" style="position:relative;left:0;bottom:auto;transform:none;max-width:none;border-radius:0">
+            <div class="select-all">全选</div>
+            <div class="select-count">已选 2 项</div>
+            <div class="select-del">删除</div>
+          </div>
+        </div>
+        <p class="g-cap">T22-07 坞前档：坞在位时动作条叠在坞<strong>之上</strong>（坞与条同级、坞在前），坞里的返回钮与标题槽保持可点；坞前档下安全区<strong>只算一次</strong>（T22-07a，条自带的那份让回给坞）</p>
+        <div class="screen-body is-selecting is-docked" style="height:130px;border:1px dashed var(--border);border-radius:12px;margin-top:12px">
+          <div style="font-size:11px;color:var(--text-2);padding:10px 0">.screen-body.is-selecting.is-docked：底部让位 <code>calc(--dock-h + 96px + safe)</code> —— 比无坞页多让一份坞高（T22-05c）</div>
+        </div>
+        <p class="g-cap">T04-14 外缘满宽：<code>.panes</code> 自带 14 内距，坞、选栏与栏内顶栏用 <code>left/right:0</code> 跟栏走会跟着内缩 —— 处置是向<strong>外侧</strong>溢出一份 <code>--page-pad</code>、内补同量，填充与 1px 边线铺到屏幕边而钮/字零位移；内侧（栏与栏之间）不动。顶栏另要放开 <code>max-width</code> 并用居中内距把 780 内容列摆回栏中</p>
       </div>
     </figure>
 
