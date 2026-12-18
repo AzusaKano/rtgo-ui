@@ -412,6 +412,44 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint">标题接力（T04-12）：内容区 <code>.head</code> 与坞内 <code>.t-slot</code> <b>同走 27 档</b>——接管是「同一块标题换了容器」，字号不跳、只有位置在动（21 档是列表栏标题，用 <code>.head.is-list</code>）。坞的组成是「返回 + 标题槽 + 分享/更多」，<b>不含 tab</b>。恒高靠「槽体永远在流里、只切 <code>opacity</code>」：两行恒为单行（<code>nowrap</code> + 省略号），两行总高 51.44 ≤ 坞内容盒 56，所以坞高永远 57、滚过标题块时坞不会跳。过渡走 <code>--dur-fade</code>（180ms）。挂/摘由宿主滚动监听决定：判据是标题块<b>完全</b>滚出视口，资产不判断滚动位置（本样片的 <code>.on</code> 就是演示用的监听挂的）。</p>
       </div>
     </figure>
+    <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-13</span></summary><span class="g-cls">.is-current .route-card.is-current .is-current .set-title</span><span class="g-src">新增（无母本出处）：主从当前项</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <p class="g-cap">双栏左栏的「当前项」：卡式描边、行式染色。同一时间只有一项；它不是多选待确认的 <code>.is-selected</code>。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+          <div style="display:grid;gap:12px;align-content:start">
+            <div class="route-card is-current" style="padding-bottom:18px" aria-current="page">
+              <div class="route-top"><div style="min-width:0;font-size:var(--fs-strong-16);font-weight:800;line-height:1.35">路线方案与详情</div></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
+                <span class="station-chip">方案卡</span><span class="station-chip">时间轴</span><span class="station-chip">浅色深字</span>
+              </div>
+              <div style="margin-top:10px;font-size:var(--fs-small-12);color:var(--text-2)">卡式当前项：品牌描边 + 1px ring，不铺整卡 tint</div>
+            </div>
+            <div class="route-card" style="padding-bottom:18px">
+              <div class="route-top"><div style="min-width:0;font-size:var(--fs-strong-16);font-weight:800;line-height:1.35">城际时刻表</div></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
+                <span class="station-chip">粘性表头</span><span class="station-chip">展开行</span>
+              </div>
+              <div style="margin-top:10px;font-size:var(--fs-small-12);color:var(--text-2)">未选中：保持原卡外观</div>
+            </div>
+          </div>
+          <div class="set-list">
+            <div class="set-row is-current" aria-current="page">
+              <div class="set-main"><div class="set-title">路线方案与详情</div><div class="set-sub">行式当前项 · 整行 brand-tint</div></div>
+              <i class="glyph glyph-chevron set-chev"></i>
+            </div>
+            <div class="set-row">
+              <div class="set-main"><div class="set-title">城际时刻表</div><div class="set-sub">未选中 · 保持原行外观</div></div>
+              <i class="glyph glyph-chevron set-chev"></i>
+            </div>
+            <div class="set-row">
+              <div class="set-main"><div class="set-title">表单与弹层</div><div class="set-sub">未选中 · 保持原行外观</div></div>
+              <i class="glyph glyph-chevron set-chev"></i>
+            </div>
+          </div>
+        </div>
+        <p class="g-hint">当前项（T04-13）：<b>.is-current</b> 只表示主从布局里「右栏正在看的那一项」，同一时间只有一项；多选/待确认仍走 T22-03 / T12-06 的 <code>.is-selected</code>。行式复用 T17-15 三件套：<code>--brand-tint</code> 整行底 + <code>--brand-ink</code> 字 + 700（<code>.set-title</code> 显式覆盖继承色）；卡式复用 T22-03 描边签名：<code>--brand</code> 描边 + 1px ring + <code>--shadow-card</code>，卡底保持 <code>--card</code>、不铺整卡 tint。不新增左边条或勾选图标；宿主挂 <code>aria-current="page"</code>，不只靠颜色区分。未选时左栏无高亮，右栏用 <code>.empty</code>；窄屏不渲染这个状态。</p>
+      </div>
+    </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-03/04</span></summary><span class="g-cls">.on-bg .recent-combo(on-bg) .field-grid.on-bg</span><span class="g-src">index:1078-1086</span></details></figcaption>
       <div class="g-stage bg-page">
         <div class="on-bg"><view class="recent-combo" data-hover-class="press">体育西路 → 广州塔</view></div>

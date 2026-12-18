@@ -923,6 +923,50 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '21 档归双栏左栏的列表标题，不用于详情主标');
 })();
 
+/* ========== 4c-1f) T04-13 栏内当前项：行式 ≡ T17-15 三件套 / 卡式 ≡ T22-03 描边签名 ========== */
+(function paneCurrent() {
+  // 行式：整行 brand-tint + brand-ink 字 + 700（T17-15 当前项三件套）
+  const rowBg = findDecl(rtgo, 'css', '.is-current', 'background', 'last');
+  const rowCol = findDecl(rtgo, 'css', '.is-current', 'color', 'last');
+  const titleCol = findDecl(rtgo, 'css', '.is-current .set-title', 'color', 'last');
+  const titleFw = findDecl(rtgo, 'css', '.is-current .set-title', 'font-weight', 'last');
+  const tocBg = findDecl(rtgo, 'css', '.toc-row.current', 'background', 'last');
+  const tocCol = findDecl(rtgo, 'css', '.toc-row.current .toc-name', 'color', 'last');
+  const tocFw = findDecl(rtgo, 'css', '.toc-row.current .toc-name', 'font-weight', 'last');
+  const okRow = rowBg && tocBg && rowCol && tocCol && titleCol && titleFw && tocFw
+    && norm(rowBg) === norm(tocBg) && norm(rowCol) === norm(tocCol)
+    && norm(titleCol) === norm(tocCol) && norm(titleFw) === norm(tocFw);
+  row('T04-13a', '当前项·行式 ≡ T17-15 当前项三件套：整行 --brand-tint + --brand-ink 字 + 700（不造左边条/勾）',
+    '--brand-tint / --brand-ink / 700',
+    (rowBg || '缺') + ' / ' + (rowCol || '缺') + ' / ' + (titleFw || '缺'),
+    okRow ? '通过' : '不通过',
+    '.set-title 显式覆盖继承色；未选时无类、不铺底');
+
+  // 卡式：品牌描边 + 1px ring + shadow-card，卡底保持 --card（不铺整卡 tint）
+  const bg = findDecl(rtgo, 'css', '.route-card.is-current', 'background', 'last');
+  const border = findDecl(rtgo, 'css', '.route-card.is-current', 'border-color', 'last');
+  const shadow = findDecl(rtgo, 'css', '.route-card.is-current', 'box-shadow', 'last');
+  const selBorder = findDecl(rtgo, 'css', '.route-card.is-selected', 'border-color', 'last');
+  const selShadow = findDecl(rtgo, 'css', '.route-card.is-selected', 'box-shadow', 'last');
+  const okCard = bg && border && shadow && selBorder && selShadow
+    && norm(bg) === 'var(--card)'
+    && norm(border) === norm(selBorder) && norm(shadow) === norm(selShadow);
+  row('T04-13b', '当前项·卡式 ≡ T22-03 描边签名（brand 描边 + 1px ring + --shadow-card），卡底回 --card 不铺 tint',
+    '--brand / 0 0 0 1px --brand + --shadow-card',
+    (border || '缺') + ' / ' + (shadow || '缺'),
+    okCard ? '通过' : '不通过',
+    '卡内线路胶囊与标签怕抢色，所以卡式只描边不染色');
+
+  // 样片覆盖：两种形态都在 gallery 出现，且当前项类名只挂一处
+  const galOk = /class="[^"]*\bis-current\b[^"]*"/.test(galleryText)
+    && galleryText.includes('route-card is-current')
+    && galleryText.includes('set-row is-current');
+  row('T04-13c', 'gallery 样片同时覆盖卡式（.route-card.is-current）与行式（.set-row.is-current）',
+    '卡式 + 行式各至少一个样片', galOk ? '两式在位' : '缺样片',
+    galOk ? '通过' : '不通过',
+    '样片是状态口径的活文档，缺一式就漏讲');
+})();
+
 /* ========== 4c-1g) T10-08 / T10-09 弹层·大屏落点（v1.30 · 780 档） ==========
    弹层是 position:fixed，落点在视口上，只能按视口宽分档；findDecl 只读顶层规则
    （见本文件 127 行 rulesOf），所以这一组全部自己从媒体块里取，照 T04-10b 的写法。
