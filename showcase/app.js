@@ -257,7 +257,7 @@
       var on = tab.id === active;
       return '<div class="cell' + (on ? ' on' : '') + '" role="link" tabindex="0"' +
         (on ? ' aria-current="page"' : '') +
-        ' data-route="' + tab.href + '" data-hover-class="press">' +
+        ' data-route="' + tab.href + '" data-hover-class="press-flat">' +
         '<i class="bn-ico ' + tab.icon + '"></i><span>' + tab.label + '</span></div>';
     }).join('');
   }
@@ -1675,7 +1675,7 @@
     syncSwatchValues();
     updateLive(getBand());
     closeSheet('confirm');
-    renderApp(true);
+    renderApp();
   }
 
   /* ── 页面组装 ───────────────────────────────────────────── */
@@ -1965,17 +1965,55 @@
     location.hash = href;
   }
 
-  function renderApp(keep) {
+  /* 滚动位置记忆：按路由 path 记录滚动容器的 scrollTop，仅存于内存，刷新即清零。
+     单栏 #screenScroll 与双栏右栏 #rightScroll 共用栈页 path 作键，双栏左栏固定用 /patterns。 */
+  var scrollPos = Object.create(null);
+  var PATTERNS_ROOT_PATH = '/patterns';
+
+  /* scroll 事件持续刷新记忆，供视口档位切换时使用：旧 DOM 在重排后可能已被
+     新断点样式压缩，重渲染前读到的 scrollTop 不再代表切换前的位置 */
+  function wireScrollMemory() {
+    document.querySelectorAll('#screenScroll, #leftScroll, #rightScroll').forEach(function (box) {
+      if (box.querySelector('.sc-empty-pane')) return;
+      var key = box.id === 'leftScroll' ? PATTERNS_ROOT_PATH : store.route;
+      box.addEventListener('scroll', function () {
+        if (!box.isConnected) return;
+        if (getBand().key !== lastBandKey) return;
+        scrollPos[key] = box.scrollTop;
+      }, { passive: true });
+    });
+  }
+
+  function saveScrollPos(bandChanged) {
+    if (bandChanged) return;
     var oldScreen = document.getElementById('screenScroll');
+    if (oldScreen) scrollPos[store.route] = oldScreen.scrollTop;
     var oldLeft = document.getElementById('leftScroll');
-    var prevScreenTop = keep && oldScreen ? oldScreen.scrollTop : 0;
-    var prevLeftTop = keep && oldLeft ? oldLeft.scrollTop : 0;
+    if (oldLeft) scrollPos[PATTERNS_ROOT_PATH] = oldLeft.scrollTop;
+    var oldRight = document.getElementById('rightScroll');
+    if (oldRight && !oldRight.querySelector('.sc-empty-pane')) scrollPos[store.route] = oldRight.scrollTop;
+  }
+
+  function restoreScrollPos(view, path) {
+    if (view.mode === 'dual') {
+      var left = document.getElementById('leftScroll');
+      if (left) left.scrollTop = scrollPos[PATTERNS_ROOT_PATH] || 0;
+      var right = document.getElementById('rightScroll');
+      if (right) right.scrollTop = view.stack ? (scrollPos[path] || 0) : 0;
+      return;
+    }
+    var screen = document.getElementById('screenScroll');
+    if (screen) screen.scrollTop = scrollPos[path] || 0;
+  }
+
+  function renderApp() {
+    var band = getBand();
+    saveScrollPos(band.key !== lastBandKey);
 
     if (!menuLayer.hidden) closeMenuNow();
     closeGuideNow();
     closeAllSheetsNow();
 
-    var band = getBand();
     lastBandKey = band.key;
     var path = normalizePath(location.hash);
     var view = resolveView(path, band);
@@ -1988,6 +2026,8 @@
 
     app.style.maxWidth = view.mode === 'dual' ? 'none' : '';
     app.innerHTML = view.mode === 'dual' ? renderDual(view, band) : renderSingle(view, band);
+    restoreScrollPos(view, path);
+    wireScrollMemory();
 
     wirePress(app);
     wireHandoff();
@@ -1997,21 +2037,12 @@
     updateLive(band);
     if (path === '/patterns/states') startStatesLoad(false);
     if (statesState.select.length) paintSelect();
-
-    if (prevScreenTop) {
-      var newScreen = document.getElementById('screenScroll');
-      if (newScreen) newScreen.scrollTop = prevScreenTop;
-    }
-    if (prevLeftTop) {
-      var newLeft = document.getElementById('leftScroll');
-      if (newLeft) newLeft.scrollTop = prevLeftTop;
-    }
   }
 
   function updateChromeForViewport() {
     var band = getBand();
     if (band.key !== lastBandKey) {
-      renderApp(true);
+      renderApp();
     } else {
       updateLive(band);
       /* 视口高度变化时菜单锚点不动；重新量一次标题接力即可 */
@@ -2352,14 +2383,14 @@
     var noticeClose = e.target.closest('[data-notice-close]');
     if (noticeClose) {
       statesState.noticeClosed = true;
-      renderApp(true);
+      renderApp();
       return;
     }
 
     var noticeRestore = e.target.closest('[data-notice-restore]');
     if (noticeRestore) {
       statesState.noticeClosed = false;
-      renderApp(true);
+      renderApp();
       return;
     }
 
@@ -2527,7 +2558,7 @@
   });
 
   window.addEventListener('hashchange', function () {
-    renderApp(true);
+    renderApp();
   });
 
   var resizeRaf = 0;
@@ -2550,5 +2581,5 @@
   if (!location.hash || location.hash.indexOf('#/') !== 0) {
     try { history.replaceState(null, '', '#/basics'); } catch (e) { location.hash = '#/basics'; }
   }
-  renderApp(false);
+  renderApp();
 })();

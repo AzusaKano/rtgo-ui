@@ -2,7 +2,7 @@
    页面里出现的名称、色板清单、字阶清单、底栏目录、模式入口与路线数据都从这里取。 */
 
 window.SHOWCASE = {
-  version: '0.2.0',
+  version: '0.2.1',
 
   demo: {
     origin: '竹料',
@@ -312,7 +312,7 @@ window.SHOWCASE = {
   },
 
   about: {
-    app: '0.2.0',
+    app: '0.2.1',
     assets: 'v1.42',
     shape: '单栏 · 双栏（≥790）',
     privacy: '本地静态示例，不上报任何信息。',
