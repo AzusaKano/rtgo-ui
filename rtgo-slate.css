@@ -3124,6 +3124,108 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M11.4 5H6.9a1.9 1.9 0 0 0-1.9 1.9V17.1a1.9 1.9 0 0 0 1.9 1.9H17.1a1.9 1.9 0 0 0 1.9-1.9V13.2'/%3E%3Cpath d='M11.2 12.6L14.13 11.72L19.58 6.27L17.53 4.22L12.08 9.67Z' fill='%23000' stroke='%23000' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")}
 
+/* T18-59 文件夹（闭合）· 16.8×14.8
+   横版盒身 4.6~19.4 × 8.1~18.4（r1.9），左上标签页顶边 y5.6、斜肩 (10.7,5.6)→(12.6,8.1)。
+   与 T18-30 file（竖版 + 右上折角）靠宽高比与标签页位置分开；与 T18-60 共用盒身与标签页（后壁几何逐值相同）。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-folder{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/svg%3E")}
+.glyph-folder-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/svg%3E")}
+.bn-ico.folder{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M6.5 5.6h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v6.5a1.9 1.9 0 0 1-1.9 1.9H6.5a1.9 1.9 0 0 1-1.9-1.9V7.5a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-60 打开的文件夹（前沿外翻）· 16.8×15.4
+   后壁与 T18-59 逐字相同；前沿外翻：(4.6,17.6)→(6.1,11.6)，顶沿 6.1~19.4 平直，右下 (19.4,11.6)→(17.9,17.6)，
+   前沿下角 r1.9 圆角。与 T18-59 只差前沿一条斜线，读作「已打开的目录」。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-folder-open{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/svg%3E")}
+.glyph-folder-open-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/svg%3E")}
+.bn-ico.folder-open{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 17.6V7.5a1.9 1.9 0 0 1 1.9-1.9h4.2l1.9 2.5h4.9a1.9 1.9 0 0 1 1.9 1.9v2.2'/%3E%3Cpath d='M4.6 17.6l1.5-6h13.3l-1.5 6a1.9 1.9 0 0 1-1.8 1.4H6.5a1.9 1.9 0 0 1-1.9-1.4Z'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-61 解锁 · 16.2×16.1
+   锁体与锁孔逐字沿用 T18-29 lock（盒体 4.9~19.1 × 11.4~19.3、锁孔 (12,15.2) r1.05）；
+   锁梁只留左腿与上半弧：M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2，自由端 (14.4,6.2) 停在 45°。
+   与 T18-29 同外框，锁定 / 解锁切换时锁体与锁孔不动。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-unlock{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.glyph-unlock-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.bn-ico.unlock{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z'/%3E%3Cpath d='M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2'/%3E%3Ccircle cx='12' cy='15.2' r='1.05' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-62 静音 · 16.2×12.0
+   喇叭 M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z + 右侧叉 (14.6,9.9)–(18.8,14.1) / (18.8,9.9)–(14.6,14.1)，
+   叉臂 4.2×4.2、与锥体净空 1.6。与 T18-63 逐字共用喇叭段，只换右半件（声波 ↔ 叉）。
+   叉不带圆框，避免与 T18-23 fail 的圆框混淆。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-mute{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/svg%3E")}
+.glyph-mute-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/svg%3E")}
+.bn-ico.mute{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.6 9.9l4.2 4.2'/%3E%3Cpath d='M18.8 9.9l-4.2 4.2'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-63 取消静音 · 16.0×12.0
+   与 T18-62 逐字共用喇叭；右侧两道声波弧：圆心 (11,12)，内弧 r4.2、外弧 r7.6，各 ±40°。
+   两弧圆心距 3.4（净空 1.4），内弧与锥体净空 2.2；两态同高 12.0，切换时喇叭不动。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-unmute{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/svg%3E")}
+.glyph-unmute-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/svg%3E")}
+.bn-ico.unmute{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z'/%3E%3Cpath d='M14.22 9.3a4.2 4.2 0 0 1 0 5.4'/%3E%3Cpath d='M16.82 7.11a7.6 7.6 0 0 1 0 9.78'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-64 撤销 · 16.7×15.1
+   开口弧：圆心 (12.15,12.65)、r7.2、55° → −135°（屏上逆时针 190°），右下起笔经右、上，收在左上；
+   弧尾接切线直段 3.4 到角点 (4.65,9.96)，再落 ±45° 折角 V（臂 3.8）：水平至 (8.45,9.96)、竖直至 (4.65,6.16)。
+   弧不闭合，区别于 T18-26 refresh（近整圈）；折线形区别于 T18-38 reply。redo 为逐值 24−x 镜像。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-undo{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/svg%3E")}
+.glyph-undo-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/svg%3E")}
+.bn-ico.undo{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M16.28 18.55A7.2 7.2 0 1 0 7.06 7.56L4.65 9.96'/%3E%3Cpath d='M8.45 9.96L4.65 9.96L4.65 6.16'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* T18-65 重做 · 16.7×15.1
+   T18-64 关于 x=12 的镜像（逐值 24−x）：圆心 (11.85,12.65)、r7.2、55° → −135°；
+   弧尾切线直段 3.4 到角点 (19.35,9.96)，折角 V 臂 3.8：水平至 (15.55,9.96)、竖直至 (19.35,6.16)。
+   与 T18-64 成对，两臂方向与长度逐值对称，不单独重画。
+   三档同串：圆钮 24 盒、裸档 20 盒（2.4）、底栏 24 盒（1.607 + 1.12）。 */
+.glyph-redo{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/svg%3E")}
+.glyph-redo-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/svg%3E")}
+.bn-ico.redo{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/g%3E%3C/svg%3E")}
+
 /* ============================================================================
    T19 票务指南弹层（v1.6 · origin=母本 2026-10-31/11-01 新增：components/intercity-guide + index 入口件）
    ----------------------------------------------------------------------------

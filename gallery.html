@@ -1720,8 +1720,9 @@ button{cursor:pointer;pointer-events:auto}
 <span class="bn-ico info"></span><span class="bn-ico warning"></span><span class="bn-ico fail"></span><span class="bn-ico tick"></span><span class="bn-ico calendar"></span><span class="bn-ico refresh"></span><span class="bn-ico external"></span><span class="bn-ico person"></span><span class="bn-ico lock"></span><span class="bn-ico file"></span><span class="bn-ico upload"></span><span class="bn-ico help"></span><span class="bn-ico minus"></span><span class="bn-ico image"></span><span class="bn-ico eye"></span>
 <span class="bn-ico edit"></span><span class="bn-ico compose"></span><span class="bn-ico delete"></span><span class="bn-ico reply"></span><span class="bn-ico drag"></span><span class="bn-ico cut"></span><span class="bn-ico copy"></span>
 <span class="bn-ico paste"></span><span class="bn-ico send"></span><span class="bn-ico attach"></span><span class="bn-ico quote"></span><span class="bn-ico report"></span><span class="bn-ico pin"></span><span class="bn-ico bookmark"></span><span class="bn-ico bell"></span><span class="bn-ico message"></span><span class="bn-ico at"></span><span class="bn-ico clock"></span><span class="bn-ico check-circle"></span><span class="bn-ico clipboard"></span>
+<span class="bn-ico folder"></span><span class="bn-ico folder-open"></span><span class="bn-ico unlock"></span><span class="bn-ico mute"></span><span class="bn-ico unmute"></span><span class="bn-ico undo"></span><span class="bn-ico redo"></span>
         </div>
-        <p class="g-hint">底栏那一格比圆钮大一号：本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~19.2，与圆钮档同粗。上面一排从左到右：home、search 与其余底栏档同源（形状与主档、裸档逐字相同）。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19 及 T18-11/58 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
+        <p class="g-hint">底栏那一格比圆钮大一号：本档把形状在 viewBox 内按 1.12 放大，描边写 1.607（×1.12 = 1.8px），墨迹落在 17.0~19.2，与圆钮档同粗。上面一排从左到右：home、search 与其余底栏档同源（形状与主档、裸档逐字相同）。<br>底栏不做按压三档、不加圆底，选中态只换 <code>color</code>（样片第二格是 <code>.cell.on</code>）。形状与 T18-18/19、T18-11/58 及 T18-59~65 逐字相同，只有外层 transform 与 stroke 不同，改形状时三档一起改。</p>
       </div>
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-21~35</span></summary><span class="g-cls">.glyph-info .glyph-warning .glyph-fail .glyph-tick .glyph-calendar .glyph-refresh .glyph-external .glyph-person .glyph-lock .glyph-file .glyph-upload .glyph-help .glyph-minus .glyph-image .glyph-eye</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0~17.2</span></details></figcaption>
@@ -1844,6 +1845,90 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint">与 Flutter <code>SlateGlyphKind.search</code> 同源：圆 <code>r6 @ (10.5,10.5)</code>、柄 <code>(15,15)→(20,20)</code>。三档同 path：主档 <code>.glyph-search</code>（24 盒 / 2）、裸档 <code>.glyph-search-bare</code>（20 盒 / 2.4）、底栏档 <code>.bn-ico.search</code>（形状 ×1.12 / 1.607）。<br>搜索框内 15px 的 <code>.find-icon</code> 是 T17-11 旧件，不在本三档口径内。</p>
       </div>
     </figure>
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-59</span></summary><span class="g-cls">.glyph .glyph-folder / .glyph-folder-bare / .bn-ico.folder（文件夹 · 闭合）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.8×14.8（底栏档 18.4×16.1）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-folder"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-folder-bare"></view><view class="glyph glyph-folder"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico folder"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-folder-bare"></view>移动到分组</view>
+        </div>
+        <p class="g-hint">横版盒身 <code>4.6~19.4 × 8.1~18.4</code>（r1.9），左上标签页顶边 <code>y5.6</code>、斜肩 <code>(10.7,5.6)→(12.6,8.1)</code>。<br><b>与同族分工</b>：T18-30 <code>file</code> 是竖版 + 右上折角，本件是横版 + 左上标签页；T18-60 <code>folder-open</code> 共用盒身与标签页（后壁几何逐值相同），本件是闭合默认态。三档同 path：主档 <code>.glyph-folder</code>（24 盒 / 2）、裸档 <code>.glyph-folder-bare</code>（20 盒 / 2.4）、底栏档 <code>.bn-ico.folder</code>（×1.12 / 1.607）。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-60</span></summary><span class="g-cls">.glyph .glyph-folder-open / .glyph-folder-open-bare / .bn-ico.folder-open（打开的文件夹 · 前沿外翻）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.8×15.4（底栏档 18.4×16.8）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-folder-open"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-folder-open-bare"></view><view class="glyph glyph-folder-open"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico folder"></view><view class="bn-ico folder-open"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-folder-open-bare"></view>从文件选择</view>
+        </div>
+        <p class="g-hint">后壁与 T18-59 逐值相同；前沿外翻：左下 <code>(4.6,17.6)→(6.1,11.6)</code>、顶沿 <code>6.1~19.4</code>、右下 <code>(19.4,11.6)→(17.9,17.6)</code>，前沿下角 r1.9。用于「已打开的目录 / 从文件选择」。三档同 path：主档 <code>.glyph-folder-open</code>、裸档 <code>.glyph-folder-open-bare</code>、底栏档 <code>.bn-ico.folder-open</code>。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-61</span></summary><span class="g-cls">.glyph .glyph-unlock / .glyph-unlock-bare / .bn-ico.unlock（解锁 · 放掉锁梁右腿）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.2×16.1（底栏档 17.7×17.6）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-unlock"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-unlock-bare"></view><view class="glyph glyph-unlock"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico lock"></view><view class="bn-ico unlock"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-unlock-bare"></view>解锁</view>
+        </div>
+        <p class="g-hint">锁体与锁孔逐字沿用 T18-29 <code>lock</code>（盒体 4.9~19.1 × 11.4~19.3、锁孔 (12,15.2) r1.05）；锁梁只留左腿与上半弧 <code>M8.6 11.4V8.6A3.4 3.4 0 0 1 14.4 6.2</code>，自由端 (14.4,6.2) 停在 45°。与 lock 同外框，锁定 / 解锁切换时锁体不动。三档同 path：<code>.glyph-unlock</code> / <code>.glyph-unlock-bare</code> / <code>.bn-ico.unlock</code>。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-62</span></summary><span class="g-cls">.glyph .glyph-mute / .glyph-mute-bare / .bn-ico.mute（静音 · 叉）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.2×12.0（底栏档 17.7×13.0）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-mute"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-mute-bare"></view><view class="glyph glyph-mute"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico mute"></view><view class="bn-ico unmute"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-mute-bare"></view>静音</view>
+        </div>
+        <p class="g-hint">喇叭 <code>M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z</code> + 右侧叉 <code>(14.6,9.9)–(18.8,14.1)</code> / <code>(18.8,9.9)–(14.6,14.1)</code>，叉臂 4.2×4.2、与锥体净空 1.6。与 T18-63 逐字共用喇叭段，只换右半件；叉不带圆框（带圆框就撞 T18-23 <code>fail</code>）。三档同 path：<code>.glyph-mute</code> / <code>.glyph-mute-bare</code> / <code>.bn-ico.mute</code>。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-63</span></summary><span class="g-cls">.glyph .glyph-unmute / .glyph-unmute-bare / .bn-ico.unmute（取消静音 · 声波）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.0×12.0（底栏档 17.5×13.0）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-unmute"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-unmute-bare"></view><view class="glyph glyph-unmute"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico unmute"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-unmute-bare"></view>取消静音</view>
+        </div>
+        <p class="g-hint">与 T18-62 逐字共用喇叭；右侧两道声波弧：圆心 <code>(11,12)</code>，内弧 r4.2、外弧 r7.6，各 ±40°。两弧圆心距 3.4（净空 1.4），内弧与锥体净空 2.2；两态同高 12.0，切换时喇叭不动。三档同 path：<code>.glyph-unmute</code> / <code>.glyph-unmute-bare</code> / <code>.bn-ico.unmute</code>。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-64</span></summary><span class="g-cls">.glyph .glyph-undo / .glyph-undo-bare / .bn-ico.undo（撤销 · 开口弧 + 折角 V）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.7×15.1（底栏档 18.3×16.5）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-undo"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-undo-bare"></view><view class="glyph glyph-undo"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="bn-ico undo"></view><view class="bn-ico redo"></view></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-undo-bare"></view>撤销</view>
+        </div>
+        <p class="g-hint">开口弧：圆心 <code>(12.15,12.65)</code>、r7.2、55° → −135°（屏上逆时针 190°），右下起笔经右、上收在左上；弧尾接切线直段 3.4 到角点 <code>(4.65,9.96)</code>，再落 ±45° 折角 V（臂 3.8）：水平至 <code>(8.45,9.96)</code>、竖直至 <code>(4.65,6.16)</code>。弧不闭合，区别于 T18-26 <code>refresh</code>；折线形区别于 T18-38 <code>reply</code>。三档同 path：<code>.glyph-undo</code> / <code>.glyph-undo-bare</code> / <code>.bn-ico.undo</code>。</p>
+      </div>
+    </figure>
+
+    <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-65</span></summary><span class="g-cls">.glyph .glyph-redo / .glyph-redo-bare / .bn-ico.redo（重做 · undo 的镜像）</span><span class="g-src">24 盒 · 描边 2px · 墨迹 16.7×15.1（底栏档 18.3×16.5）</span></details></figcaption>
+      <div class="g-stage bg-page">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <view class="icon-btn" data-hover-class="press"><view class="glyph glyph-redo"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"><view class="glyph glyph-redo-bare"></view><view class="glyph glyph-redo"></view></view>
+          <view style="display:flex;align-items:center;gap:12px;padding:0 4px"></view>
+          <view style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px"><view class="glyph glyph-redo-bare"></view>重做</view>
+        </div>
+        <p class="g-hint">T18-64 关于 <code>x=12</code> 的镜像（逐值 24−x）：圆心 <code>(11.85,12.65)</code>、r7.2、55° → −135°；弧尾切线直段 3.4 到角点 <code>(19.35,9.96)</code>，折角 V 臂 3.8：水平至 <code>(15.55,9.96)</code>、竖直至 <code>(19.35,6.16)</code>。与 T18-64 成对，两臂方向与长度逐值对称。三档同 path：<code>.glyph-redo</code> / <code>.glyph-redo-bare</code> / <code>.bn-ico.redo</code>。</p>
+      </div>
+    </figure>
+
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18 对照</span></summary><span class="g-cls">字符版（历史）vs 图形版（现行）</span><span class="g-src">母本已全部换用图形件，字符版只剩迁移对照价值</span></details></figcaption>
       <div class="g-stage">
         <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">

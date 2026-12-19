@@ -1353,7 +1353,15 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     /* T18-57（v1.33）：纸框 + 实心铅笔，三档一次给全；铅笔填色用 fill，见下方实心铅笔组断言。 */
     ['T18-57', 'glyph-compose', 'width:24px;height:24px', "stroke-width='2'"],
     /* T18-58（v1.35）：放大镜，主档 24 盒 / 2；裸档与底栏档进下方三档表。 */
-    ['T18-58', 'glyph-search', 'width:24px;height:24px', "stroke-width='2'"]
+    ['T18-58', 'glyph-search', 'width:24px;height:24px', "stroke-width='2'"],
+    /* T18-59~65（v1.42）：七枚三档一次给全；裸档与底栏档进下方三档表。 */
+    ['T18-59', 'glyph-folder', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-60', 'glyph-folder-open', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-61', 'glyph-unlock', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-62', 'glyph-mute', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-63', 'glyph-unmute', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-64', 'glyph-undo', 'width:24px;height:24px', "stroke-width='2'"],
+    ['T18-65', 'glyph-redo', 'width:24px;height:24px', "stroke-width='2'"]
   ];
   want.forEach(([id, cls, size, strokeNeed]) => {
     const blk = blockOf(cls);
@@ -1583,7 +1591,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     'paste','send','attach','quote','report','pin','bookmark','bell','message','at',
     'clock','check-circle','clipboard',
     /* v1.35：T18-11 home（圆角屋身 + 拱门）与 T18-58 search（放大镜）补齐三档。 */
-    'home','search'];
+    'home','search',
+    /* v1.42：T18-59~65 七枚（文件夹 / 打开 / 解锁 / 静音 / 取消静音 / 撤销 / 重做），三档一次给全。 */
+    'folder','folder-open','unlock','mute','unmute','undo','redo'];
   const bareBad = tiers.filter(n => {
     const b = blockOf('glyph-' + n + '-bare');
     if (!b.includes('width:20px;height:20px')) return true;
@@ -1656,6 +1666,16 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     dotBad.length ? '缺 ' + dotBad.join(',') : '齐',
     dotBad.length ? '不通过' : '通过',
     '跟着根描边走，点径会多出两条描边宽，点会糊成小方块');
+
+  /* v1.42：T18-61/62/63 与状态对共用段逐字相同（改形状必须一对一起改）。 */
+  const lockBodyD = 'M6.8 11.4h10.4a1.9 1.9 0 0 1 1.9 1.9v4.1a1.9 1.9 0 0 1-1.9 1.9H6.8a1.9 1.9 0 0 1-1.9-1.9v-4.1a1.9 1.9 0 0 1 1.9-1.9Z';
+  const speakerD = 'M4.6 10.1h2.6l3.8-3.1v10l-3.8-3.1H4.6Z';
+  const pairPairs = [['glyph-lock', 'glyph-unlock', lockBodyD], ['glyph-mute', 'glyph-unmute', speakerD]];
+  const pairBad = pairPairs.filter(([a, b, d]) => !blockOf(a).includes(d) || !blockOf(b).includes(d)).map(([a, b]) => a + '/' + b);
+  row('T18-61/62/63', '状态对共用段逐字相同（lock / unlock 锁体；mute / unmute 喇叭）', '同串',
+    pairBad.length ? '不同 ' + pairBad.join(',') : '同串',
+    pairBad.length ? '不通过' : '通过',
+    '锁体 / 喇叭段写在两枚里，改一处不改另一处会静默分叉');
 
   const hasCompare = galleryText.includes('字符版（历史）vs 图形版（现行）');
 
