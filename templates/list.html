@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>路线方案 · RTGo 整页模板</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="./tpl-demo.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="screen">
+    <div class="ios-fixed-topbar is-translucent">
+      <div class="topbar-main">
+        <div class="title"><!-- slot: page-title -->路线方案<!-- /slot: page-title --></div>
+        <div class="sub"><!-- slot: page-sub -->竹料 → 广州南站 · 12月20日（周日） 19:15 · 3 个方案<!-- /slot: page-sub --></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn menu-trigger" type="button" data-rtgo-menu="topbar" aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">
+          <i class="glyph glyph-more-disc"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-scroll" id="screenScroll">
+      <div class="screen-body has-topbar is-dockless" id="view">
+        <div class="chip-bar-wrap">
+          <div class="toolbar hscroll">
+            <div class="toolbar-inner">
+              <button class="chip active" type="button" data-sort="best" aria-pressed="true" data-hover-class="press-scale"><!-- slot: sort-best -->最优<!-- /slot: sort-best --></button>
+              <button class="chip" type="button" data-sort="transfer" aria-pressed="false" data-hover-class="press-scale"><!-- slot: sort-transfer -->最少换乘<!-- /slot: sort-transfer --></button>
+              <button class="chip" type="button" data-sort="earliest" aria-pressed="false" data-hover-class="press-scale"><!-- slot: sort-earliest -->最早到达<!-- /slot: sort-earliest --></button>
+            </div>
+          </div>
+          <div class="hscroll-fade is-page"></div>
+        </div>
+
+        <div class="route-list" data-slot="route-list">
+          <!-- slot: route-list -->
+          <!-- 重复：route -->
+          <div class="route-card border-for-route" data-slot="route" data-href="./detail.html" data-open-route="route-detail" role="link" tabindex="0" data-hover-class="press">
+            <div class="route-top">
+              <div class="route-main-info">
+                <div class="duration"><!-- slot: r1-dur -->1小时14分<!-- /slot: r1-dur --></div>
+                <div class="route-detail-entry" aria-hidden="true"><i class="glyph glyph-chevron"></i></div>
+              </div>
+            </div>
+            <div class="route-tag-row">
+              <span class="route-tag is-recommend"><!-- slot: r1-tag1 -->推荐<!-- /slot: r1-tag1 --></span>
+              <span class="route-tag is-time"><!-- slot: r1-tag2 -->用时最短<!-- /slot: r1-tag2 --></span>
+            </div>
+            <div class="axis">
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r1-start -->19:21<!-- /slot: r1-start --></span></div>
+              <div class="axis-dash axis-dash-l"></div>
+              <div class="axis-route wrap">
+                <span class="mode-chip"><span class="mode-badge tpl-line-intercity"><!-- slot: r1-m1 -->S4739<!-- /slot: r1-m1 --></span></span>
+                <span class="mode-chip"><span class="mode-badge tpl-line-intercity"><!-- slot: r1-m2 -->C4893<!-- /slot: r1-m2 --></span></span>
+                <span class="mode-chip"><view class="mode-gate"></view><span class="mode-badge is-on-light tpl-line-line7"><!-- slot: r1-m3 -->7号线<!-- /slot: r1-m3 --></span></span>
+              </div>
+              <div class="axis-dash axis-dash-r"></div>
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r1-end -->20:35<!-- /slot: r1-end --></span></div>
+            </div>
+            <div class="facts">
+              <div class="fact"><view><!-- slot: r1-mode -->城际＋地铁<!-- /slot: r1-mode --></view></div>
+              <div class="fact"><view>换乘<!-- slot: r1-transfer -->2<!-- /slot: r1-transfer -->次</view></div>
+              <div class="fact"><view><!-- slot: r1-price -->28元<!-- /slot: r1-price --></view></div>
+            </div>
+            <div class="preview is-hidden">
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r1-p1-time -->19:21<!-- /slot: r1-p1-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r1-p1-station -->竹料<!-- /slot: r1-p1-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-intercity"></i><span><!-- slot: r1-p1-line -->S4739<!-- /slot: r1-p1-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r1-p2-time -->20:13<!-- /slot: r1-p2-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r1-p2-station -->番禺<!-- /slot: r1-p2-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-intercity"></i><span><!-- slot: r1-p2-line -->C4893<!-- /slot: r1-p2-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r1-p3-time -->20:25<!-- /slot: r1-p3-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r1-p3-station -->陈村<!-- /slot: r1-p3-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-line7"></i><span><!-- slot: r1-p3-line -->7号线<!-- /slot: r1-p3-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r1-p4-time -->20:35<!-- /slot: r1-p4-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r1-p4-station -->广州南站<!-- /slot: r1-p4-station --></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="route-actions">
+              <button class="expand-btn" type="button" data-expand aria-expanded="false" data-hover-class="expand-hover" data-press-stop>
+                <i class="glyph glyph-chevron-down"></i><span>路线预览</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 重复：route -->
+          <div class="route-card border-for-route" data-slot="route" data-href="./detail.html" data-open-route="route-detail" role="link" tabindex="0" data-hover-class="press">
+            <div class="route-top">
+              <div class="route-main-info">
+                <div class="duration"><!-- slot: r2-dur -->1小时19分<!-- /slot: r2-dur --></div>
+                <div class="route-detail-entry" aria-hidden="true"><i class="glyph glyph-chevron"></i></div>
+              </div>
+              <div class="route-badges"><span class="warning-badge"><!-- slot: r2-warn -->可能错过末班车<!-- /slot: r2-warn --></span></div>
+            </div>
+            <div class="route-tag-row">
+              <span class="route-tag is-price"><!-- slot: r2-tag1 -->最便宜<!-- /slot: r2-tag1 --></span>
+            </div>
+            <div class="axis">
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r2-start -->21:13<!-- /slot: r2-start --></span></div>
+              <div class="axis-dash axis-dash-l"></div>
+              <div class="axis-route wrap">
+                <span class="mode-chip"><span class="mode-badge tpl-line-intercity"><!-- slot: r2-m1 -->S4729<!-- /slot: r2-m1 --></span></span>
+                <span class="mode-chip"><view class="mode-gate"></view><span class="mode-badge is-on-light tpl-line-line11"><!-- slot: r2-m2 -->11号线<!-- /slot: r2-m2 --></span></span>
+                <span class="mode-chip"><span class="mode-badge tpl-line-line2"><!-- slot: r2-m3 -->2号线<!-- /slot: r2-m3 --></span></span>
+              </div>
+              <div class="axis-dash axis-dash-r"></div>
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r2-end -->22:32<!-- /slot: r2-end --></span></div>
+            </div>
+            <div class="facts">
+              <div class="fact"><view><!-- slot: r2-mode -->城际＋地铁<!-- /slot: r2-mode --></view></div>
+              <div class="fact"><view>换乘<!-- slot: r2-transfer -->2<!-- /slot: r2-transfer -->次</view></div>
+              <div class="fact"><view><!-- slot: r2-price -->20元<!-- /slot: r2-price --></view></div>
+            </div>
+            <div class="preview is-hidden">
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r2-p1-time -->21:13<!-- /slot: r2-p1-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r2-p1-station -->竹料<!-- /slot: r2-p1-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-intercity"></i><span><!-- slot: r2-p1-line -->S4729<!-- /slot: r2-p1-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r2-p2-time -->21:46<!-- /slot: r2-p2-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r2-p2-station -->琶洲<!-- /slot: r2-p2-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-line11"></i><span><!-- slot: r2-p2-line -->11号线<!-- /slot: r2-p2-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r2-p3-time --><!-- /slot: r2-p3-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r2-p3-station -->江泰路<!-- /slot: r2-p3-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-line2"></i><span><!-- slot: r2-p3-line -->2号线<!-- /slot: r2-p3-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r2-p4-time -->22:32<!-- /slot: r2-p4-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r2-p4-station -->广州南站<!-- /slot: r2-p4-station --></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="route-actions">
+              <button class="expand-btn" type="button" data-expand aria-expanded="false" data-hover-class="expand-hover" data-press-stop>
+                <i class="glyph glyph-chevron-down"></i><span>路线预览</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 重复：route -->
+          <div class="route-card border-for-route" data-slot="route" data-href="./detail.html" data-open-route="route-detail" role="link" tabindex="0" data-hover-class="press">
+            <div class="route-top">
+              <div class="route-main-info">
+                <div class="duration"><!-- slot: r3-dur -->34分<!-- /slot: r3-dur --></div>
+                <div class="route-detail-entry" aria-hidden="true"><i class="glyph glyph-chevron"></i></div>
+              </div>
+            </div>
+            <div class="route-tag-row">
+              <span class="route-tag"><!-- slot: r3-tag1 -->直达<!-- /slot: r3-tag1 --></span>
+              <span class="route-tag is-comfort"><!-- slot: r3-tag2 -->少换乘<!-- /slot: r3-tag2 --></span>
+            </div>
+            <div class="axis">
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r3-start -->22:49<!-- /slot: r3-start --></span></div>
+              <div class="axis-dash axis-dash-l"></div>
+              <div class="axis-route">
+                <span class="mode-chip"><span class="mode-badge tpl-line-intercity"><!-- slot: r3-m1 -->S4741<!-- /slot: r3-m1 --></span></span>
+              </div>
+              <div class="axis-dash axis-dash-r"></div>
+              <div class="axis-time"><span class="axis-clock"><!-- slot: r3-end -->23:23<!-- /slot: r3-end --></span></div>
+            </div>
+            <div class="facts">
+              <div class="fact"><view><!-- slot: r3-mode -->城际<!-- /slot: r3-mode --></view></div>
+              <div class="fact"><view>换乘<!-- slot: r3-transfer -->0<!-- /slot: r3-transfer -->次</view></div>
+              <div class="fact"><view><!-- slot: r3-price -->24元<!-- /slot: r3-price --></view></div>
+            </div>
+            <div class="preview is-hidden">
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r3-p1-time -->22:49<!-- /slot: r3-p1-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r3-p1-station -->竹料<!-- /slot: r3-p1-station --></span></div>
+                  <div class="preview-line"><i class="preview-line-dot tpl-line-intercity"></i><span><!-- slot: r3-p1-line -->S4741<!-- /slot: r3-p1-line --></span></div>
+                </div>
+              </div>
+              <!-- 重复：preview-node -->
+              <div class="preview-node" data-slot="preview-node">
+                <div class="preview-time"><!-- slot: r3-p2-time -->23:23<!-- /slot: r3-p2-time --></div>
+                <div class="preview-content">
+                  <div class="preview-station"><span><!-- slot: r3-p2-station -->番禺<!-- /slot: r3-p2-station --></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="route-actions">
+              <button class="expand-btn" type="button" data-expand aria-expanded="false" data-hover-class="expand-hover" data-press-stop>
+                <i class="glyph glyph-chevron-down"></i><span>路线预览</span>
+              </button>
+            </div>
+          </div>
+          <!-- /slot: route-list -->
+        </div>
+
+        <div class="sc-sec"><div class="sample-tip">示例数据 · 取自 2026-11-03 的查询记录</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-layer" id="menuLayer" hidden>
+  <div class="menu" role="menu" aria-label="更多" tabindex="-1">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+      <span class="menu-text">跟随系统</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+      <span class="menu-text">深色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-group-label">参考</div>
+    <button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+      <span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+      <span class="menu-text">组件手册</span>
+    </button>
+  </div>
+</div>
+
+<script src="../rtgo.js"></script>
+<script src="./tpl-demo.js"></script>
+</body>
+</html>

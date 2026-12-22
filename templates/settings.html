@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>设置 · RTGo 整页模板</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="./tpl-demo.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="screen">
+    <div class="ios-fixed-topbar is-translucent">
+      <div class="topbar-main">
+        <div class="title"><!-- slot: page-title -->设置<!-- /slot: page-title --></div>
+        <div class="sub"><!-- slot: page-sub -->外观 · 设置 · 关于<!-- /slot: page-sub --></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn menu-trigger" type="button" data-rtgo-menu="topbar" aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">
+          <i class="glyph glyph-more-disc"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-scroll" id="screenScroll">
+      <div class="screen-body has-topbar is-dockless" id="view">
+        <section class="sc-sec">
+          <div class="sc-h">外观</div>
+          <div class="panel">
+            <div class="sc-chip-row" role="radiogroup" aria-label="外观">
+              <button class="chip active" type="button" role="radio" aria-checked="true" data-theme-option="auto" data-hover-class="press-scale"><!-- slot: theme-auto-chip -->跟随系统<!-- /slot: theme-auto-chip --></button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-theme-option="light" data-hover-class="press-scale"><!-- slot: theme-light-chip -->浅色<!-- /slot: theme-light-chip --></button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-theme-option="dark" data-hover-class="press-scale"><!-- slot: theme-dark-chip -->深色<!-- /slot: theme-dark-chip --></button>
+            </div>
+            <div class="sc-hint">跟随系统时按系统配色显示。</div>
+          </div>
+        </section>
+
+        <div class="set-group-title">主题模式</div>
+        <div class="set-list" data-slot="theme-list">
+          <!-- slot: theme-list -->
+          <div class="set-row" role="radio" tabindex="0" aria-checked="true" data-theme-row="auto" data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title"><!-- slot: theme-auto-title -->跟随系统<!-- /slot: theme-auto-title --></div>
+              <div class="set-sub" data-theme-sub><!-- slot: theme-auto-desc -->与系统外观保持一致<!-- /slot: theme-auto-desc --></div>
+            </div>
+            <div class="nb-row-chk is-hollow is-on"><div class="check-glyph"></div></div>
+          </div>
+          <div class="set-row" role="radio" tabindex="0" aria-checked="false" data-theme-row="light" data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title"><!-- slot: theme-light-title -->浅色<!-- /slot: theme-light-title --></div>
+              <div class="set-sub" data-theme-sub><!-- slot: theme-light-desc -->始终使用浅色<!-- /slot: theme-light-desc --></div>
+            </div>
+            <div class="nb-row-chk is-hollow"><div class="check-glyph"></div></div>
+          </div>
+          <div class="set-row" role="radio" tabindex="0" aria-checked="false" data-theme-row="dark" data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title"><!-- slot: theme-dark-title -->深色<!-- /slot: theme-dark-title --></div>
+              <div class="set-sub" data-theme-sub><!-- slot: theme-dark-desc -->始终使用深色<!-- /slot: theme-dark-desc --></div>
+            </div>
+            <div class="nb-row-chk is-hollow"><div class="check-glyph"></div></div>
+          </div>
+          <!-- /slot: theme-list -->
+        </div>
+
+        <div class="set-group-title">设置</div>
+        <div class="set-list">
+          <div class="set-row" role="link" tabindex="0" data-scroll-top data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title">外观</div>
+              <div class="set-sub" data-settings-theme-sub><!-- slot: settings-theme-sub -->当前：跟随系统<!-- /slot: settings-theme-sub --></div>
+            </div>
+            <i class="glyph glyph-chevron set-chev"></i>
+          </div>
+          <div class="set-row" role="link" tabindex="0" data-scroll-about data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title">关于本样板</div>
+              <div class="set-sub"><!-- slot: settings-about-sub -->样板 0.2.1 · 资产 v1.42<!-- /slot: settings-about-sub --></div>
+            </div>
+            <i class="glyph glyph-chevron set-chev"></i>
+          </div>
+          <div class="set-row" role="link" tabindex="0" data-href="../LICENSE" data-hover-class="press-flat">
+            <div class="set-main">
+              <div class="set-title"><!-- slot: license-title -->查看许可<!-- /slot: license-title --></div>
+              <div class="set-sub"><!-- slot: license-sub -->资产与样板的授权条款<!-- /slot: license-sub --></div>
+            </div>
+            <i class="glyph glyph-chevron set-chev"></i>
+          </div>
+        </div>
+
+        <div class="set-group-title">关于</div>
+        <div class="panel" id="about">
+          <div class="sc-about-name"><!-- slot: about-name -->Slate 样板间<!-- /slot: about-name --></div>
+          <div class="sc-about-ver"><!-- slot: about-ver -->样板 0.2.1 · 资产 v1.42<!-- /slot: about-ver --></div>
+          <div class="facts-plain">
+            <div class="fact-plain"><span class="k">色彩令牌</span><span class="v"><!-- slot: about-tokens -->13 枚<!-- /slot: about-tokens --></span></div>
+            <div class="fact-plain"><span class="k">字阶</span><span class="v"><!-- slot: about-type -->17 档<!-- /slot: about-type --></span></div>
+            <div class="fact-plain"><span class="k">形态</span><span class="v"><!-- slot: about-shape -->单栏 · 双栏（≥790）<!-- /slot: about-shape --></span></div>
+          </div>
+        </div>
+        <div class="sample-tip">本地静态示例，不上报任何信息。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-layer" id="menuLayer" hidden>
+  <div class="menu" role="menu" aria-label="更多" tabindex="-1">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+      <span class="menu-text">跟随系统</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+      <span class="menu-text">深色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-group-label">参考</div>
+    <button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+      <span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+      <span class="menu-text">组件手册</span>
+    </button>
+  </div>
+</div>
+
+<script src="../rtgo.js"></script>
+<script src="./tpl-demo.js"></script>
+</body>
+</html>

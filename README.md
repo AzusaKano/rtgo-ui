@@ -13,12 +13,16 @@ RTGo-UI 的数值取自「轨交速查」应用的界面层，提炼为通用 CS
 引入样式：
 
 ```html
-<!-- 分开引（便于只覆盖令牌） -->
+<!-- 分开引（便于只覆盖令牌；不含底座，Web 端需自补浏览器胶水） -->
 <link rel="stylesheet" href="rtgo-tokens.css">
 <link rel="stylesheet" href="rtgo-components.css">
 
-<!-- 或只用合体文件，内容等价 -->
+<!-- 或只用默认入口（底座 + 令牌 + 组件三源拼合） -->
 <link rel="stylesheet" href="rtgo-slate.css">
+
+<!-- 生产可用压缩产物（与未压缩默认入口、运行时同内容） -->
+<link rel="stylesheet" href="rtgo.min.css">
+<script src="rtgo.min.js"></script>
 
 <!-- 可选：需要手动切主题时再引 -->
 <link rel="stylesheet" href="theme-overrides.css">
@@ -62,18 +66,25 @@ body.theme-dark  { --brand: #7aa2ff; }   /* 深色下品牌色提亮，保证对
 
 ## 演示
 
-逐件样片见 `gallery.html`：按家族分区，页首有索引，标注组件 ID 与类名，按压类样片可按住。整页样板见 `showcase/index.html`（基础 / 模式 / 设置），可交互。
+逐件样片见 `gallery.html`：按家族分区，页首有索引，标注组件 ID 与类名，按压类样片可按住。整页样板见 `showcase/index.html`（基础 / 模式 / 设置），可交互；整页模板见 `templates/list.html`（`list` / `detail` / `form` / `settings` / `status` 五页，双击即开）。
 
 ## 文件
 
 | 文件 | 内容 |
 |---|---|
+| `rtgo-base.css` | 底座层：浏览器默认行为的最小纠正（文档体 / 表单控件 / 滚动容器 / 焦点环 / 占位文字 / 层叠边界 / 减弱动态效果）与顶栏默认入口口径（安全区 + 62 内容高居中）。默认入口已含；裸引令牌 + 组件时由宿主自补 |
 | `rtgo-tokens.css` | 令牌层：颜色（浅/暗）、字阶 17 档、圆角、阴影、动效、层级。定制发生在这里 |
 | `rtgo-components.css` | 组件层，只消费 `var(--*)` |
-| `rtgo-slate.css` | 前两个文件的拼合，内容等价；只想引一个文件时用它 |
+| `rtgo-slate.css` | 底座 + 令牌 + 组件三源拼合，默认入口；只想引一个文件时用它 |
+| `rtgo.min.css` | `rtgo-slate.css` 的保守压缩产物，生成物勿手改；生产可按需换用 |
+| `rtgo.js` | 行为运行时：按压反馈 / 底部弹层 / 菜单 / 标题接力 / 滚动记忆，零依赖，按需引入 |
+| `rtgo.min.js` | `rtgo.js` 的保守压缩产物，生成物勿手改；生产可按需换用 |
 | `theme-overrides.css` | 主题档（`.theme-light` / `.theme-dark`），手动切主题时才引 |
 | `gallery.html` | 逐件样片与版式参考，纯静态，双击即开 |
 | `showcase/index.html` | Slate 样板间：基础 / 模式 / 设置 |
+| `templates/list.html` | 整页模板入口：`list` / `detail` / `form` / `settings` / `status` 五页与共用 `tpl-demo.css`、`tpl-demo.js` |
+| `fragments/*.html` | 10 个起步片段真源：屏幕、顶栏、卡片、字段、操作、胶囊、弹层、设置行、菜单、进度环；复制即可用 |
+| `package.json` | 包清单：`main` / `exports` 入口映射、`files` 清单与 `sideEffects`；`version` 与 `VERSION` 同步，无运行时依赖 |
 | `docs/组件手册.md` | 主参考：按场景索引，逐家族的用途、变体与 Do / Don't |
 | `docs/造件规则.md` | 缺件时的取值规则：六个维度的取值表与例外台账 |
 | `docs/令牌口径.md` | 逐令牌的用途与禁区 |
@@ -89,7 +100,7 @@ body.theme-dark  { --brand: #7aa2ff; }   /* 深色下品牌色提亮，保证对
 node check/verify.js
 ```
 
-零依赖（Node 自带模块），检查包内各文件的关系：合体文件与两分层一致、主题档与令牌一致、文档覆盖全部件号、gallery 与样式互相接线。输出绿色即内部自洽。
+零依赖（Node 自带模块），检查包内各文件的关系：合体文件与三源一致、主题档与令牌一致、文档覆盖全部件号、gallery 与样式互相接线。输出绿色即内部自洽。
 
 ## 版本
 

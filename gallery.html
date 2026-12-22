@@ -10,10 +10,7 @@
 <link rel="stylesheet" href="theme-overrides.css">
 <style>
 /* ===== gallery 展示机制（g- 前缀，非资产包成员；系统类一律原样使用） ===== */
-:root{color-scheme:light dark}
-html.theme-dark{color-scheme:dark}
-html.theme-light{color-scheme:light}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+/* 文档体、color-scheme、表单重置、滚动容器等浏览器默认纠正已在默认入口 rtgo-slate.css 的底座层。 */
 .g-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--topbar-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--topbar-bd)}
 .g-top b{font-size:var(--fs-strong-16);color:var(--text)}
 .g-top .g-links{display:flex;gap:10px;font-size:var(--fs-small-12);color:var(--text-2)}
@@ -75,7 +72,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Micros
 /* 手机档 / 大屏档并排对照：整行等比缩放，两帧按真实像素搭、只缩显示 */
 .g-pair{display:flex;gap:14px;align-items:flex-start;zoom:.8}
 .g-pair>.g-canvas{margin:0}
-/* 省掉顶栏实体时的占位框：只标「这里被顶栏占了 72 + 14」 */
+/* 省掉顶栏实体时的占位框：只标「这里被顶栏占了 62 + 14」 */
 .g-ghost{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;background:var(--pills-bg);color:var(--text-3);font-size:var(--fs-tag-10);border-bottom:1px dashed var(--border);z-index:4}
 /* 演示用的虚线描边：标出「这一块就是 .pane」，不是资产样式 */
 .g-outline{outline:1px dashed var(--border);outline-offset:-1px}
@@ -140,6 +137,16 @@ button{cursor:pointer;pointer-events:auto}
 .g-menu-stage{position:relative;height:370px;border-radius:16px;background:var(--bg);border:1px solid var(--border-weak);overflow:hidden}
 .g-bn-demo .bnav{position:relative;left:0;transform:none;max-width:100%;border-radius:14px;overflow:hidden}
 .g-bn-more{display:flex;align-items:center;justify-content:center;width:24px;height:24px}
+/* 片段块（g- 层展示机制，非资产）：粘贴示例 + 复制按钮 + 折叠源码 */
+.g-frag{margin:12px 14px 14px;border-top:1px dashed var(--border);padding-top:10px}
+.g-frag-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.g-copy-btn{min-height:34px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--card);color:var(--brand);font-size:var(--fs-small-12);font-weight:700;line-height:1;box-shadow:var(--shadow-pop)}
+.g-copy-btn:active{transform:scale(.97)}
+.g-copy-btn.is-copied{background:var(--brand);border-color:var(--brand);color:#fff}
+.g-frag-file{font-family:monospace;font-size:11px;color:var(--text-3)}
+.g-frag-details{margin-top:8px;font-size:12px;color:var(--text-2)}
+.g-frag-details summary{cursor:pointer;font-size:11px;color:var(--text-3);outline-offset:2px}
+.g-frag-src{margin:8px 0 0;padding:10px 12px;background:var(--fill);border:1px solid var(--border-weak);border-radius:10px;font-family:monospace;font-size:11px;line-height:1.55;color:var(--text-strong);white-space:pre;overflow-x:auto;max-height:260px;overflow-y:auto}
 </style>
 </head>
 <body class="app">
@@ -186,12 +193,44 @@ button{cursor:pointer;pointer-events:auto}
 <!-- ================= G3/T03 顶栏 ================= -->
 <section class="g-sec" id="s-t03">
   <h2><span class="g-secid">T03</span> 顶栏与返回</h2>
-  <p class="g-note">顶栏两档：<code>.ios-fixed-topbar</code>（72px）为**默认档 = 微信小程序方案**——不透明底 <code>--bg</code> + 强边框 <code>--topbar-bd-strong</code>，那套是修苹果端小程序渲染 bug 的补丁；不做小程序的宿主（Flutter / Web / 原生）加 <code>.is-translucent</code> 用半透明档（T03-02b）。<code>.fixed-topbar</code> 为历史代际（O-01 保留备用，其底色/边框即半透明档的出处）。<code>.sticky-topbar</code> 经审阅已移除（O-02）。</p>
+  <p class="g-note">顶栏两档：<code>.ios-fixed-topbar</code>（62px）为**默认档 = 微信小程序方案**——不透明底 <code>--bg</code> + 强边框 <code>--topbar-bd-strong</code>，那套是修苹果端小程序渲染 bug 的补丁；不做小程序的宿主（Flutter / Web / 原生）加 <code>.is-translucent</code> 用半透明档（T03-02b）。<code>.fixed-topbar</code> 为历史代际（O-01 保留备用，其底色/边框即半透明档的出处）。<code>.sticky-topbar</code> 经审阅已移除（O-02）。</p>
   <div class="g-grid">
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T03-01/02/04/05</span></summary><span class="g-cls">.ios-fixed-topbar .back .glyph .glyph-back .title .sub</span><span class="g-src">index:473-521,228-258</span></details></figcaption>
       <div class="g-stage pad0"><div class="demo-viewport">
         <div class="ios-fixed-topbar"><view class="back" data-hover-class="press"><view class="glyph glyph-back"></view></view><div><div class="title">体育西路 → 广州塔</div><div class="sub">3号线 · 全程 18 分钟</div></div></div>
       </div></div>
+    <!-- FRAG:topbar:start -->
+<!-- 由构建脚本从 fragments/topbar.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="topbar"><!-- 顶栏默认档（T03-02）：不透明底 + 强边框；半透明档在根节点加 .is-translucent（T03-02b） -->
+<div class="ios-fixed-topbar">
+  <button class="back" type="button" aria-label="返回" data-hover-class="press"><span class="glyph glyph-back"></span></button>
+  <div class="topbar-main">
+    <div class="title">体育西路 → 广州塔</div>
+    <div class="sub">3号线 · 全程 18 分钟</div>
+  </div>
+  <!-- 需要右侧动作位时：标题组用 .topbar-main，动作组用 .topbar-actions 并放在标题组之后（T03-02c） -->
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="topbar">复制 HTML</button>
+    <code class="g-frag-file">fragments/topbar.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="topbar">&lt;!-- 顶栏默认档（T03-02）：不透明底 + 强边框；半透明档在根节点加 .is-translucent（T03-02b） --&gt;
+&lt;div class="ios-fixed-topbar"&gt;
+  &lt;button class="back" type="button" aria-label="返回" data-hover-class="press"&gt;&lt;span class="glyph glyph-back"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="topbar-main"&gt;
+    &lt;div class="title"&gt;体育西路 → 广州塔&lt;/div&gt;
+    &lt;div class="sub"&gt;3号线 · 全程 18 分钟&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- 需要右侧动作位时：标题组用 .topbar-main，动作组用 .topbar-actions 并放在标题组之后（T03-02c） --&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:topbar:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T03-02b</span></summary><span class="g-cls">.ios-fixed-topbar.is-translucent（半透明档 · 软件端）</span><span class="g-src">index:376-395（配色出处）+ T03-02 几何</span></details></figcaption>
       <div class="g-stage pad0"><div style="display:grid;gap:10px">
@@ -246,6 +285,30 @@ button{cursor:pointer;pointer-events:auto}
         <div class="page-divider"></div>
         <div class="route-card"><div class="h2">route-card</div></div>
       </div>
+    <!-- FRAG:card:start -->
+<!-- 由构建脚本从 fragments/card.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="card"><!-- 卡壳（T04-01）：默认无边框，靠投影分层；需要描边时给 .panel 加 .border-for-route（T04-02） -->
+<div class="panel">
+  <div class="h2">panel 标题</div>
+  <div class="hint">hint 次级说明文字，行高 1.65。</div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="card">复制 HTML</button>
+    <code class="g-frag-file">fragments/card.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="card">&lt;!-- 卡壳（T04-01）：默认无边框，靠投影分层；需要描边时给 .panel 加 .border-for-route（T04-02） --&gt;
+&lt;div class="panel"&gt;
+  &lt;div class="h2"&gt;panel 标题&lt;/div&gt;
+  &lt;div class="hint"&gt;hint 次级说明文字，行高 1.65。&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:card:end -->
     </figure>
     <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-06/07 · T02-07 · T16-07</span></summary><span class="g-cls">.screen .screen-scroll .screen-body .screen-body.has-topbar .screen-body.is-dockless .empty .app</span><span class="g-src">index:720-734,54,9</span></details></figcaption>
       <div class="g-stage bg-page">
@@ -261,22 +324,62 @@ button{cursor:pointer;pointer-events:auto}
             <div class="g-ruler" style="bottom:calc(var(--dock-h) + 4px)">间隔 14</div>
           </div>
         </div>
-        <p class="g-hint">高度轴预设（T16-07）：底栏到内容统一 14。四种组合靠修饰类拼——基态=有坞无顶栏，底吃 <code>57+14</code>+安全区；<code>.has-topbar</code> 顶吃 <code>72+14</code>；<code>.is-dockless</code> 底只吃 <code>14</code>+安全区。基态取「有坞」是为了既有页面只多留白、不会被坞压住内容。</p>
+        <p class="g-hint">高度轴预设（T16-07）：底栏到内容统一 14。四种组合靠修饰类拼——基态=有坞无顶栏，底吃 <code>57+14</code>+安全区；<code>.has-topbar</code> 顶吃 <code>62+14</code>；<code>.is-dockless</code> 底只吃 <code>14</code>+安全区。基态取「有坞」是为了既有页面只多留白、不会被坞压住内容。</p>
         <p class="g-cap">.has-topbar.is-dockless（无坞 + 有顶栏）：顶落到 86，底只留 14 + 安全区</p>
         <div class="g-canvas" style="height:300px">
           <div class="app">
             <div class="screen"><div class="screen-scroll" data-bottom"><div class="screen-body has-topbar is-dockless">
-              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">这一块没有坞</div><div class="g-l2">顶部空出 72 + 14（顶栏是 fixed，同样不占流）</div></div></div>
+              <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">这一块没有坞</div><div class="g-l2">顶部空出 62 + 14（顶栏是 fixed，同样不占流）</div></div></div>
               <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">第二行</div><div class="g-l2">底只留 14 + 安全区</div></div></div>
               <div class="g-row"><div class="g-dot"></div><div class="g-lines"><div class="g-l1">最后一行</div><div class="g-l2">贴着画框底再空 14</div></div></div>
             </div></div></div>
-            <div class="g-ghost" style="height:calc(var(--topbar-h) + var(--page-pad))">顶栏 72 + 14（实体省掉，位置如实占着）</div>
+            <div class="g-ghost" style="height:calc(var(--topbar-h) + var(--page-pad))">顶栏 62 + 14（实体省掉，位置如实占着）</div>
             <div class="g-ruler" style="bottom:4px">间隔 14</div>
           </div>
         </div>
         <p class="g-hint">.app 为 780px 容器 + 继承字号死区（T02-07）；下面是 <code>.empty</code> 空态件本来的样子。</p>
         <div class="panel" style="margin-top:12px"><div class="empty">暂无方案<br>换个时间试试</div></div>
       </div>
+    <!-- FRAG:screen:start -->
+<!-- 由构建脚本从 fragments/screen.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="screen"><!-- 屏骨架（T04-06）：.app 根节点内一屏一个 .screen；有顶栏时给 .screen-body 加 .has-topbar；无坞页加 .is-dockless（高度轴预设见 T16-07） -->
+<div class="app">
+  <div class="screen">
+    <div class="screen-scroll">
+      <div class="screen-body">
+        <div class="panel">
+          <div class="h2">页面内容</div>
+          <div class="hint">屏幕内容放在这里，超出一屏时由 .screen-scroll 滚动。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="screen">复制 HTML</button>
+    <code class="g-frag-file">fragments/screen.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="screen">&lt;!-- 屏骨架（T04-06）：.app 根节点内一屏一个 .screen；有顶栏时给 .screen-body 加 .has-topbar；无坞页加 .is-dockless（高度轴预设见 T16-07） --&gt;
+&lt;div class="app"&gt;
+  &lt;div class="screen"&gt;
+    &lt;div class="screen-scroll"&gt;
+      &lt;div class="screen-body"&gt;
+        &lt;div class="panel"&gt;
+          &lt;div class="h2"&gt;页面内容&lt;/div&gt;
+          &lt;div class="hint"&gt;屏幕内容放在这里，超出一屏时由 .screen-scroll 滚动。&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:screen:end -->
     </figure>
     <figure class="g-spec is-wide"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T04-10</span></summary><span class="g-cls">.panes .pane .pane-scroll .pane-body .pane-body.has-topbar .head.is-list</span><span class="g-src">新增（无母本出处）</span></details></figcaption>
       <div class="g-stage bg-page">
@@ -497,6 +600,44 @@ button{cursor:pointer;pointer-events:auto}
           <button class="api-preview" data-hover-class="press">GET /serviceTime/list/体育西路</button>
         </div>
       </div>
+    <!-- FRAG:field:start -->
+<!-- 由构建脚本从 fragments/field.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="field"><!-- 字段组（T05-01/02）：卡内输入用默认底；页面底容器加 .on-bg 换页面底输入底色 -->
+<div class="panel">
+  <div class="field">
+    <label class="label" for="frag-field-from">出发站</label>
+    <input class="input" id="frag-field-from" type="text" placeholder="输入站名">
+  </div>
+  <div class="field">
+    <label class="label">出发日期</label>
+    <div class="picker" role="button" tabindex="0" data-hover-class="press">2026-10-30 今天</div>
+  </div>
+  <div class="hint">标签用 .label，输入用 .input，伪输入用 .picker。</div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="field">复制 HTML</button>
+    <code class="g-frag-file">fragments/field.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="field">&lt;!-- 字段组（T05-01/02）：卡内输入用默认底；页面底容器加 .on-bg 换页面底输入底色 --&gt;
+&lt;div class="panel"&gt;
+  &lt;div class="field"&gt;
+    &lt;label class="label" for="frag-field-from"&gt;出发站&lt;/label&gt;
+    &lt;input class="input" id="frag-field-from" type="text" placeholder="输入站名"&gt;
+  &lt;/div&gt;
+  &lt;div class="field"&gt;
+    &lt;label class="label"&gt;出发日期&lt;/label&gt;
+    &lt;div class="picker" role="button" tabindex="0" data-hover-class="press"&gt;2026-10-30 今天&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="hint"&gt;标签用 .label，输入用 .input，伪输入用 .picker。&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:field:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T05-06</span></summary><span class="g-cls">.station-pair .station-slot .station-swap .swap-face .is-empty</span><span class="g-src">index:1111-1160</span></details></figcaption>
       <div class="g-stage">
@@ -555,6 +696,30 @@ button{cursor:pointer;pointer-events:auto}
       <div class="g-stage bg-page">
         <div class="actions actions-bg"><button class="primary" data-hover-class="press-scale">查询方案</button><button class="secondary" data-hover-class="press-scale">解析 JSON</button></div>
       </div>
+    <!-- FRAG:actions:start -->
+<!-- 由构建脚本从 fragments/actions.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="actions"><!-- 主/次按钮（T06-01）：一屏一颗主钮；布局与 48 高由 .actions 容器负责，不要绕开容器裸排 -->
+<div class="actions">
+  <button class="primary" type="button" data-hover-class="press-scale">查询方案</button>
+  <button class="secondary" type="button" data-hover-class="press-scale">解析 JSON</button>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="actions">复制 HTML</button>
+    <code class="g-frag-file">fragments/actions.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="actions">&lt;!-- 主/次按钮（T06-01）：一屏一颗主钮；布局与 48 高由 .actions 容器负责，不要绕开容器裸排 --&gt;
+&lt;div class="actions"&gt;
+  &lt;button class="primary" type="button" data-hover-class="press-scale"&gt;查询方案&lt;/button&gt;
+  &lt;button class="secondary" type="button" data-hover-class="press-scale"&gt;解析 JSON&lt;/button&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:actions:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T06-03/04/05</span></summary><span class="g-cls">.share-btn[disabled] .swap-btn .station-select-btn .station-input-row .station-input</span><span class="g-src">index:616-618,755-769</span></details></figcaption>
       <div class="g-stage">
@@ -607,6 +772,38 @@ button{cursor:pointer;pointer-events:auto}
         <div class="g-togglebar"><button onclick="toggleActive(this,'chip')">切换 .active</button></div>
         <div class="chip-bar-wrap"><div class="toolbar"><div class="toolbar-inner"><button class="chip active" data-hover-class="press-scale">乘车方案</button><button class="chip" data-hover-class="press-scale">城际时刻表</button><button class="chip" data-hover-class="press-scale">时间最短</button><button class="chip" data-hover-class="press-scale">少换乘</button></div></div><div class="hscroll-fade is-page"></div></div>
       </div>
+    <!-- FRAG:chips:start -->
+<!-- 由构建脚本从 fragments/chips.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="chips"><!-- 筛选胶囊（T07-01）：44 高；横向溢出时外包 .chip-bar-wrap，并在末尾加 .hscroll-fade.is-page -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <button class="chip active" type="button" data-hover-class="press-scale">乘车方案</button>
+    <button class="chip" type="button" data-hover-class="press-scale">城际时刻表</button>
+    <button class="chip" type="button" data-hover-class="press-scale">时间最短</button>
+    <button class="chip" type="button" data-hover-class="press-scale">少换乘</button>
+  </div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="chips">复制 HTML</button>
+    <code class="g-frag-file">fragments/chips.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="chips">&lt;!-- 筛选胶囊（T07-01）：44 高；横向溢出时外包 .chip-bar-wrap，并在末尾加 .hscroll-fade.is-page --&gt;
+&lt;div class="toolbar"&gt;
+  &lt;div class="toolbar-inner"&gt;
+    &lt;button class="chip active" type="button" data-hover-class="press-scale"&gt;乘车方案&lt;/button&gt;
+    &lt;button class="chip" type="button" data-hover-class="press-scale"&gt;城际时刻表&lt;/button&gt;
+    &lt;button class="chip" type="button" data-hover-class="press-scale"&gt;时间最短&lt;/button&gt;
+    &lt;button class="chip" type="button" data-hover-class="press-scale"&gt;少换乘&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:chips:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T07-02 · T10-06</span></summary><span class="g-cls">.station-line-bar .station-line-chip .station-line-dot .line-expand-btn .line-expand-arrow .station-line-list .station-line-scroll-wrap .sheet-panel .hscroll-fade</span><span class="g-src">station-picker:58-80</span></details></figcaption>
       <div class="g-stage bg-page">
@@ -825,6 +1022,58 @@ button{cursor:pointer;pointer-events:auto}
           </div>
         </div>
       </div>
+    <!-- FRAG:sheet:start -->
+<!-- 由构建脚本从 fragments/sheet.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="sheet"><!-- 弹层壳（T10-01）：打开时移除 .is-hidden；关闭先加 .is-closing，退场结束后再加 .is-hidden（T10-07） -->
+<div class="sheet-mask" role="dialog" aria-modal="true" aria-labelledby="frag-sheet-title">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <div class="sheet-title" id="frag-sheet-title">选择出发站</div>
+      <button class="sheet-close" type="button" aria-label="关闭" data-hover-class="press"><span class="glyph glyph-close"></span></button>
+    </div>
+    <div class="station-picker-list">
+      <div class="station-picker-item">
+        <div class="station-picker-title-row"><span class="station-picker-name">体育西路</span></div>
+        <div class="station-picker-meta">3号线 · 1号线</div>
+      </div>
+      <div class="station-picker-item">
+        <div class="station-picker-title-row"><span class="station-picker-name">广州塔</span></div>
+        <div class="station-picker-meta">3号线 · APM</div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="sheet">复制 HTML</button>
+    <code class="g-frag-file">fragments/sheet.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="sheet">&lt;!-- 弹层壳（T10-01）：打开时移除 .is-hidden；关闭先加 .is-closing，退场结束后再加 .is-hidden（T10-07） --&gt;
+&lt;div class="sheet-mask" role="dialog" aria-modal="true" aria-labelledby="frag-sheet-title"&gt;
+  &lt;div class="sheet-panel"&gt;
+    &lt;div class="sheet-head"&gt;
+      &lt;div class="sheet-title" id="frag-sheet-title"&gt;选择出发站&lt;/div&gt;
+      &lt;button class="sheet-close" type="button" aria-label="关闭" data-hover-class="press"&gt;&lt;span class="glyph glyph-close"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="station-picker-list"&gt;
+      &lt;div class="station-picker-item"&gt;
+        &lt;div class="station-picker-title-row"&gt;&lt;span class="station-picker-name"&gt;体育西路&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="station-picker-meta"&gt;3号线 · 1号线&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="station-picker-item"&gt;
+        &lt;div class="station-picker-title-row"&gt;&lt;span class="station-picker-name"&gt;广州塔&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="station-picker-meta"&gt;3号线 · APM&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:sheet:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T10-02 · T07-09 · T13-08</span></summary><span class="g-cls">.dtp-mask .dtp-panel .is-hidden .is-closing .dtp-head .dtp-title .dtp-input-row .dtp-input-wrap .dtp-input .dtp-input-hit .dtp-ph .dtp-quick .dtp-month .dtp-month-label .dtp-nav .dtp-press-round .dtp-week .dtp-week-cell .dtp-grid .dtp-cell .dtp-cell-inner .is-selected .is-today .is-out .is-disabled .dtp-press-flat .dtp-wheels .dtp-wheel .dtp-wheel-item .dtp-band .dtp-indicator .dtp-fade .dtp-fade-top .dtp-fade-bottom .dtp-unit .dtp-unit-a .dtp-unit-b</span><span class="g-src">datetime-picker.wxss</span></details></figcaption>
       <div class="g-stage pad0">
@@ -1344,6 +1593,42 @@ button{cursor:pointer;pointer-events:auto}
         </div>
         <p class="g-hint">第三行是**就地动作**（点了弹确认，没有下一层），所以去掉箭头、转 <code>--danger</code>：箭头只会承诺"还有内容"。前两行与第四行有下一层，才挂箭头。行高不写死，靠 14px 内距撑。</p>
       </div>
+    <!-- FRAG:settings-row:start -->
+<!-- 由构建脚本从 fragments/settings-row.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="settings-row"><!-- 设置列表（T17-19 + T23-01）：箭头只给有下一层的行；就地动作不放箭头，当前值写副标题 -->
+<div class="set-group-title">通用</div>
+<div class="set-list">
+  <div class="set-row" role="button" tabindex="0" data-hover-class="press-flat">
+    <div class="set-main"><div class="set-title">语言</div><div class="set-sub">简体中文</div></div>
+    <span class="glyph glyph-chevron set-chev"></span>
+  </div>
+  <div class="set-row is-danger" role="button" tabindex="0" data-hover-class="press-flat">
+    <div class="set-main"><div class="set-title">清除缓存</div><div class="set-sub">已占用 12.3 MB</div></div>
+  </div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="settings-row">复制 HTML</button>
+    <code class="g-frag-file">fragments/settings-row.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="settings-row">&lt;!-- 设置列表（T17-19 + T23-01）：箭头只给有下一层的行；就地动作不放箭头，当前值写副标题 --&gt;
+&lt;div class="set-group-title"&gt;通用&lt;/div&gt;
+&lt;div class="set-list"&gt;
+  &lt;div class="set-row" role="button" tabindex="0" data-hover-class="press-flat"&gt;
+    &lt;div class="set-main"&gt;&lt;div class="set-title"&gt;语言&lt;/div&gt;&lt;div class="set-sub"&gt;简体中文&lt;/div&gt;&lt;/div&gt;
+    &lt;span class="glyph glyph-chevron set-chev"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="set-row is-danger" role="button" tabindex="0" data-hover-class="press-flat"&gt;
+    &lt;div class="set-main"&gt;&lt;div class="set-title"&gt;清除缓存&lt;/div&gt;&lt;div class="set-sub"&gt;已占用 12.3 MB&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:settings-row:end -->
     </figure>
   </div>
 </section>
@@ -1431,6 +1716,60 @@ button{cursor:pointer;pointer-events:auto}
         </div>
       </div>
       <p class="g-hint">壳 20 / 内距 6 / 行 44·15·600 / radius 14；勾选槽 20 常驻，危险行只换字色（按压换 <code>--error-bg</code>），禁用 <code>.4</code> + 行尾值。菜单只发起动作，清空这类要点下去转 T21。</p>
+    <!-- FRAG:menu:start -->
+<!-- 由构建脚本从 fragments/menu.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="menu"><!-- 菜单（T24-01）：点击层铺满视口；位置由宿主用自定义属性 --menu-top / --menu-right / --menu-w / --menu-origin 注入 -->
+<div class="menu-layer">
+  <div class="menu" role="menu" aria-label="示例菜单">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item is-checked" type="button" role="menuitemradio" aria-checked="true">
+      <span class="menu-text">跟随系统</span><span class="menu-check"><i class="check-glyph"></i></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <button class="menu-item has-desc" type="button" role="menuitem">
+      <span class="menu-main"><span class="menu-text">在时刻表中查看</span><span class="menu-desc">打开城际时刻表，定位到最近一班</span></span>
+    </button>
+    <button class="menu-item is-danger" type="button" role="menuitem">清空已存路线</button>
+    <button class="menu-item is-disabled" type="button" role="menuitem" aria-disabled="true">
+      <span class="menu-text">时刻表</span><span class="menu-meta">暂无</span>
+    </button>
+  </div>
+</div>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="menu">复制 HTML</button>
+    <code class="g-frag-file">fragments/menu.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="menu">&lt;!-- 菜单（T24-01）：点击层铺满视口；位置由宿主用自定义属性 --menu-top / --menu-right / --menu-w / --menu-origin 注入 --&gt;
+&lt;div class="menu-layer"&gt;
+  &lt;div class="menu" role="menu" aria-label="示例菜单"&gt;
+    &lt;div class="menu-group-label"&gt;外观&lt;/div&gt;
+    &lt;button class="menu-item is-checked" type="button" role="menuitemradio" aria-checked="true"&gt;
+      &lt;span class="menu-text"&gt;跟随系统&lt;/span&gt;&lt;span class="menu-check"&gt;&lt;i class="check-glyph"&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="menu-item" type="button" role="menuitemradio" aria-checked="false"&gt;
+      &lt;span class="menu-text"&gt;浅色&lt;/span&gt;&lt;span class="menu-check"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-sep"&gt;&lt;/div&gt;
+    &lt;button class="menu-item has-desc" type="button" role="menuitem"&gt;
+      &lt;span class="menu-main"&gt;&lt;span class="menu-text"&gt;在时刻表中查看&lt;/span&gt;&lt;span class="menu-desc"&gt;打开城际时刻表，定位到最近一班&lt;/span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="menu-item is-danger" type="button" role="menuitem"&gt;清空已存路线&lt;/button&gt;
+    &lt;button class="menu-item is-disabled" type="button" role="menuitem" aria-disabled="true"&gt;
+      &lt;span class="menu-text"&gt;时刻表&lt;/span&gt;&lt;span class="menu-meta"&gt;暂无&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:menu:end -->
     </figure>
 
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T24-04 / T24-05 / T24-06</span></summary><span class="g-cls">.icon-btn.menu-trigger.is-open .menu-dots .is-edge .menu-text-trigger .glyph-more-disc .glyph-more-bare .bn-ico.more .glyph-caret-down .bnav .cell.menu-trigger.is-open</span><span class="g-src">自建：顶栏圆钮 / 正文裸三点 / 正文文字 + T18-05 / 底栏更多</span></details></figcaption>
@@ -1978,6 +2317,30 @@ button{cursor:pointer;pointer-events:auto}
         </div>
         <p class="g-hint"><b>双向上行</b>：两条弧同起于正下方、各自沿自己那侧往上，所以 50% 是「U」不是「半环」，100% 时在顶端相抵收口。这与 iOS / Material 的「12 点顺时针」不同向，是这一族明写的取舍。<br>⚠ <b>0% 不能只靠 <code>--p:0</code></b>：圆头线帽在 dasharray 为 0 时仍会画出一个圆点（Chrome 实测，写 0.001 也一样），0% 要挂 <code>.is-zero</code>（只留轨道）或干脆不渲染那两条弧。<br>⚠ p 低于 3 时两端的圆头会在正下方并成一个小凸点：挂 <code>.is-fresh</code> 换平头，过了 3% 再摘掉；3~8 之间那个小凸点是这套几何的固有形态，不要用位移去藏。<br>⚠ 终态（100%）不让环留着画勾：环退场，右端换 <code>.glyph-downloaded</code> / <code>.glyph-check-circle</code> / <code>.glyph-fail</code> / <code>.glyph-refresh</code> —— 「满环 + 勾」与 check-circle 是同一句话的两种写法。</p>
       </div>
+    <!-- FRAG:progress-ring:start -->
+<!-- 由构建脚本从 fragments/progress-ring.html 生成，勿手改 -->
+<div class="g-frag">
+  <template data-frag="progress-ring"><!-- 环形进度钮（T25-02）：42 页级档；行内档加 .is-sm；进度用无单位数写入 style 中的 --p（0~100），0% 另加 .is-zero -->
+<button class="progress-ring" type="button" style="--p:62" aria-label="下载进度 62%">
+  <svg viewBox="0 0 42 42" aria-hidden="true"><circle class="ring-track" cx="21" cy="21" r="19"/><path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/><path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/></svg>
+  <span class="glyph glyph-pause ring-center"></span>
+</button>
+</template>
+  <div class="g-frag-bar">
+    <button class="g-copy-btn" type="button" data-copy-frag="progress-ring">复制 HTML</button>
+    <code class="g-frag-file">fragments/progress-ring.html</code>
+  </div>
+  <details class="g-frag-details">
+    <summary>源码预览</summary>
+    <pre class="g-frag-src" data-frag-src="progress-ring">&lt;!-- 环形进度钮（T25-02）：42 页级档；行内档加 .is-sm；进度用无单位数写入 style 中的 --p（0~100），0% 另加 .is-zero --&gt;
+&lt;button class="progress-ring" type="button" style="--p:62" aria-label="下载进度 62%"&gt;
+  &lt;svg viewBox="0 0 42 42" aria-hidden="true"&gt;&lt;circle class="ring-track" cx="21" cy="21" r="19"/&gt;&lt;path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/&gt;&lt;path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/&gt;&lt;/svg&gt;
+  &lt;span class="glyph glyph-pause ring-center"&gt;&lt;/span&gt;
+&lt;/button&gt;
+</pre>
+  </details>
+</div>
+<!-- FRAG:progress-ring:end -->
     </figure>
     <figure class="g-spec"><figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-02</span></summary><span class="g-cls">.progress-ring.is-sm（26 行内档）+ 行内两形态</span><span class="g-src">26 视觉 / 44 热区 / ::before 外扩 9 · 中心 15 盒</span></details></figcaption>
       <div class="g-stage bg-page">
@@ -2358,6 +2721,38 @@ function replayAnim(el,anim){el.style.animation='none';void el.offsetWidth;el.st
    停在顶部只能看见内容被坞盖住，那正是旧值 50 的问题现场，不是现在要示意的状态。 */
 (function(){
   document.querySelectorAll('.g-canvas .screen-scroll[data-bottom]').forEach(function(s){ s.scrollTop = s.scrollHeight; });
+})();
+/* 片段复制（g- 层展示机制）：优先 Clipboard API；file:// 或无权限时回退隐藏 textarea + execCommand */
+(function(){
+  function fragText(id){
+    var pre=document.querySelector('pre.g-frag-src[data-frag-src="'+id+'"]');
+    if(!pre) return '';
+    return pre.textContent.replace(/\r\n/g,'\n').replace(/\n+$/,'')+'\n';
+  }
+  function done(btn,ok){
+    btn.textContent=ok?'已复制':'复制失败';
+    btn.classList.toggle('is-copied',ok);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer=setTimeout(function(){ btn.textContent='复制 HTML'; btn.classList.remove('is-copied'); },1600);
+  }
+  function fallback(btn,text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); ta.setAttribute('aria-hidden','true');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.left='0'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    var ok=false;
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0,ta.value.length); ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    done(btn,ok);
+  }
+  document.addEventListener('click',function(ev){
+    var btn=ev.target && ev.target.closest ? ev.target.closest('.g-copy-btn[data-copy-frag]') : null;
+    if(!btn) return;
+    var text=fragText(btn.getAttribute('data-copy-frag'));
+    if(!text){ done(btn,false); return; }
+    var p=(navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(text) : Promise.reject();
+    p.then(function(){ done(btn,true); }, function(){ fallback(btn,text); });
+  });
 })();
 </script>
 </body>

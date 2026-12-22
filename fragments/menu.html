@@ -1,0 +1,20 @@
+<!-- 菜单（T24-01）：点击层铺满视口；位置由宿主用自定义属性 --menu-top / --menu-right / --menu-w / --menu-origin 注入 -->
+<div class="menu-layer">
+  <div class="menu" role="menu" aria-label="示例菜单">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item is-checked" type="button" role="menuitemradio" aria-checked="true">
+      <span class="menu-text">跟随系统</span><span class="menu-check"><i class="check-glyph"></i></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <button class="menu-item has-desc" type="button" role="menuitem">
+      <span class="menu-main"><span class="menu-text">在时刻表中查看</span><span class="menu-desc">打开城际时刻表，定位到最近一班</span></span>
+    </button>
+    <button class="menu-item is-danger" type="button" role="menuitem">清空已存路线</button>
+    <button class="menu-item is-disabled" type="button" role="menuitem" aria-disabled="true">
+      <span class="menu-text">时刻表</span><span class="menu-meta">暂无</span>
+    </button>
+  </div>
+</div>

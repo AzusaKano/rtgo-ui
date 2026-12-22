@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>表单与弹层 · RTGo 整页模板</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="./tpl-demo.css">
+</head>
+<body>
+<div class="app">
+<div class="screen">
+<div class="ios-fixed-topbar is-translucent">
+<a class="back" href="./list.html" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></a>
+<div class="topbar-main">
+<div class="title"><!-- slot: page-title -->表单与弹层<!-- /slot: page-title --></div>
+<div class="sub"><!-- slot: page-sub -->选站、日期时间、确认框与票务指南<!-- /slot: page-sub --></div>
+</div>
+<div class="topbar-actions">
+<button class="icon-btn menu-trigger" type="button" data-rtgo-menu="topbar" aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">
+<i class="glyph glyph-more-disc"></i>
+</button>
+</div>
+</div>
+<div class="screen-scroll" id="screenScroll">
+<div class="screen-body has-topbar is-dockless" id="view">
+<div class="chip-bar-wrap">
+<div class="toolbar hscroll">
+<div class="toolbar-inner">
+<button class="chip active" type="button" data-form-tab="0" data-hover-class="press-scale"><!-- slot: tab-1 -->乘车方案<!-- /slot: tab-1 --></button>
+<button class="chip" type="button" data-form-tab="1" data-hover-class="press-scale"><!-- slot: tab-2 -->城际时刻表<!-- /slot: tab-2 --></button>
+<button class="chip" type="button" data-form-tab="2" data-hover-class="press-scale"><!-- slot: tab-3 -->附加功能<!-- /slot: tab-3 --></button>
+</div>
+</div>
+<div class="hscroll-fade is-page"></div>
+</div>
+<div class="panel">
+<div class="station-pair">
+<view class="station-slot is-origin" data-open-station="origin" data-hover-class="press-flat" role="button" tabindex="0">
+<view class="station-slot-label">出发站</view>
+<view class="station-slot-value" data-station-value="origin"><!-- slot: origin-value -->竹料<!-- /slot: origin-value --></view>
+</view>
+<view class="station-swap" data-station-swap data-hover-class="press-scale" role="button" tabindex="0" aria-label="交换出发站和到达站">
+<view class="swap-face"><i class="glyph glyph-swap"></i></view>
+</view>
+<view class="station-slot is-dest" data-open-station="dest" data-hover-class="press-flat" role="button" tabindex="0">
+<view class="station-slot-label">到达站</view>
+<view class="station-slot-value" data-station-value="dest"><!-- slot: dest-value -->广州南站<!-- /slot: dest-value --></view>
+</view>
+</div>
+<div data-recent-wrap>
+<div class="recent">
+<div class="page-divider"></div>
+<div class="recent-head">
+<div class="recent-label"><!-- slot: recent-label -->最近查询<!-- /slot: recent-label --></div>
+<button class="recent-clear" type="button" data-recent-clear data-hover-class="press-flat"><!-- slot: recent-clear -->清空<!-- /slot: recent-clear --></button>
+</div>
+<div class="recent-scroll-wrap">
+<div class="recent-scroll hscroll">
+<div class="recent-list">
+<!-- 重复：recent-item -->
+<div class="recent-combo" data-slot="recent-item" data-recent-use data-from="竹料" data-to="广州南站" data-hover-class="press-flat">
+<span class="recent-combo-text"><!-- slot: recent-1-text -->竹料 → 广州南站<!-- /slot: recent-1-text --></span>
+<button class="recent-del" type="button" data-recent-del aria-label="删除记录">×</button>
+</div>
+<!-- 重复：recent-item -->
+<div class="recent-combo" data-slot="recent-item" data-recent-use data-from="广州东" data-to="深圳" data-hover-class="press-flat">
+<span class="recent-combo-text"><!-- slot: recent-2-text -->广州东 → 深圳<!-- /slot: recent-2-text --></span>
+<button class="recent-del" type="button" data-recent-del aria-label="删除记录">×</button>
+</div>
+<!-- 重复：recent-item -->
+<div class="recent-combo" data-slot="recent-item" data-recent-use data-from="番禺" data-to="陈村" data-hover-class="press-flat">
+<span class="recent-combo-text"><!-- slot: recent-3-text -->番禺 → 陈村<!-- /slot: recent-3-text --></span>
+<button class="recent-del" type="button" data-recent-del aria-label="删除记录">×</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="dt-grid page-dt">
+<div class="dt-field">
+<div class="dt-hit" data-open-dtp="date" data-hover-class="press-flat" role="button" tabindex="0">
+<div class="dt-label">出发日期</div>
+<div class="dt-value" data-form-date-value><text data-form-date-text><!-- slot: form-date-text -->12月20日（周日）<!-- /slot: form-date-text --></text><span class="dt-chev"><i class="glyph glyph-caret-down"></i></span></div>
+</div>
+</div>
+<div class="dt-field">
+<div class="dt-hit" data-open-dtp="time" data-hover-class="press-flat" role="button" tabindex="0">
+<div class="dt-label">出发时间</div>
+<div class="dt-value" data-form-time-value><text data-form-time-text><!-- slot: form-time-text -->19:15<!-- /slot: form-time-text --></text><span class="dt-chev"><i class="glyph glyph-caret-down"></i></span></div>
+</div>
+</div>
+</div>
+<div class="actions actions-bg">
+<button class="primary" type="button" data-hover-class="press-scale"><!-- slot: query-label -->查询方案<!-- /slot: query-label --></button>
+</div>
+<div class="hint"><!-- slot: form-hint -->时刻、站台、票价、编组等信息仅供参考；乘车时请以实际情况为准。<!-- /slot: form-hint --></div>
+<view class="ig-entryline" data-hover-class="press-scale" role="button" tabindex="0">
+<view class="ig-ico ig-ico-ticket"></view><text><!-- slot: guide-label -->城际票务指南<!-- /slot: guide-label --></text><view class="ig-chev"></view>
+</view>
+</div>
+</div>
+</div>
+</div>
+<div id="sheets">
+<div class="sheet-mask is-hidden" data-rtgo-sheet="station">
+<div class="sheet-panel">
+<div class="sheet-head">
+<div class="sheet-title" data-station-title><!-- slot: station-title -->选择出发站<!-- /slot: station-title --></div>
+<div class="station-picker-head-acts">
+<view class="sheet-close" data-hover-class="press" data-rtgo-sheet-close="station"><i class="glyph glyph-close"></i></view>
+</div>
+</div>
+<view class="station-search-box">
+<input class="station-search-input" data-station-search placeholder="搜索车站、线路或城市" value="">
+<view class="station-search-clear" data-station-clear hidden>清除</view>
+</view>
+<view class="station-line-bar">
+<div class="station-line-scroll-wrap">
+<div class="station-line-scroll hscroll">
+<div class="station-line-list">
+<!-- 重复：station-line -->
+<view class="station-line-chip" data-slot="station-line" data-station-line="ic" data-hover-class="press-scale"><view class="station-line-dot tpl-line-intercity"></view><text><!-- slot: station-line-ic -->城际<!-- /slot: station-line-ic --></text></view>
+<!-- 重复：station-line -->
+<view class="station-line-chip" data-slot="station-line" data-station-line="l2" data-hover-class="press-scale"><view class="station-line-dot tpl-line-line2"></view><text><!-- slot: station-line-l2 -->2号线<!-- /slot: station-line-l2 --></text></view>
+<!-- 重复：station-line -->
+<view class="station-line-chip" data-slot="station-line" data-station-line="l7" data-hover-class="press-scale"><view class="station-line-dot tpl-line-line7"></view><text><!-- slot: station-line-l7 -->7号线<!-- /slot: station-line-l7 --></text></view>
+<!-- 重复：station-line -->
+<view class="station-line-chip" data-slot="station-line" data-station-line="l11" data-hover-class="press-scale"><view class="station-line-dot tpl-line-line11"></view><text><!-- slot: station-line-l11 -->11号线<!-- /slot: station-line-l11 --></text></view>
+</div>
+</div>
+<div class="hscroll-fade"></div>
+</div>
+</view>
+<div class="station-picker-list" data-station-list>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="广州南站" data-lines="ic,l2,l7" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-1-name -->广州南站<!-- /slot: station-1-name --></view><text class="station-picker-mark mark-tone-blue"><!-- slot: station-1-mark -->换乘<!-- /slot: station-1-mark --></text></view>
+<view class="station-picker-meta"><text><!-- slot: station-1-meta -->城际 · 广州 · 番禺<!-- /slot: station-1-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="广州东站" data-lines="ic" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-2-name -->广州东站<!-- /slot: station-2-name --></view></view>
+<view class="station-picker-meta"><text><!-- slot: station-2-meta -->城际 · 广州 · 天河<!-- /slot: station-2-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="竹料" data-lines="ic" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-3-name -->竹料<!-- /slot: station-3-name --></view></view>
+<view class="station-picker-meta"><text><!-- slot: station-3-meta -->城际 · 广州 · 白云<!-- /slot: station-3-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="陈村" data-lines="ic,l7" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-4-name -->陈村<!-- /slot: station-4-name --></view></view>
+<view class="station-picker-meta"><text><!-- slot: station-4-meta -->城际 · 佛山 · 顺德<!-- /slot: station-4-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="番禺" data-lines="ic,l7" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-5-name -->番禺<!-- /slot: station-5-name --></view><text class="station-picker-mark mark-tone-blue"><!-- slot: station-5-mark -->换乘<!-- /slot: station-5-mark --></text></view>
+<view class="station-picker-meta"><text><!-- slot: station-5-meta -->城际 · 广州 · 番禺<!-- /slot: station-5-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="虎门北" data-lines="ic" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-6-name -->虎门北<!-- /slot: station-6-name --></view></view>
+<view class="station-picker-meta"><text><!-- slot: station-6-meta -->城际 · 东莞<!-- /slot: station-6-meta --></text></view>
+</view>
+<!-- 重复：station-item -->
+<view class="station-picker-item" data-slot="station-item" data-pick-station="长安" data-lines="ic" data-hover-class="press-flat">
+<view class="station-picker-title-row"><view class="station-picker-name"><!-- slot: station-7-name -->长安<!-- /slot: station-7-name --></view></view>
+<view class="station-picker-meta"><text><!-- slot: station-7-meta -->城际 · 东莞<!-- /slot: station-7-meta --></text></view>
+</view>
+<view class="station-search-empty" data-station-empty hidden>
+<view class="station-search-empty-title">未找到匹配结果</view>
+<view class="station-search-empty-sub">尝试换一个关键词，或切换线路</view>
+</view>
+</div>
+</div>
+</div>
+<div class="dtp-mask is-hidden" data-rtgo-sheet="dtp">
+<div class="dtp-panel">
+<div class="dtp-head"><div class="dtp-title" data-dtp-title><!-- slot: dtp-title -->出发日期<!-- /slot: dtp-title --></div></div>
+<div class="dtp-input-row">
+<div class="dtp-input-wrap"><input class="dtp-input" data-dtp-input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="输入出发日期" value="2026-12-20"></div>
+<div class="dtp-quick" data-hover-class="dtp-press-scale" data-dtp-quick><!-- slot: dtp-quick-label -->今天<!-- /slot: dtp-quick-label --></div>
+</div>
+<div data-dtp-body>
+<div data-dtp-view="date">
+<div class="dtp-month">
+<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-prev><i class="glyph glyph-switch-left"></i></div>
+<div class="dtp-month-label"><!-- slot: dtp-month-label -->2026年12月<!-- /slot: dtp-month-label --></div>
+<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-next><i class="glyph glyph-switch-right"></i></div>
+</div>
+<div class="dtp-week"><div class="dtp-week-cell">日</div><div class="dtp-week-cell">一</div><div class="dtp-week-cell">二</div><div class="dtp-week-cell">三</div><div class="dtp-week-cell">四</div><div class="dtp-week-cell">五</div><div class="dtp-week-cell">六</div></div>
+<div class="dtp-grid">
+<div class="dtp-cell" data-dtp-day="13"><div class="dtp-cell-inner">13</div></div><div class="dtp-cell" data-dtp-day="14"><div class="dtp-cell-inner">14</div></div><div class="dtp-cell" data-dtp-day="15"><div class="dtp-cell-inner">15</div></div><div class="dtp-cell" data-dtp-day="16"><div class="dtp-cell-inner">16</div></div><div class="dtp-cell" data-dtp-day="17"><div class="dtp-cell-inner">17</div></div><div class="dtp-cell" data-dtp-day="18"><div class="dtp-cell-inner">18</div></div><div class="dtp-cell" data-dtp-day="19"><div class="dtp-cell-inner">19</div></div>
+<div class="dtp-cell is-selected" data-dtp-day="20"><div class="dtp-cell-inner">20</div></div><div class="dtp-cell" data-dtp-day="21"><div class="dtp-cell-inner">21</div></div><div class="dtp-cell is-today" data-dtp-day="22"><div class="dtp-cell-inner">22</div></div><div class="dtp-cell" data-dtp-day="23"><div class="dtp-cell-inner">23</div></div><div class="dtp-cell" data-dtp-day="24"><div class="dtp-cell-inner">24</div></div><div class="dtp-cell" data-dtp-day="25"><div class="dtp-cell-inner">25</div></div><div class="dtp-cell" data-dtp-day="26"><div class="dtp-cell-inner">26</div></div>
+</div>
+</div>
+<div data-dtp-view="time" hidden>
+<div class="dtp-wheels">
+<div class="dtp-band"></div>
+<div class="sc-wheel-cols">
+<div class="dtp-wheel" data-wheel="hour"><div class="dtp-wheel-pad"></div><div class="dtp-wheel-item">18</div><div class="dtp-wheel-item">19</div><div class="dtp-wheel-item">20</div><div class="dtp-wheel-item">21</div><div class="dtp-wheel-pad"></div></div>
+<div class="dtp-wheel" data-wheel="minute"><div class="dtp-wheel-pad"></div><div class="dtp-wheel-item">10</div><div class="dtp-wheel-item">15</div><div class="dtp-wheel-item">20</div><div class="dtp-wheel-item">25</div><div class="dtp-wheel-pad"></div></div>
+</div>
+<div class="dtp-fade dtp-fade-top"></div><div class="dtp-fade dtp-fade-bottom"></div>
+<div class="dtp-unit dtp-unit-a">时</div><div class="dtp-unit dtp-unit-b">分</div>
+</div>
+<div class="dtp-quicks"><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="15">+15 分</div><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="30">+30 分</div></div>
+</div>
+</div>
+<div class="dtp-actions">
+<div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="dtp">取消</div>
+<div class="dtp-btn is-confirm" data-hover-class="dtp-press-scale" data-dtp-confirm>确定</div>
+</div>
+</div>
+</div>
+<div class="snp-mask is-hidden" data-rtgo-sheet="confirm">
+<div class="snp-panel">
+<div class="snp-head"><div class="snp-title"><!-- slot: confirm-title -->清空最近查询？<!-- /slot: confirm-title --></div></div>
+<div class="snp-body"><!-- slot: confirm-body -->清空后，本机保存的最近查询组合将被移除；此操作不可撤销。<!-- /slot: confirm-body --></div>
+<div class="dtp-actions">
+<div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="confirm">取消</div>
+<div class="dtp-btn is-danger" data-hover-class="dtp-press-scale" data-confirm-ok><!-- slot: confirm-act -->清空<!-- /slot: confirm-act --></div>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-layer" id="menuLayer" hidden>
+<div class="menu" role="menu" aria-label="更多" tabindex="-1">
+<div class="menu-group-label">外观</div>
+<button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+<span class="menu-text">跟随系统</span><span class="menu-check"></span>
+</button>
+<button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+<span class="menu-text">浅色</span><span class="menu-check"></span>
+</button>
+<button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+<span class="menu-text">深色</span><span class="menu-check"></span>
+</button>
+<div class="menu-sep"></div>
+<div class="menu-group-label">参考</div>
+<button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+<span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+</button>
+<button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+<span class="menu-text">组件手册</span>
+</button>
+</div>
+</div>
+<script src="../rtgo.js"></script>
+<script src="./tpl-demo.js"></script>
+<script>
+(function () {
+function hw(v) { return String(v == null ? '' : v).replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[\uFF0F]/g, '/').replace(/[\uFF0D\uFF0E\u2010-\u2015\u2212]/g, '-'); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function parseDate(v) {
+var s = hw(v).trim().replace(/[年月]/g, '-').replace(/[日号]/g, '').replace(/[\/.]/g, '-');
+if (!s) return '';
+var p = s.split('-').filter(Boolean), y, m, d;
+if (p.length === 3) { y = Number(p[0]); m = Number(p[1]); d = Number(p[2]); }
+else if (p.length === 2) { y = 2026; m = Number(p[0]); d = Number(p[1]); }
+else return '';
+if (p.some(function (x) { return !/^\d+$/.test(x); })) return '';
+if (y < 100) y += 2000;
+if (y < 1900 || y > 2999 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return '';
+return y + '-' + pad(m) + '-' + pad(d);
+}
+function parseTime(v) {
+var s = hw(v).trim().replace(/[：时点]/g, ':').replace(/分/g, '');
+if (!s) return '';
+var p = s.split(':').filter(Boolean), h, mi;
+if (p.length > 2) return '';
+if (p.length === 2) { if (!/^\d+$/.test(p[0]) || !/^\d+$/.test(p[1])) return ''; h = Number(p[0]); mi = Number(p[1]); }
+else if (/^\d+$/.test(s)) { h = s.length <= 2 ? Number(s) : s.length === 3 ? Number(s.slice(0, 1)) : s.length === 4 ? Number(s.slice(0, 2)) : -1; mi = s.length <= 2 ? 0 : Number(s.slice(-2)); }
+else return '';
+if (h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+return pad(h) + ':' + pad(mi);
+}
+function onEdit(e) {
+var el = e.target;
+if (!el.matches || !el.matches('[data-dtp-input]')) return;
+var view = document.querySelector('[data-dtp-view]:not([hidden])');
+var mode = view ? view.getAttribute('data-dtp-view') : 'date';
+if (mode === 'date') {
+el.value = hw(el.value).replace(/[年月]/g, '-').replace(/[日号]/g, '').replace(/[^0-9-]/g, '');
+el.dataset.parsed = parseDate(el.value);
+} else {
+el.value = hw(el.value).replace(/[：时点]/g, ':').replace(/分/g, '').replace(/[^0-9:]/g, '');
+el.dataset.parsed = parseTime(el.value);
+}
+}
+document.addEventListener('input', onEdit);
+document.addEventListener('change', onEdit);
+window.tplParseDtp = { date: parseDate, time: parseTime };
+})();
+</script>
+</body>
+</html>

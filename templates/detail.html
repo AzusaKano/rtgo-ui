@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>路线详情 · RTGo 整页模板</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="./tpl-demo.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="screen">
+    <div class="ios-fixed-topbar is-translucent">
+      <a class="back" href="./list.html" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></a>
+      <div class="topbar-main">
+        <div class="title"><!-- slot: page-title -->路线详情<!-- /slot: page-title --></div>
+        <div class="sub"><!-- slot: page-sub -->竹料 → 广州南站 · 1 小时 14 分<!-- /slot: page-sub --></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn menu-trigger" type="button" data-rtgo-menu="topbar" aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">
+          <i class="glyph glyph-more-disc"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-scroll" id="screenScroll">
+      <div class="screen-body has-topbar is-dockless" id="view">
+        <div class="summary-line">
+          <span class="summary-num"><!-- slot: sum-hours -->1<!-- /slot: sum-hours --></span><span><!-- slot: sum-hours-unit -->小时<!-- /slot: sum-hours-unit --></span><span class="summary-num"><!-- slot: sum-minutes -->14<!-- /slot: sum-minutes --></span><span><!-- slot: sum-minutes-unit -->分<!-- /slot: sum-minutes-unit --></span><span> · </span><span class="summary-num"><!-- slot: sum-price -->28<!-- /slot: sum-price --></span><span><!-- slot: sum-price-unit -->元<!-- /slot: sum-price-unit --></span><span> · 换乘</span><span class="summary-num"><!-- slot: sum-transfers -->2<!-- /slot: sum-transfers --></span><span><!-- slot: sum-transfers-unit -->次<!-- /slot: sum-transfers-unit --></span>
+        </div>
+
+        <div class="journey">
+          <!-- 重复：segment -->
+          <div class="segment" data-slot="segment">
+            <div class="seg-head">
+              <div>
+                <div class="trip-head">
+                  <div class="trip-badge is-circle"><!-- slot: seg1-order -->1<!-- /slot: seg1-order --></div>
+                  <div class="trip-head-sub"><!-- slot: seg1-type -->城际<!-- /slot: seg1-type --> · <!-- slot: seg1-dur -->56分钟<!-- /slot: seg1-dur --></div>
+                </div>
+              </div>
+              <button class="ig-card-entry" type="button" data-hover-class="press-scale">
+                <i class="ig-ico ig-ico-ticket"></i><span><!-- slot: seg1-guide -->票务指南<!-- /slot: seg1-guide --></span><i class="ig-chev"></i>
+              </button>
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row" data-slot="timeline-row">
+              <div class="time"><!-- slot: s1r1-time -->19:21<!-- /slot: s1r1-time --><span><!-- slot: s1r1-label -->出发<!-- /slot: s1r1-label --></span></div>
+              <div class="rail"><div class="node tpl-line-intercity"></div><div class="rail-line tpl-line-intercity"></div></div>
+              <div>
+                <div class="station"><!-- slot: s1r1-station -->竹料<!-- /slot: s1r1-station --></div>
+                <div class="meta"><span class="line-pill tpl-line-intercity"><!-- slot: s1r1-badge -->S4739<!-- /slot: s1r1-badge --></span><span><!-- slot: s1r1-meta -->1站台<!-- /slot: s1r1-meta --></span></div>
+              </div>
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row" data-slot="timeline-row">
+              <div class="time"><!-- slot: s1r2-time -->19:58<!-- /slot: s1r2-time --><span><!-- slot: s1r2-label -->到达<!-- /slot: s1r2-label --></span></div>
+              <div class="rail"><div class="node tpl-line-intercity"></div><div class="rail-line tpl-line-intercity"></div></div>
+              <div>
+                <div class="station"><!-- slot: s1r2-station -->番禺<!-- /slot: s1r2-station --></div>
+                <div class="meta"><span><!-- slot: s1r2-meta -->4站台<!-- /slot: s1r2-meta --></span></div>
+              </div>
+            </div>
+
+            <div class="inner-transfer" data-slot="inner-transfer">
+              <!-- slot: inner-transfer -->
+              <div class="bold"><!-- slot: inner-title -->同台换乘<!-- /slot: inner-title --></div>
+              <div class="sub"><!-- slot: inner-sub -->S4739 → C4893 · 不出闸<!-- /slot: inner-sub --></div>
+              <div class="platform"><!-- slot: inner-platform -->4站台<!-- /slot: inner-platform --></div>
+              <!-- /slot: inner-transfer -->
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row" data-slot="timeline-row">
+              <div class="time"><!-- slot: s1r3-time -->20:13<!-- /slot: s1r3-time --><span><!-- slot: s1r3-label -->出发<!-- /slot: s1r3-label --></span></div>
+              <div class="rail"><div class="node tpl-line-intercity"></div><div class="rail-line tpl-line-intercity"></div></div>
+              <div>
+                <div class="station"><!-- slot: s1r3-station -->番禺<!-- /slot: s1r3-station --></div>
+                <div class="meta"><span class="line-pill tpl-line-intercity"><!-- slot: s1r3-badge -->C4893<!-- /slot: s1r3-badge --></span><span><!-- slot: s1r3-meta -->4站台<!-- /slot: s1r3-meta --></span></div>
+              </div>
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row timeline-last" data-slot="timeline-row">
+              <div class="time"><!-- slot: s1r4-time -->20:17<!-- /slot: s1r4-time --><span><!-- slot: s1r4-label -->到达<!-- /slot: s1r4-label --></span></div>
+              <div class="rail"><div class="node tpl-line-intercity"></div></div>
+              <div>
+                <div class="station"><!-- slot: s1r4-station -->陈村<!-- /slot: s1r4-station --></div>
+                <div class="meta"><span><!-- slot: s1r4-meta -->2站台<!-- /slot: s1r4-meta --></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transfer-box" data-slot="transfer-box">
+            <!-- slot: transfer-box -->
+            <div class="bold transfer-title"><view class="mode-gate"></view><span><!-- slot: transfer-title -->换乘至地铁<!-- /slot: transfer-title --></span></div>
+            <div class="sub"><!-- slot: transfer-sub -->陈村<!-- /slot: transfer-sub --></div>
+            <div class="transfer-note"><!-- slot: transfer-note -->同站换乘：出闸后经地面换乘，需重新安检。<!-- /slot: transfer-note --></div>
+            <!-- /slot: transfer-box -->
+          </div>
+
+          <!-- 重复：segment -->
+          <div class="segment" data-slot="segment">
+            <div class="seg-head">
+              <div>
+                <div class="trip-head">
+                  <div class="trip-badge is-circle"><!-- slot: seg2-order -->2<!-- /slot: seg2-order --></div>
+                  <div class="trip-head-sub"><!-- slot: seg2-type -->地铁<!-- /slot: seg2-type --> · <!-- slot: seg2-dur -->10分钟<!-- /slot: seg2-dur --></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row" data-slot="timeline-row">
+              <div class="time"><!-- slot: s2r1-time -->20:25<!-- /slot: s2r1-time --><span><!-- slot: s2r1-label -->出发<!-- /slot: s2r1-label --></span></div>
+              <div class="rail"><div class="node tpl-line-line7"></div><div class="rail-line tpl-line-line7"></div></div>
+              <div>
+                <div class="station"><!-- slot: s2r1-station -->陈村<!-- /slot: s2r1-station --></div>
+                <div class="meta"><span class="line-pill is-on-light tpl-line-line7"><!-- slot: s2r1-badge -->7号线<!-- /slot: s2r1-badge --></span><span><!-- slot: s2r1-meta -->3站<!-- /slot: s2r1-meta --></span></div>
+              </div>
+            </div>
+
+            <!-- 重复：timeline-row -->
+            <div class="timeline-row timeline-last" data-slot="timeline-row">
+              <div class="time"><!-- slot: s2r2-time -->20:35<!-- /slot: s2r2-time --><span><!-- slot: s2r2-label -->到达<!-- /slot: s2r2-label --></span></div>
+              <div class="rail"><div class="node tpl-line-line7"></div></div>
+              <div>
+                <div class="station"><!-- slot: s2r2-station -->广州南站<!-- /slot: s2r2-station --></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="share-btn" type="button" data-hover-class="press-scale"><!-- slot: share-label -->保存路线图<!-- /slot: share-label --></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-layer" id="menuLayer" hidden>
+  <div class="menu" role="menu" aria-label="更多" tabindex="-1">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+      <span class="menu-text">跟随系统</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+      <span class="menu-text">深色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-group-label">参考</div>
+    <button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+      <span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+      <span class="menu-text">组件手册</span>
+    </button>
+  </div>
+</div>
+
+<script src="../rtgo.js"></script>
+<script src="./tpl-demo.js"></script>
+</body>
+</html>

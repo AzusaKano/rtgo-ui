@@ -1,0 +1,43 @@
+{
+  "name": "rtgo-slate",
+  "version": "v1.42",
+  "private": false,
+  "description": "RTGo_slate 移动端设计系统（令牌 / 组件 / 底座 / 行为 / 片段与模板）",
+  "license": "BSD-3-Clause",
+  "main": "rtgo-slate.css",
+  "exports": {
+    ".": "./rtgo-slate.css",
+    "./base.css": "./rtgo-base.css",
+    "./tokens.css": "./rtgo-tokens.css",
+    "./components.css": "./rtgo-components.css",
+    "./slate.css": "./rtgo-slate.css",
+    "./theme.css": "./theme-overrides.css",
+    "./rtgo.js": "./rtgo.js",
+    "./rtgo.min.css": "./rtgo.min.css",
+    "./rtgo.min.js": "./rtgo.min.js",
+    "./fragments/*": "./fragments/*",
+    "./templates/*": "./templates/*"
+  },
+  "files": [
+    "rtgo-base.css",
+    "rtgo-tokens.css",
+    "rtgo-components.css",
+    "rtgo-slate.css",
+    "rtgo.min.css",
+    "theme-overrides.css",
+    "rtgo.js",
+    "rtgo.min.js",
+    "fragments",
+    "templates",
+    "docs",
+    "check/verify.js",
+    "README.md",
+    "SKILL.md",
+    "CHANGELOG.md",
+    "件号表.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

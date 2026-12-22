@@ -1,10 +1,11 @@
 /* ============================================================================
    RTGo_slate — 移动端设计系统（通用 CSS 资产包）
-   ⚠ 本文件是构建产物（v1.1，M1 令牌契约分层）：rtgo-tokens.css + rtgo-components.css
-     由 构建脚本 拼合生成——不要手改本文件，改两源文件后重跑 node 构建脚本。
+   ⚠ 本文件是构建产物（v1.1，M1 令牌契约分层）：rtgo-base.css + rtgo-tokens.css + rtgo-components.css
+     由 构建脚本 拼合生成——不要手改本文件，改三源文件后重跑 node 构建脚本。
      完整性由 verify.js 的「构建完整性」断言看守（bundle ≠ 拼合 → 红）。
    ----------------------------------------------------------------------------
    分层与消费：
+     rtgo-base.css       底座层 = 浏览器默认行为的最小纠正（非设计值）+ 顶栏默认入口口径；
      rtgo-tokens.css     令牌层 = 宿主唯一入口（色彩浅/暗 + 字阶死区，逐令牌口径注释）；
      rtgo-components.css 组件层 = 只消费 var(--*)，不承载令牌语义；
      宿主适配（rpx/hover-class/page-meta/安全区…）见 docs/宿主适配.md（T15-01~10）；
@@ -36,6 +37,47 @@
    渐隐端 --sheet；.tl-page .chip 变体 —— 三者均为 isolated 边界的作用域承载（M0 批准）。
    O-02 .sticky-topbar 经 M0 审阅移除（cmpRemoved 看守：母本有、资产无）。
    ========================================================================== */
+
+/* 底座层：浏览器默认行为的最小纠正（非设计值），另含顶栏默认入口口径。
+   默认入口 rtgo-slate.css 已含本文件（拼合顺序 base → tokens → components）。
+   裸引 rtgo-tokens.css + rtgo-components.css 时不含本层，浏览器重置与顶栏口径由宿主自补。 */
+
+/* 色彩方案：跟随系统 + 主题类覆盖；仅 body 挂主题类时根滚动条也跟随 */
+:root{color-scheme:light dark}
+html.theme-dark,body.theme-dark{color-scheme:dark}
+html.theme-light,body.theme-light{color-scheme:light}
+html:has(body.theme-dark){color-scheme:dark}
+html:has(body.theme-light){color-scheme:light}
+
+/* 文档体：去浏览器默认 8px 外边距，铺满视口，统一字体栈 */
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+
+/* 表单控件：去掉浏览器默认边框、底色与内距，继承字体与文字色 */
+input,textarea{border:0;background:transparent;outline:none;padding:0;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:var(--text-3)}
+
+/* 滚动容器替身：屏滚动、栏滚动、站选器列表 */
+.screen-scroll,.pane-scroll,.station-picker-list{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* 键盘焦点环 */
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 预览钮的 flex 父级 */
+.expand-btn{display:flex;align-items:center;justify-content:center}
+
+/* 应用根层叠边界：收拢内部 z-index，全局弹层挂在应用根之外仍可盖住 */
+.app{isolation:isolate}
+
+/* 顶栏默认入口口径：CSS/Web 端总高 = 安全区 + 62 内容高，标题在 62 内容盒内居中。
+   双类选择器与 html body 只用于提高级联优先级，不改变组件源文件的静态读数。 */
+.ios-fixed-topbar.ios-fixed-topbar{height:calc(62px + env(safe-area-inset-top));min-height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+html body{--topbar-h:calc(62px + env(safe-area-inset-top))}
+
+/* 系统开启「减弱动态效果」时，动画与过渡时长归零 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0s !important;animation-delay:0s !important;transition-duration:0s !important;transition-delay:0s !important}
+}
 
 /* ============================================================================
    RTGo_slate — 移动端设计系统（通用 CSS 资产包）

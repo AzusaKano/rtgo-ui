@@ -247,7 +247,7 @@
 
   /* ── 渲染：壳（顶栏 / 坞 / 动作落点）────────────────────── */
   function menuTrigger(where) {
-    return '<button class="icon-btn menu-trigger" type="button" data-menu-anchor="' + where + '"' +
+    return '<button class="icon-btn menu-trigger" type="button" data-rtgo-menu="' + where + '"' +
       ' aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">' +
       '<i class="glyph glyph-more-disc"></i></button>';
   }
@@ -702,11 +702,10 @@
   };
 
   var sheetState = {
-    station: { open: false, closing: false, target: 'origin', q: '', line: '' },
-    dtp: { open: false, closing: false, mode: 'date', ym: formToday.ym, day: formToday.day, hour: '19', minute: '15' },
-    confirm: { open: false, closing: false, kind: 'clearRecent' }
+    station: { target: 'origin', q: '', line: '' },
+    dtp: { mode: 'date', ym: formToday.ym, day: formToday.day, hour: '19', minute: '15' },
+    confirm: { kind: 'clearRecent' }
   };
-  var sheetTimers = {};
 
   function recentItemsHTML() {
     return formState.recent.map(function (r, i) {
@@ -801,7 +800,7 @@
 
   function stationSheetHTML() {
     var s = sheetState.station;
-    var cls = 'sheet-mask' + (s.closing ? ' is-closing' : '') + (!s.open && !s.closing ? ' is-hidden' : '');
+    var cls = 'sheet-mask is-hidden';
     var title = s.target === 'origin' ? '选择出发站' : '选择到达站';
     var lines = DATA.form.lines.map(function (l) {
       var style = '--chip-fill:' + l.color + ';' + (l.onLight ? '--chip-ink:var(--text);' : '');
@@ -809,9 +808,9 @@
         '<view class="station-line-dot" style="background:' + l.color + '"></view><text>' + l.name + '</text></view>';
     }).join('');
 
-    return '<div class="' + cls + '" data-sheet-mask="station"><div class="sheet-panel">' +
+    return '<div class="' + cls + '" data-rtgo-sheet="station"><div class="sheet-panel">' +
       '<div class="sheet-head"><div class="sheet-title" data-station-title>' + title + '</div>' +
-        '<div class="station-picker-head-acts"><view class="sheet-close" data-hover-class="press" data-sheet-close="station"><i class="glyph glyph-close"></i></view></div>' +
+        '<div class="station-picker-head-acts"><view class="sheet-close" data-hover-class="press" data-rtgo-sheet-close="station"><i class="glyph glyph-close"></i></view></div>' +
       '</div>' +
       '<view class="station-search-box"><input class="station-search-input" data-station-search placeholder="搜索车站、线路或城市" value="' + s.q + '">' +
         '<view class="station-search-clear" data-station-clear' + (s.q ? '' : ' hidden') + '>清除</view></view>' +
@@ -1007,13 +1006,13 @@
 
   function dtpSheetHTML() {
     var s = sheetState.dtp;
-    var cls = 'dtp-mask' + (s.closing ? ' is-closing' : '') + (!s.open && !s.closing ? ' is-hidden' : '');
-    return '<div class="' + cls + '" data-sheet-mask="dtp"><div class="dtp-panel">' +
+    var cls = 'dtp-mask is-hidden';
+    return '<div class="' + cls + '" data-rtgo-sheet="dtp"><div class="dtp-panel">' +
       '<div class="dtp-head"><div class="dtp-title" data-dtp-title>' + (s.mode === 'date' ? '出发日期' : '出发时间') + '</div></div>' +
       '<div class="dtp-input-row"><div class="dtp-input-wrap"><input class="dtp-input" data-dtp-input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="' + (s.mode === 'date' ? '输入出发日期' : '输入出发时间') + '" value="' + dtpInputValue() + '"></div>' +
       '<div class="dtp-quick" data-hover-class="dtp-press-scale" data-dtp-quick>' + (s.mode === 'date' ? '今天' : '现在') + '</div></div>' +
       '<div data-dtp-body>' + dtpBodyHTML() + '</div>' +
-      '<div class="dtp-actions"><div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-sheet-close="dtp">取消</div>' +
+      '<div class="dtp-actions"><div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="dtp">取消</div>' +
       '<div class="dtp-btn is-confirm" data-hover-class="dtp-press-scale" data-dtp-confirm>确定</div></div>' +
       '</div></div>';
   }
@@ -1043,33 +1042,32 @@
   function confirmSheetHTML() {
     var s = sheetState.confirm;
     var c = confirmCopy(s.kind);
-    var cls = 'snp-mask' + (s.closing ? ' is-closing' : '') + (!s.open && !s.closing ? ' is-hidden' : '');
-    return '<div class="' + cls + '" data-sheet-mask="confirm"><div class="snp-panel">' +
+    var cls = 'snp-mask is-hidden';
+    return '<div class="' + cls + '" data-rtgo-sheet="confirm"><div class="snp-panel">' +
       '<div class="snp-head"><div class="snp-title">' + c.title + '</div></div>' +
       '<div class="snp-body">' + c.body + '</div>' +
-      '<div class="dtp-actions"><div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-sheet-close="confirm">取消</div>' +
+      '<div class="dtp-actions"><div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="confirm">取消</div>' +
       '<div class="dtp-btn is-danger" data-hover-class="dtp-press-scale" data-confirm-ok>' + c.act + '</div></div>' +
     '</div></div>';
   }
 
   function sheetMask(kind) {
-    return document.querySelector('[data-sheet-mask="' + kind + '"]');
-  }
-
-  function syncSheetVisibility(kind) {
-    var el = sheetMask(kind);
-    var s = sheetState[kind];
-    if (!el || !s) return;
-    el.classList.toggle('is-closing', !!s.closing);
-    el.classList.toggle('is-hidden', !s.open && !s.closing);
+    return document.querySelector('[data-rtgo-sheet="' + kind + '"]');
   }
 
   function paintSheets() {
     var box = document.getElementById('sheets');
     if (!box) return;
     box.innerHTML = stationSheetHTML() + dtpSheetHTML() + confirmSheetHTML();
-    wirePress(box);
+    RTGo.press.refresh(box);
     wireDtpWheels();
+    RTGo.sheet.init({ root: box });
+  }
+
+  function showConfirmSheet(kind) {
+    if (kind) sheetState.confirm.kind = kind;
+    paintSheets();
+    RTGo.sheet.open('confirm');
   }
 
   function paintStationList() {
@@ -1077,7 +1075,7 @@
     var clear = document.querySelector('[data-station-clear]');
     if (list) {
       list.innerHTML = stationListHTML();
-      wirePress(list);
+      RTGo.press.refresh(list);
     }
     if (clear) clear.hidden = !sheetState.station.q;
   }
@@ -1126,7 +1124,7 @@
   function alignDtpWheels(smooth) {
     var mask = sheetMask('dtp');
     var s = sheetState.dtp;
-    if (!mask || !s || s.mode !== 'time' || s.open === false) return;
+    if (!mask || !s || s.mode !== 'time' || !RTGo.sheet.isOpen('dtp')) return;
     var models = dtpWheelModels();
     ['hour', 'minute'].forEach(function (key) {
       var el = mask.querySelector('[data-wheel="' + key + '"]');
@@ -1196,7 +1194,7 @@
     var body = document.querySelector('[data-dtp-body]');
     if (!body) return;
     body.innerHTML = dtpBodyHTML();
-    wirePress(body);
+    RTGo.press.refresh(body);
     if (sheetState.dtp.mode === 'time') wireDtpWheels();
   }
 
@@ -1243,10 +1241,10 @@
     var list = wrap.querySelector('.recent-list');
     if (list) {
       list.innerHTML = recentItemsHTML();
-      wirePress(list);
+      RTGo.press.refresh(list);
     } else {
       wrap.innerHTML = recentSectionHTML();
-      wirePress(wrap);
+      RTGo.press.refresh(wrap);
     }
   }
 
@@ -1280,44 +1278,7 @@
     }
   }
 
-  function openSheet(kind, patch) {
-    var s = sheetState[kind];
-    if (!s) return;
-    Object.assign(s, patch || {}, { open: true, closing: false });
-    clearTimeout(sheetTimers[kind]);
-    if (kind === 'station') updateStationSheet();
-    if (kind === 'dtp') {
-      if (patch && patch.mode) syncDtpDraftFromForm();
-      updateDtpSheet();
-    }
-    if (kind === 'confirm') paintSheets();
-    syncSheetVisibility(kind);
-    if (kind === 'dtp') requestAnimationFrame(function () { alignDtpWheels(false); });
-  }
-
-  function closeSheet(kind) {
-    var s = sheetState[kind];
-    if (!s || (!s.open && !s.closing)) return;
-    s.open = false;
-    s.closing = true;
-    syncSheetVisibility(kind);
-    clearTimeout(sheetTimers[kind]);
-    sheetTimers[kind] = setTimeout(function () {
-      s.closing = false;
-      syncSheetVisibility(kind);
-    }, 300);
-  }
-
-  function closeAllSheetsNow() {
-    Object.keys(sheetState).forEach(function (kind) {
-      var s = sheetState[kind];
-      clearTimeout(sheetTimers[kind]);
-      s.open = false;
-      s.closing = false;
-      syncSheetVisibility(kind);
-    });
-  }
-
+  
   /* ── 状态与进度页（P4）──────────────────────────────────── */
   var statesState = {
     loaded: false,
@@ -1374,7 +1335,7 @@
     var box = document.querySelector('[data-states-stage]');
     if (!box) return;
     box.innerHTML = statesStageHTML();
-    wirePress(box);
+    RTGo.press.refresh(box);
   }
 
   function startStatesLoad(reset) {
@@ -1447,14 +1408,14 @@
     } else if (bar) {
       bar.remove();
     }
-    wirePress(host);
+    RTGo.press.refresh(host);
   }
 
   function paintManaged() {
     var box = document.querySelector('[data-managed-list]');
     if (!box) return;
     box.innerHTML = managedListHTML();
-    wirePress(box);
+    RTGo.press.refresh(box);
     paintSelect();
   }
 
@@ -1674,7 +1635,7 @@
     syncThemeUI();
     syncSwatchValues();
     updateLive(getBand());
-    closeSheet('confirm');
+    RTGo.sheet.close('confirm');
     renderApp();
   }
 
@@ -1739,24 +1700,6 @@
     return html + '</div>';
   }
 
-  /* ── 标题接力（T04-12）：大屏栈顶页，滚过 .head 后由坞内 .t-slot 接管 ── */
-  function wireHandoff() {
-    document.querySelectorAll('.pane-scroll, .screen-scroll').forEach(function (box) {
-      var scope = box.closest('.pane, .screen');
-      if (!scope) return;
-      var head = box.querySelector('.head:not(.is-list)');
-      var slot = scope.querySelector('.bnav .t-slot');
-      if (!head || !slot) return;
-      var update = function () {
-        var boxTop = box.getBoundingClientRect().top;
-        var headBottom = head.getBoundingClientRect().bottom;
-        slot.classList.toggle('on', headBottom <= boxTop + 1);
-      };
-      box.addEventListener('scroll', update, { passive: true });
-      update();
-    });
-  }
-
   /* ── 活读数与色板读数 ───────────────────────────────────── */
   function updateLive(band) {
     var bandText, actionText, dockText;
@@ -1806,86 +1749,6 @@
     });
   }
 
-  /* ── 按压接线（hover-class 的 Web 等价物）───────────────── */
-  function wirePress(root) {
-    root.querySelectorAll('[data-hover-class]').forEach(function (el) {
-      var cls = el.getAttribute('data-hover-class');
-      var stop = function (e) { if (el.hasAttribute('data-press-stop')) e.stopPropagation(); };
-      el.addEventListener('pointerdown', function (e) { stop(e); el.classList.add(cls); });
-      var up = function (e) { stop(e); el.classList.remove(cls); };
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', up);
-      el.addEventListener('pointerleave', up);
-    });
-  }
-
-  /* ── T24 菜单：锚点按触发器所在容器计算（单栏 / 双栏两栏各自成立）── */
-  var activeTrigger = null;
-  var lastTrigger = null;
-  var menuCloseTimer = null;
-
-  function anchorMenu(trigger) {
-    var r = trigger.getBoundingClientRect();
-    var right = Math.max(14, window.innerWidth - r.right);
-    menuPanel.style.setProperty('--menu-w', '252px');
-    menuPanel.style.setProperty('--menu-right', right + 'px');
-    menuPanel.style.setProperty('--menu-left', 'auto');
-    if (trigger.closest('.bnav')) {
-      var dock = trigger.closest('.bnav');
-      var dockTop = dock.getBoundingClientRect().top;
-      menuPanel.style.setProperty('--menu-top', 'auto');
-      menuPanel.style.setProperty('--menu-bottom', Math.max(8, window.innerHeight - dockTop + 6) + 'px');
-      menuPanel.style.setProperty('--menu-origin', 'bottom right');
-    } else {
-      var bar = trigger.closest('.ios-fixed-topbar');
-      var bottom = bar ? bar.getBoundingClientRect().bottom : r.bottom;
-      menuPanel.style.setProperty('--menu-top', (bottom + 6) + 'px');
-      menuPanel.style.setProperty('--menu-bottom', 'auto');
-      menuPanel.style.setProperty('--menu-origin', 'top right');
-    }
-  }
-
-  function openMenu(trigger) {
-    clearTimeout(menuCloseTimer);
-    if (activeTrigger && activeTrigger !== trigger) {
-      activeTrigger.classList.remove('is-open');
-      activeTrigger.setAttribute('aria-expanded', 'false');
-    }
-    activeTrigger = trigger;
-    lastTrigger = trigger;
-    trigger.classList.add('is-open');
-    trigger.setAttribute('aria-expanded', 'true');
-    anchorMenu(trigger);
-    menuLayer.hidden = false;
-    menuLayer.classList.remove('is-closing');
-    try { menuPanel.focus({ preventScroll: true }); } catch (e) { menuPanel.focus(); }
-  }
-
-  function closeMenu(restoreFocus) {
-    if (menuLayer.hidden) return;
-    if (menuLayer.classList.contains('is-closing')) return;
-    menuLayer.classList.add('is-closing');
-    if (activeTrigger) {
-      activeTrigger.classList.remove('is-open');
-      activeTrigger.setAttribute('aria-expanded', 'false');
-      activeTrigger = null;
-    }
-    menuCloseTimer = setTimeout(function () {
-      menuLayer.hidden = true;
-      menuLayer.classList.remove('is-closing');
-    }, 200);
-    if (restoreFocus && lastTrigger && lastTrigger.isConnected) {
-      try { lastTrigger.focus({ preventScroll: true }); } catch (e) { lastTrigger.focus(); }
-    }
-  }
-
-  function closeMenuNow() {
-    clearTimeout(menuCloseTimer);
-    menuLayer.hidden = true;
-    menuLayer.classList.remove('is-closing');
-    activeTrigger = null;
-  }
-
   /* ── T19 票务指南弹层：常驻挂载，关闭只挂 .is-closing ─────── */
   var guideMask = null;
   var guideTrigger = null;
@@ -1924,7 +1787,7 @@
         '</div>' +
       '</div>';
     guideMask = document.getElementById('guideMask');
-    wirePress(overlays);
+    RTGo.press.refresh(overlays);
   }
 
   function openGuide(trigger) {
@@ -1965,54 +1828,13 @@
     location.hash = href;
   }
 
-  /* 滚动位置记忆：按路由 path 记录滚动容器的 scrollTop，仅存于内存，刷新即清零。
-     单栏 #screenScroll 与双栏右栏 #rightScroll 共用栈页 path 作键，双栏左栏固定用 /patterns。 */
-  var scrollPos = Object.create(null);
-  var PATTERNS_ROOT_PATH = '/patterns';
-
-  /* scroll 事件持续刷新记忆，供视口档位切换时使用：旧 DOM 在重排后可能已被
-     新断点样式压缩，重渲染前读到的 scrollTop 不再代表切换前的位置 */
-  function wireScrollMemory() {
-    document.querySelectorAll('#screenScroll, #leftScroll, #rightScroll').forEach(function (box) {
-      if (box.querySelector('.sc-empty-pane')) return;
-      var key = box.id === 'leftScroll' ? PATTERNS_ROOT_PATH : store.route;
-      box.addEventListener('scroll', function () {
-        if (!box.isConnected) return;
-        if (getBand().key !== lastBandKey) return;
-        scrollPos[key] = box.scrollTop;
-      }, { passive: true });
-    });
-  }
-
-  function saveScrollPos(bandChanged) {
-    if (bandChanged) return;
-    var oldScreen = document.getElementById('screenScroll');
-    if (oldScreen) scrollPos[store.route] = oldScreen.scrollTop;
-    var oldLeft = document.getElementById('leftScroll');
-    if (oldLeft) scrollPos[PATTERNS_ROOT_PATH] = oldLeft.scrollTop;
-    var oldRight = document.getElementById('rightScroll');
-    if (oldRight && !oldRight.querySelector('.sc-empty-pane')) scrollPos[store.route] = oldRight.scrollTop;
-  }
-
-  function restoreScrollPos(view, path) {
-    if (view.mode === 'dual') {
-      var left = document.getElementById('leftScroll');
-      if (left) left.scrollTop = scrollPos[PATTERNS_ROOT_PATH] || 0;
-      var right = document.getElementById('rightScroll');
-      if (right) right.scrollTop = view.stack ? (scrollPos[path] || 0) : 0;
-      return;
-    }
-    var screen = document.getElementById('screenScroll');
-    if (screen) screen.scrollTop = scrollPos[path] || 0;
-  }
-
   function renderApp() {
     var band = getBand();
-    saveScrollPos(band.key !== lastBandKey);
+    RTGo.scrollMemory.save();
 
-    if (!menuLayer.hidden) closeMenuNow();
+    if (!menuLayer.hidden) RTGo.menu.closeNow();
     closeGuideNow();
-    closeAllSheetsNow();
+    RTGo.sheet.closeAllNow();
 
     lastBandKey = band.key;
     var path = normalizePath(location.hash);
@@ -2026,11 +1848,15 @@
 
     app.style.maxWidth = view.mode === 'dual' ? 'none' : '';
     app.innerHTML = view.mode === 'dual' ? renderDual(view, band) : renderSingle(view, band);
-    restoreScrollPos(view, path);
-    wireScrollMemory();
+    RTGo.scrollMemory.restore({ mode: view.mode, path: path });
+    RTGo.scrollMemory.init();
+    var scroller = document.getElementById('screenScroll');
+    if (scroller) RTGo.scrollMemory.setKey(scroller, path);
+    var rightScroller = document.getElementById('rightScroll');
+    if (rightScroller) RTGo.scrollMemory.setKey(rightScroller, path);
 
-    wirePress(app);
-    wireHandoff();
+    RTGo.press.refresh(app);
+    RTGo.relay.init(app);
     syncThemeUI();
     syncSwatchValues();
     paintThemeRows();
@@ -2046,7 +1872,7 @@
     } else {
       updateLive(band);
       /* 视口高度变化时菜单锚点不动；重新量一次标题接力即可 */
-      wireHandoff();
+      RTGo.relay.init(app);
     }
   }
 
@@ -2078,9 +1904,9 @@
     var trigger = e.target.closest('.menu-trigger');
     if (trigger) {
       e.preventDefault();
-      if (menuLayer.hidden) openMenu(trigger);
-      else if (activeTrigger === trigger) closeMenu(true);
-      else { closeMenuNow(); openMenu(trigger); }
+      if (menuLayer.hidden) RTGo.menu.open(trigger);
+      else if (trigger.classList.contains('is-open')) RTGo.menu.close(true);
+      else { RTGo.menu.closeNow(); RTGo.menu.open(trigger); }
       return;
     }
 
@@ -2144,7 +1970,11 @@
 
     var openStation = e.target.closest('[data-open-station]');
     if (openStation) {
-      openSheet('station', { target: openStation.dataset.openStation, q: '', line: '' });
+      sheetState.station.target = openStation.dataset.openStation;
+      sheetState.station.q = '';
+      sheetState.station.line = '';
+      updateStationSheet();
+      RTGo.sheet.open('station');
       return;
     }
 
@@ -2159,7 +1989,7 @@
 
     var recentClear = e.target.closest('[data-recent-clear]');
     if (recentClear) {
-      openSheet('confirm');
+      showConfirmSheet();
       return;
     }
 
@@ -2185,18 +2015,11 @@
     var openDtp = e.target.closest('[data-open-dtp]');
     if (openDtp) {
       var mode = openDtp.dataset.openDtp;
-      openSheet('dtp', { mode: mode });
-      return;
-    }
-
-    var sheetClose = e.target.closest('[data-sheet-close]');
-    if (sheetClose) {
-      closeSheet(sheetClose.dataset.sheetClose);
-      return;
-    }
-
-    if (e.target.hasAttribute && e.target.hasAttribute('data-sheet-mask')) {
-      closeSheet(e.target.dataset.sheetMask);
+      sheetState.dtp.mode = mode;
+      syncDtpDraftFromForm();
+      updateDtpSheet();
+      RTGo.sheet.open('dtp');
+      requestAnimationFrame(function () { alignDtpWheels(false); });
       return;
     }
 
@@ -2232,7 +2055,7 @@
         valueEl.textContent = formState[target];
         valueEl.classList.remove('is-empty');
       }
-      closeSheet('station');
+      RTGo.sheet.close('station');
       return;
     }
 
@@ -2269,7 +2092,7 @@
         quick.minute = nowParts[1];
       }
       commitDtp();
-      closeSheet('dtp');
+      RTGo.sheet.close('dtp');
       return;
     }
 
@@ -2290,7 +2113,7 @@
     if (dtpConfirm) {
       normalizeDtpInput();
       commitDtp();
-      closeSheet('dtp');
+      RTGo.sheet.close('dtp');
       return;
     }
 
@@ -2347,7 +2170,7 @@
         formState.recent = [];
         paintRecent();
       }
-      closeSheet('confirm');
+      RTGo.sheet.close('confirm');
       return;
     }
 
@@ -2424,7 +2247,7 @@
     var selectDel = e.target.closest('[data-select-del]');
     if (selectDel) {
       if (!statesState.select.length) return;
-      openSheet('confirm', { kind: 'deleteSelected' });
+      showConfirmSheet('deleteSelected');
       return;
     }
 
@@ -2457,7 +2280,7 @@
 
     var resetRow = e.target.closest('[data-reset-demo]');
     if (resetRow) {
-      openSheet('confirm', { kind: 'resetDemo' });
+      showConfirmSheet('resetDemo');
       return;
     }
 
@@ -2519,7 +2342,7 @@
         return;
       }
       if (!menuLayer.hidden) {
-        closeMenu(true);
+        RTGo.menu.close(true);
         return;
       }
     }
@@ -2541,7 +2364,7 @@
   });
 
   menuLayer.addEventListener('click', function (e) {
-    if (!e.target.closest('.menu')) closeMenu(false);
+    if (!e.target.closest('.menu')) RTGo.menu.close(false);
   });
 
   menuPanel.addEventListener('click', function (e) {
@@ -2552,7 +2375,7 @@
       return;
     }
     if (item.dataset.href) {
-      closeMenu(false);
+      RTGo.menu.close(false);
       window.location.href = item.dataset.href;
     }
   });
@@ -2574,10 +2397,11 @@
   else if (mqDual.addListener) mqDual.addListener(onViewportChange);
 
   /* ── 启动 ───────────────────────────────────────────────── */
+  RTGo.menu.init({ layer: menuLayer, panel: menuPanel });
   applyTheme(store.theme);
   initOverlays();
   paintSheets();
-  wirePress(menuPanel);
+  RTGo.press.refresh(menuPanel);
   if (!location.hash || location.hash.indexOf('#/') !== 0) {
     try { history.replaceState(null, '', '#/basics'); } catch (e) { location.hash = '#/basics'; }
   }

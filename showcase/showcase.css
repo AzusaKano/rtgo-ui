@@ -1,23 +1,12 @@
 /* Slate 样板间
-   上：宿主胶水（Web 端必须自己补的部分，见 docs/宿主适配.md T15）
+   上：底座层未覆盖的 Web 补充（自定义标签回退、裸文字动作钮重置、隐藏态）
    下：仅服务于本样板的演示外壳（sc-*），不属于资产 */
 
-/* ── 宿主胶水 ───────────────────────────────────────────── */
-html,body{margin:0;height:100%}
-body{
-  --topbar-h:calc(62px + env(safe-area-inset-top));
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
+/* ── Web 补充（底座层未覆盖项，见 docs/宿主适配.md） ──────── */
 view{display:block}
 text{display:inline}
 view[hidden]{display:none}
 .is-hidden{display:none}
-input{
-  background:transparent;border:0;outline:0;padding:0;font:inherit;color:inherit;
-  -webkit-appearance:none;appearance:none;
-}
-input::placeholder{color:var(--text-3)}
 /* 资产里的裸文字动作（T22 三段位、T17-05b 行尾动作）在母本是 view，Web 端换成 button
    必须自己抹掉浏览器默认底与内距，否则深色档会露出原生浅色块 */
 button{
@@ -25,15 +14,7 @@ button{
   font:inherit;color:inherit;text-align:inherit;cursor:pointer;
   -webkit-appearance:none;appearance:none;
 }
-.screen-scroll,.pane-scroll,.station-picker-list{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.ios-fixed-topbar{
-  height:calc(62px + env(safe-area-inset-top));
-  min-height:calc(62px + env(safe-area-inset-top));
-  padding-top:env(safe-area-inset-top);
-}
-.expand-btn{display:flex;align-items:center;justify-content:center}
-.app{height:100%;isolation:isolate}
+.app{height:100%}
 
 /* ── 演示外壳：基础页 / 双栏右栏空态 ─────────────────────── */
 .sc-empty-pane{height:100%;box-sizing:border-box}

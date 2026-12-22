@@ -8,7 +8,7 @@
    用法：node verify.js [--master dir] [--host dir] [--css path] [--gallery path]
    外部使用（无母本）：
      --master / --host 缺省为空（不再写死作者本机路径）。两者缺失时脚本**不报错退出**，
-     只跑本仓库自洽检查（bundle 完整性 / 手册覆盖 / gallery 接线），并打印一行说明。
+     只跑本仓库自洽检查（bundle 完整性含底座 / 手册覆盖 / gallery 接线），并打印一行说明。
      要让对账组跑起来：--master <母本根目录>（含 app.wxss）、--host <另一产品根目录>，
      或设环境变量 RTGO_MASTER / RTGO_HOST2。
    反向注入（铁律3）：复制 css 改坏一处再跑，必须变红。见 README。
@@ -22,6 +22,7 @@ function argOf(name, dflt) { const i = args.indexOf(name); return i >= 0 ? args[
 const HERE = __dirname;
 const MASTER = argOf('--master', process.env.RTGO_MASTER || '');
 const CSS = argOf('--css', path.join(HERE, '..', 'rtgo-slate.css'));
+const BASE = argOf('--base', path.join(path.dirname(CSS), 'rtgo-base.css'));
 const TOKENS = argOf('--tokens', path.join(path.dirname(CSS), 'rtgo-tokens.css'));
 const COMPONENTS = argOf('--components', path.join(path.dirname(CSS), 'rtgo-components.css'));
 const GALLERY = argOf('--gallery', path.join(HERE, '..', 'gallery.html'));
@@ -41,7 +42,7 @@ const F = {
 /* ---------- 母本 / 另一产品：作者本地才有的仓库，对他人默认不存在 ----------
    本脚本有两类检查：
      a) 对账类（1)~4b)）——需要 --master（微信母本工程）与 --host（另一产品）；
-     b) 自洽类（4c/4d/5）——只读本仓库文件（bundle 完整性 / 手册覆盖 / gallery 接线）。
+     b) 自洽类（4c/4d/5）——只读本仓库文件（bundle 完整性含底座 / 手册覆盖 / gallery 接线）。
    他人 clone 下来跑，通常只有 (b) 可跑。缺参数时**不报栈、不冒充通过**：
    先给一行说明，再跳过 (a)，退出码按 (b) 的结果定。 */
 const HAVE_MASTER = !!MASTER && fs.existsSync(path.join(MASTER, 'app.wxss'));
@@ -54,6 +55,7 @@ for (const k in F) {
   catch (e) { masterText[k] = ''; }
 }
 const rtgoText = fs.readFileSync(CSS, 'utf8');
+const baseText = fs.readFileSync(BASE, 'utf8');
 const tokensText = fs.readFileSync(TOKENS, 'utf8');
 const componentsText = fs.readFileSync(COMPONENTS, 'utf8');
 const galleryText = fs.readFileSync(GALLERY, 'utf8');
@@ -792,13 +794,118 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 
 }  /* ══════════ 结束 HAVE_MASTER 段：以下 4c/4d/5 只读本仓库，人人可跑 ══════════ */
 
-/* ========== 4c) M1 构建完整性：bundle 必须恰为 tokens+components 的拼合 ========== */
+/* ========== 4c) M1 构建完整性：bundle 必须恰为 base+tokens+components 的拼合 ========== */
 (function integrity() {
   const core = t => stripComments(t).replace(/[\r\n\t ]+/g, ' ').trim();
-  const want = core(tokensText) + ' ' + core(componentsText);
+  const want = core(baseText) + ' ' + core(tokensText) + ' ' + core(componentsText);
   const got = core(rtgoText);
   const ok = got === want;
-  row('M1-完整性', 'bundle ≡ tokens + components（构建产物不许手改）', 'rtgo-tokens.css + rtgo-components.css', ok ? '逐字一致' : '不一致（bundle 被手改或源未重建）', ok ? '通过' : '不通过', 'node 构建脚本 重建');
+  row('M1-完整性', 'bundle ≡ base + tokens + components（构建产物不许手改）', 'rtgo-base.css + rtgo-tokens.css + rtgo-components.css', ok ? '逐字一致' : '不一致（bundle 被手改或源未重建）', ok ? '通过' : '不通过', 'node 构建脚本 重建');
+})();
+
+/* ========== 4c-0) 底座层：默认入口的浏览器默认纠正与顶栏默认口径 ==========
+   只做静态在位检查：底座规则在 rtgo-base.css 且已进 bundle（M1 看守拼合顺序）。
+   顶栏覆盖用双类选择器与 html body，不得并入组件层同名规则、不得往 body 塞 --*。 */
+(function baseLayer() {
+  const br = parseRules(baseText);
+  const all = [...br.rules, ...br.media.flatMap(m => m.rules)];
+  const rulesOfSel = sel => all.filter(r => norm(r.sel) === norm(sel));
+  const valOf = (sel, prop) => {
+    const hit = rulesOfSel(sel).filter(r => r.decls.has(prop));
+    return hit.length ? hit[hit.length - 1].decls.get(prop) : null;
+  };
+  const has = (sel, prop, re) => { const v = valOf(sel, prop); return v != null && (!re || re.test(norm(v))); };
+  const verdict = ok => ok ? '通过' : '不通过';
+
+  /* #1 文档体 */
+  const bodyFont = valOf('body', 'font-family');
+  const docOk = ['html', 'body'].every(s => has(s, 'margin', /^0(px)?$/) && has(s, 'height', /^100%$/))
+    && !!bodyFont && /-apple-system/.test(norm(bodyFont)) && /pingfangsc/.test(norm(bodyFont))
+    && has('body', '-webkit-font-smoothing', /^antialiased$/);
+  row('底座·#1', '文档体：html/body margin:0 + height:100%，body 字体栈与抗锯齿',
+    'margin:0;height:100% · -apple-system / PingFang SC · antialiased',
+    (valOf('body', 'margin') || '缺') + ' / ' + (bodyFont ? '字体栈在位' : '缺'), verdict(docOk));
+
+  /* #2 表单控件（含 textarea） */
+  const ctrlOk = ['input', 'textarea'].every(s =>
+    has(s, 'border', /^0(px)?(none)?$/) && has(s, 'background', /^transparent$/)
+    && has(s, 'outline', /^(none|0)$/) && has(s, 'padding', /^0(px)?$/)
+    && has(s, 'font', /^inherit$/) && has(s, 'color', /^inherit$/)
+    && has(s, 'appearance', /^none$/));
+  row('底座·#2', '表单控件：input / textarea 边框、底色、内距归零，字体与文字色继承，去原生外观',
+    'input,textarea{border:0;background:transparent;padding:0;font:inherit;color:inherit;appearance:none}',
+    'input:' + (has('input', 'font', /^inherit$/) ? '在位' : '缺') + ' · textarea:' + (has('textarea', 'border', /^0(px)?(none)?$/) ? '在位' : '缺'),
+    verdict(ctrlOk));
+
+  /* #3 滚动容器（含 .pane-scroll） */
+  const scrollSel = ['.screen-scroll', '.pane-scroll', '.station-picker-list'];
+  const scrollOk = scrollSel.every(s => has(s, 'overflow-y', /^auto$/)
+    && has(s, '-webkit-overflow-scrolling', /^touch$/) && has(s, 'overscroll-behavior', /^contain$/));
+  row('底座·#3', '滚动容器：.screen-scroll / .pane-scroll / .station-picker-list 纵向可滚',
+    'overflow-y:auto · -webkit-overflow-scrolling:touch · overscroll-behavior:contain',
+    scrollSel.map(s => s + ':' + (has(s, 'overflow-y', /^auto$/) ? 'auto' : '缺')).join(' / '), verdict(scrollOk));
+
+  /* #4 键盘焦点 */
+  const fvOk = has(':focus-visible', 'outline', /^2pxsolidvar\(--brand\)$/)
+    && has(':focus-visible', 'outline-offset', /^2px$/);
+  row('底座·#4', '键盘焦点：:focus-visible 焦点环（--brand 2px + 2px 偏移）',
+    'outline:2px solid var(--brand);outline-offset:2px', (valOf(':focus-visible', 'outline') || '缺'), verdict(fvOk));
+
+  /* #7 占位文字 */
+  const phOk = ['input::placeholder', 'textarea::placeholder'].every(s => has(s, 'color', /^var\(--text-3\)$/));
+  row('底座·#7', '占位文字：input / textarea ::placeholder 取 --text-3',
+    'color:var(--text-3)', phOk ? '在位' : '缺', verdict(phOk));
+
+  /* #9 预览钮 flex 父级 + #13 应用根层叠边界 */
+  const expOk = has('.expand-btn', 'display', /^flex$/) && has('.expand-btn', 'align-items', /^center$/)
+    && has('.expand-btn', 'justify-content', /^center$/);
+  const isoOk = has('.app', 'isolation', /^isolate$/);
+  row('底座·#9/#13', '预览钮 flex 父级（.expand-btn）与应用根层叠隔离（.app isolation:isolate）',
+    '.expand-btn{display:flex;align-items:center;justify-content:center} · .app{isolation:isolate}',
+    '.expand-btn:' + (expOk ? '在位' : '缺') + ' · .app:' + (valOf('.app', 'isolation') || '缺'), verdict(expOk && isoOk));
+
+  /* color-scheme（含 :has 兜底） */
+  const csOk = has(':root', 'color-scheme', /^lightdark$/)
+    && has('html.theme-dark', 'color-scheme', /^dark$/) && has('body.theme-dark', 'color-scheme', /^dark$/)
+    && has('html.theme-light', 'color-scheme', /^light$/) && has('body.theme-light', 'color-scheme', /^light$/)
+    && has('html:has(body.theme-dark)', 'color-scheme', /^dark$/)
+    && has('html:has(body.theme-light)', 'color-scheme', /^light$/);
+  row('底座·color-scheme', 'color-scheme：跟随系统 + 主题类覆盖 + 仅 body 挂类时的 :has 根兜底',
+    ':root light dark · html/body.theme-* · html:has(body.theme-dark/light)',
+    ':has:' + (has('html:has(body.theme-dark)', 'color-scheme', /^dark$/) ? '在位' : '缺'), verdict(csOk));
+
+  /* prefers-reduced-motion */
+  const rmMedia = br.media.find(m => /prefers-reduced-motion:\s*reduce/i.test(m.cond));
+  const rmRules = rmMedia ? rmMedia.rules : [];
+  const rmOk = ['*', '*::before', '*::after'].every(s => {
+    const r = rmRules.find(x => norm(x.sel) === norm(s));
+    return r && /^0s!important$/.test(norm(r.decls.get('animation-duration') || ''))
+      && /^0s!important$/.test(norm(r.decls.get('transition-duration') || ''));
+  });
+  row('底座·reduced-motion', '减弱动态效果：prefers-reduced-motion:reduce 下动画与过渡时长归零',
+    '@media (prefers-reduced-motion: reduce){*… animation-duration/transition-duration:0s !important}',
+    rmOk ? '在位' : '缺', verdict(rmOk));
+
+  /* 顶栏默认：双类选择器覆盖，且不污染组件层静态读数 */
+  const TB = '.ios-fixed-topbar.ios-fixed-topbar';
+  const calc62 = /^calc\(62px\+env\(safe-area-inset-top\)\)$/;
+  const tbOk = has(TB, 'height', calc62) && has(TB, 'min-height', calc62)
+    && has(TB, 'padding-top', /^env\(safe-area-inset-top\)$/);
+  const origTopH = findDecl(rtgo, 'css', '.ios-fixed-topbar', 'height', 'last');
+  row('底座·顶栏默认', '顶栏默认口径：双类选择器覆盖为安全区 + 62 内容高居中，组件层 .ios-fixed-topbar 原值不被并入',
+    'height/min-height:calc(62px + env(safe-area-inset-top)) · padding-top:env(safe-area-inset-top) · 组件原值 72px',
+    '底座:' + (valOf(TB, 'height') || '缺') + ' · 组件原值:' + (origTopH || '缺'),
+    verdict(tbOk && norm(origTopH || '') === '72px'));
+
+  /* 顶栏令牌覆盖 + 恰为 body 的规则不声明 --* */
+  const tokenOverride = valOf('html body', '--topbar-h');
+  const bodyVarDecls = all.filter(r => norm(r.sel) === 'body')
+    .flatMap(r => [...r.decls.keys()].filter(k => k.startsWith('--')));
+  const tokOk = !!tokenOverride && calc62.test(norm(tokenOverride)) && bodyVarDecls.length === 0;
+  row('底座·顶栏令牌', '--topbar-h 由 html body 覆盖为 62+安全区；底座里恰为 body 的规则不声明任何 --*',
+    'html body{--topbar-h:calc(62px + env(safe-area-inset-top))} · body 规则 --* 数 = 0',
+    '覆盖值:' + (tokenOverride || '缺') + ' · body 规则 --* 数:' + bodyVarDecls.length,
+    verdict(tokOk));
 })();
 
 /* ========== 4c-1d) T16-06 --z-dock：坞层级（自建件，无母本内联值可对） ========== */
@@ -1199,6 +1306,286 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     noDegrade.length ? '缺 ' + noDegrade.join(',') : fam.size + ' 族齐',
     noDegrade.length ? '不通过' : '通过',
     '样片舞台模拟手机档：窗宽 ≥780 时资产的大屏档会整页点火，必须逐族压回基态');
+})();
+
+/* ========== 4d-1) 片段层：真源在位 / 镜像块同源 / 复制钮 / 无 style / 类已定义 ========== */
+(function fragmentLayer() {
+  const FRAG_IDS = ['screen', 'topbar', 'card', 'field', 'actions', 'chips', 'sheet', 'settings-row', 'menu', 'progress-ring'];
+  const FRAG_DIR = path.join(HERE, '..', 'fragments');
+  const MANUAL = path.join(HERE, '..', 'docs', '组件手册.md');
+  const manualText = fs.existsSync(MANUAL) ? fs.readFileSync(MANUAL, 'utf8') : '';
+  const nl = s => s.replace(/\r\n/g, '\n');
+  const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const srcs = {};
+  const missingFiles = [];
+  FRAG_IDS.forEach(id => {
+    const f = path.join(FRAG_DIR, id + '.html');
+    if (!fs.existsSync(f)) { missingFiles.push(id); srcs[id] = ''; return; }
+    srcs[id] = nl(fs.readFileSync(f, 'utf8')).trim();
+  });
+  const markerOf = (txt, id) => {
+    const re = new RegExp('<!-- FRAG:' + id + ':start -->([\\s\\S]*?)<!-- FRAG:' + id + ':end -->');
+    const m = txt.match(re);
+    return m ? m[1] : null;
+  };
+
+  /* 片段·在位：10 片源 + gallery 的 template / pre 预览与手册 details 代码块逐字等于真源 */
+  const notInPlace = [];
+  FRAG_IDS.forEach(id => {
+    if (!srcs[id]) { notInPlace.push(id + '(缺真源)'); return; }
+    const gb = markerOf(galleryText, id), mb = markerOf(manualText, id);
+    if (!gb) { notInPlace.push(id + '(gallery 无标记)'); return; }
+    if (!mb) { notInPlace.push(id + '(手册无标记)'); return; }
+    const t = gb.match(new RegExp('<template data-frag="' + id + '">([\\s\\S]*?)</template>'));
+    const p = gb.match(new RegExp('<pre class="g-frag-src" data-frag-src="' + id + '">([\\s\\S]*?)</pre>'));
+    const d = mb.match(/<pre><code class="language-html">([\s\S]*?)<\/code><\/pre>/);
+    if (!t || nl(t[1]).trim() !== srcs[id]) notInPlace.push(id + '(gallery template)');
+    if (!p || nl(unesc(p[1])).trim() !== srcs[id]) notInPlace.push(id + '(gallery 预览)');
+    if (!d || nl(unesc(d[1])).trim() !== srcs[id]) notInPlace.push(id + '(手册代码)');
+  });
+  const inPlaceOk = missingFiles.length === 0 && notInPlace.length === 0;
+  row('片段·在位', '10 个片段真源文件存在，且 gallery / 组件手册镜像块逐字等于真源',
+    '10 片真源 · gallery 10 块 · 手册 10 块',
+    inPlaceOk ? '全部在位' : notInPlace.join(', '), inPlaceOk ? '通过' : '不通过',
+    '真源：fragments/*.html；改真源后运行 node check/fragments.js 重新注入');
+
+  /* 片段·复制钮：gallery 每片一块 .g-copy-btn[data-copy-frag]，id 与 10 片一一对应 */
+  const copyIds = [...galleryText.matchAll(/class="g-copy-btn"[^>]*data-copy-frag="([^"]+)"/g)].map(m => m[1]);
+  const copyMissing = FRAG_IDS.filter(id => {
+    const gb = markerOf(galleryText, id) || '';
+    return !new RegExp('<button class="g-copy-btn" type="button" data-copy-frag="' + id + '">').test(gb);
+  });
+  const copyOk = copyMissing.length === 0 && copyIds.length === FRAG_IDS.length && new Set(copyIds).size === FRAG_IDS.length
+    && copyIds.every(id => FRAG_IDS.includes(id));
+  row('片段·复制钮', 'gallery 10 个片段块各有「复制 HTML」按钮且 data-copy-frag 与片段 id 一一对应',
+    '10 个（每片 1 个）',
+    copyOk ? '10 个齐全' : ('缺:' + copyMissing.join(',') + ' 实际:' + copyIds.length),
+    copyOk ? '通过' : '不通过');
+
+  /* 片段·无style：只允许 --p 自定义属性注入 */
+  const badStyle = [];
+  FRAG_IDS.forEach(id => {
+    for (const m of srcs[id].matchAll(/\sstyle=(["'])([\s\S]*?)\1/g)) {
+      if (!/^\s*--p\s*:/.test(m[2])) badStyle.push(id + ' → ' + m[2]);
+    }
+  });
+  row('片段·无style', '片段不写 style 属性（仅允许 --p 自定义属性注入）', '0 处越界',
+    badStyle.length ? badStyle.join('；') : '0', badStyle.length ? '不通过' : '通过');
+
+  /* 片段·类已定义：片段里 class 均在资产层有定义（只认 bundle，不借 gallery 内联样式） */
+  const assetDefined = new Set();
+  rtgo.css.rules.concat(rtgo.css.media.flatMap(m => m.rules)).forEach(r =>
+    (r.sel.match(/\.([a-zA-Z_][\w-]*)/g) || []).forEach(c => assetDefined.add(c.slice(1))));
+  const badCls = [];
+  FRAG_IDS.forEach(id => {
+    const cls = new Set();
+    for (const m of srcs[id].matchAll(/(?:^|\s)class="([^"]+)"/g)) m[1].split(/\s+/).forEach(c => c && cls.add(c));
+    const miss = [...cls].filter(c => !assetDefined.has(c)).sort();
+    if (miss.length) badCls.push(id + ':' + miss.join(','));
+  });
+  row('片段·类已定义', '片段使用的 class 全部在资产层有定义（不造新资产类）', '0 个未定义',
+    badCls.length ? badCls.join('；') : '0', badCls.length ? '不通过' : '通过');
+})();
+
+/* ========== 4d-2) 行为运行时：API / 零依赖 / 令牌计时 / 属性与接线 ========== */
+(function runtimeLayer() {
+  const RTGO = path.join(HERE, '..', 'rtgo.js');
+  const SHOW = path.join(HERE, '..', 'showcase');
+  const rtText = fs.existsSync(RTGO) ? fs.readFileSync(RTGO, 'utf8') : '';
+  const idxText = fs.existsSync(path.join(SHOW, 'index.html')) ? fs.readFileSync(path.join(SHOW, 'index.html'), 'utf8') : '';
+  const appText = fs.existsSync(path.join(SHOW, 'app.js')) ? fs.readFileSync(path.join(SHOW, 'app.js'), 'utf8') : '';
+
+  const apiSpec = {
+    press: ['bind', 'refresh'],
+    sheet: ['init', 'open', 'close', 'closeAllNow', 'isOpen', 'sync'],
+    menu: ['init', 'open', 'close', 'closeNow', 'anchor'],
+    relay: ['init', 'bind'],
+    scrollMemory: ['init', 'save', 'restore', 'setKey']
+  };
+  const sandbox = { document: {} };
+  sandbox.window = sandbox;
+  let RTGo = null;
+  try {
+    require('vm').runInNewContext(rtText, sandbox, { timeout: 1000 });
+    RTGo = sandbox.RTGo;
+  } catch (e) {
+    RTGo = null;
+  }
+  const apiMissing = [];
+  if (!RTGo) apiMissing.push('RTGo 未挂载');
+  else {
+    Object.keys(apiSpec).forEach(k => {
+      if (!RTGo[k]) { apiMissing.push(k); return; }
+      apiSpec[k].forEach(m => { if (typeof RTGo[k][m] !== 'function') apiMissing.push(k + '.' + m); });
+    });
+    if (typeof RTGo.readTokenMs !== 'function') apiMissing.push('readTokenMs');
+  }
+  row('运行时·API', '五个模块 + readTokenMs 挂在 window.RTGo，方法齐全',
+    'press/sheet/menu/relay/scrollMemory + readTokenMs',
+    apiMissing.length ? apiMissing.join(', ') : '齐全',
+    !rtText || apiMissing.length ? '不通过' : '通过', '真源：rtgo.js');
+
+  const depHit = rtText.match(/\b(?:import\b|require\s*\(|fetch\s*\(|XMLHttpRequest|React|Vue|jQuery|Svelte|Angular|Alpine)\b/i);
+  row('运行时·零依赖', 'rtgo.js 不依赖模块系统、网络请求或框架',
+    '0 处命中',
+    !rtText ? '缺 rtgo.js' : (depHit ? depHit[0] : '0'),
+    !rtText || depHit ? '不通过' : '通过');
+
+  const sheetTok = /readTokenMs\(\s*['"]--dur-sheet-out['"]/.test(rtText);
+  const menuTok = /readTokenMs\(\s*['"]--dur-menu-out['"]/.test(rtText);
+  const hardTimer = /,\s*(?:300|200)\s*\)\s*;/.test(rtText);
+  row('运行时·令牌计时', '弹层 / 菜单退场时长读令牌，setTimeout 不写死 300 / 200',
+    '--dur-sheet-out · --dur-menu-out · 0 写死',
+    (sheetTok ? 'sheet✓' : 'sheet✗') + ' / ' + (menuTok ? 'menu✓' : 'menu✗') + ' / ' + (hardTimer ? '有写死' : '0 写死'),
+    !rtText || !sheetTok || !menuTok || hardTimer ? '不通过' : '通过',
+    '令牌缺失时由 readTokenMs 的 fallback 兜底');
+
+  const oldAttrList = ['data-sheet-mask', 'data-sheet-close', 'data-menu-anchor'];
+  const appOldAttr = oldAttrList.filter(a => appText.includes(a));
+  const rtLegacyMissing = oldAttrList.filter(a => !rtText.includes(a));
+  const newAttrOk = /data-rtgo-sheet="/.test(appText) && /data-rtgo-sheet-close="/.test(appText) && /data-rtgo-menu="/.test(appText);
+  const openAttrOk = rtText.includes('data-rtgo-sheet-open');
+  const attrOk = newAttrOk && openAttrOk && appOldAttr.length === 0 && rtLegacyMissing.length === 0;
+  row('运行时·属性名', '新属性在样板间齐全、app.js 无旧属性；运行时兼容旧属性并支持 data-rtgo-sheet-open',
+    '新: data-rtgo-sheet / -close / menu / sheet-open · 旧兼容: 3 项',
+    '新=' + (newAttrOk ? '齐' : '缺') + ' ' + (openAttrOk ? '+open' : '-open') +
+    ' 旧出现在app=' + (appOldAttr.length ? appOldAttr.join(',') : '0') +
+    ' 旧兼容=' + (rtLegacyMissing.length ? '缺:' + rtLegacyMissing.join(',') : '3项'),
+    attrOk ? '通过' : '不通过');
+
+  const oldFns = ['wirePress', 'syncSheetVisibility', 'openSheet', 'closeSheet', 'closeAllSheetsNow',
+    'openMenu', 'anchorMenu', 'closeMenu', 'closeMenuNow', 'wireHandoff', 'wireScrollMemory', 'saveScrollPos', 'restoreScrollPos'];
+  const localRedef = oldFns.filter(n => new RegExp('function\\s+' + n + '\\s*\\(').test(appText));
+  const requiredCalls = ['RTGo.press.refresh', 'RTGo.sheet.init', 'RTGo.sheet.open', 'RTGo.sheet.close',
+    'RTGo.sheet.closeAllNow', 'RTGo.sheet.isOpen', 'RTGo.menu.init', 'RTGo.menu.open', 'RTGo.menu.close',
+    'RTGo.menu.closeNow', 'RTGo.relay.init', 'RTGo.scrollMemory.save', 'RTGo.scrollMemory.restore',
+    'RTGo.scrollMemory.init', 'RTGo.scrollMemory.setKey'];
+  const missingCalls = requiredCalls.filter(c => !appText.includes(c));
+  const scriptOk = idxText.indexOf('../rtgo.js') >= 0 &&
+    idxText.indexOf('../rtgo.js') < idxText.indexOf('src="data.js"') &&
+    idxText.indexOf('src="data.js"') < idxText.indexOf('src="app.js"');
+  const paintInit = /function paintSheets\(\)[\s\S]*?RTGo\.sheet\.init\(\{\s*root:\s*box\s*\}\)/.test(appText);
+  const dtpKept = /function alignDtpWheels\(/.test(appText) && /function wireDtpWheels\(/.test(appText) &&
+    !/alignDtpWheels|wireDtpWheels/.test(rtText);
+  const wireOk = scriptOk && localRedef.length === 0 && missingCalls.length === 0 && paintInit && dtpKept;
+  row('运行时·接线', 'showcase 先引 rtgo.js；13 个旧函数无本地定义；RTGo 调用齐全；paintSheets 后重建 sheet；DTP 滚轮未迁',
+    '脚本顺序✓ · 旧函数 0 · 调用齐 · init✓ · 滚轮留 app.js',
+    (scriptOk ? '顺序✓' : '顺序✗') +
+    ' 旧函数=' + (localRedef.length ? localRedef.join(',') : '0') +
+    ' 缺调用=' + (missingCalls.length ? missingCalls.join(',') : '0') +
+    ' init=' + (paintInit ? '✓' : '✗') + ' 滚轮=' + (dtpKept ? '留app.js' : '✗'),
+    wireOk ? '通过' : '不通过');
+})();
+
+/* ========== 4d2) 整页模板：五页在位 / 体积 / 零样板依赖 / 槽位 / 类已定义 ========== */
+(function templateLayer() {
+  const TPL = path.join(HERE, '..', 'templates');
+  const pages = ['list.html', 'detail.html', 'form.html', 'settings.html', 'status.html'];
+  const shared = ['tpl-demo.css', 'tpl-demo.js'];
+  const files = pages.concat(shared);
+  const missing = files.filter(f => !fs.existsSync(path.join(TPL, f)));
+  const texts = {};
+  pages.forEach(p => {
+    const fp = path.join(TPL, p);
+    texts[p] = fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : '';
+  });
+  const tplDirCss = path.join(TPL, 'tpl-demo.css');
+  const tplDirJs = path.join(TPL, 'tpl-demo.js');
+  const tplCss = fs.existsSync(tplDirCss) ? fs.readFileSync(tplDirCss, 'utf8') : '';
+  const tplJs = fs.existsSync(tplDirJs) ? fs.readFileSync(tplDirJs, 'utf8') : '';
+
+  const depsOk = !missing.length && pages.every(p => {
+    const t = texts[p];
+    return /^<!doctype html>/i.test(t.trim()) &&
+      t.includes('../rtgo-slate.css') && t.includes('../theme-overrides.css') &&
+      t.includes('./tpl-demo.css') && t.includes('../rtgo.js') && t.includes('./tpl-demo.js');
+  });
+  row('模板·五页在位', '五页模板与 tpl-demo.css/js 在位，样式、运行时、共用脚本引用齐全',
+    '5 页 + 2 共用', !missing.length ? '5/5 齐全' + (depsOk ? ' · 依赖齐' : ' · 依赖缺') : '缺:' + missing.join(','),
+    depsOk ? '通过' : '不通过');
+
+  const sizes = pages.map(p => ({ p, n: Buffer.byteLength(texts[p], 'utf8') }));
+  const overs = sizes.filter(x => x.n > 20 * 1024);
+  row('模板·≤20KB', '每个模板 HTML 不超过 20 KB（不含外链样式与脚本）',
+    '≤20480 B', overs.length ? overs.map(x => x.p + ':' + x.n + 'B').join(',') : '最大 ' + Math.max(...sizes.map(x => x.n)) + 'B',
+    missing.length || overs.length ? '不通过' : '通过');
+
+  const depErrors = [];
+  pages.forEach(p => {
+    const t = texts[p];
+    if (/app\.js|data\.js|window\.SHOWCASE/.test(t)) depErrors.push(p + ':引样板脚本');
+    if (/https?:\/\//i.test(t) || /\b(?:src|href)="\/\//i.test(t)) depErrors.push(p + ':外链');
+    if (/\{\{|\}\}|\bv-for\b|\bv-if\b|\bwx:|\bng-/.test(t)) depErrors.push(p + ':框架语法');
+    for (const m of t.matchAll(/\bstyle="([^"]*)"/g)) {
+      if (!/^--p\s*:\s*[0-9.]+%?$/.test(m[1].trim())) depErrors.push(p + ':style=' + m[1]);
+    }
+    for (const m of t.matchAll(/<script\b([^>]*)>/g)) {
+      const src = (m[1].match(/src="([^"]+)"/) || [])[1];
+      if (src && src !== '../rtgo.js' && src !== './tpl-demo.js') depErrors.push(p + ':脚本=' + src);
+    }
+    for (const m of t.matchAll(/<link\b([^>]*)>/g)) {
+      const href = (m[1].match(/href="([^"]+)"/) || [])[1] || '';
+      if (!['../rtgo-slate.css', '../theme-overrides.css', './tpl-demo.css'].includes(href)) depErrors.push(p + ':样式=' + href);
+    }
+  });
+  row('模板·零app依赖', '模板不引用 app.js/data.js、不用框架语法与外链，style 只写 --p 约定变量',
+    '0 命中', depErrors.length ? depErrors.join(' ; ') : '0 命中',
+    missing.length || depErrors.length ? '不通过' : '通过');
+
+  const slotErrors = [];
+  let pairTotal = 0, blockTotal = 0, repeatTotal = 0;
+  pages.forEach(p => {
+    const t = texts[p];
+    const re = /<!--\s*(\/?)slot:\s*([^>]*?)\s*-->/g;
+    const stack = [];
+    const pairs = new Set();
+    let m;
+    while ((m = re.exec(t))) {
+      const closing = m[1] === '/';
+      const name = m[2].trim();
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) { slotErrors.push(p + ':名非法 ' + name); continue; }
+      if (!closing) stack.push(name);
+      else {
+        const top = stack.pop();
+        if (top !== name) slotErrors.push(p + ':配对错 ' + top + '/' + name);
+        else pairs.add(name);
+      }
+    }
+    stack.forEach(s => slotErrors.push(p + ':未闭合 ' + s));
+    const slots = new Map();
+    [...t.matchAll(/data-slot="([^"]+)"/g)].forEach(x => slots.set(x[1], (slots.get(x[1]) || 0) + 1));
+    const repeats = new Map();
+    [...t.matchAll(/<!--\s*重复：\s*([^>]*?)\s*-->/g)].forEach(x => repeats.set(x[1].trim(), (repeats.get(x[1].trim()) || 0) + 1));
+    slots.forEach((n, name) => {
+      if (pairs.has(name)) { if (repeats.has(name)) slotErrors.push(p + ':双标记 ' + name); return; }
+      if (!repeats.has(name)) slotErrors.push(p + ':缺标记 ' + name);
+      else if (repeats.get(name) !== n) slotErrors.push(p + ':重复数 ' + name + ' ' + repeats.get(name) + '/' + n);
+    });
+    repeats.forEach((n, name) => { if (!slots.has(name)) slotErrors.push(p + ':重复无元素 ' + name); });
+    if (pairs.size < 5) slotErrors.push(p + ':槽位少 ' + pairs.size);
+    if (!slots.size) slotErrors.push(p + ':无 data-slot');
+    pairTotal += pairs.size; blockTotal += slots.size; repeatTotal += repeats.size;
+  });
+  row('模板·槽位', 'slot 注释成对、data-slot 有槽位对或等量重复标记，槽位名小写短横线',
+    '成对且配对', slotErrors.length ? slotErrors.join(' ; ') : '槽位对 ' + pairTotal + ' · data-slot ' + blockTotal + ' · 重复 ' + repeatTotal,
+    missing.length || slotErrors.length ? '不通过' : '通过');
+
+  const defined = new Set();
+  rtgo.css.rules.concat(rtgo.css.media.flatMap(m => m.rules)).forEach(r =>
+    (r.sel.match(/\.([a-zA-Z_][\w-]*)/g) || []).forEach(c => defined.add(c.slice(1))));
+  [...tplCss.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].forEach(m => defined.add(m[1]));
+  const used = new Set();
+  pages.forEach(p => {
+    [...texts[p].matchAll(/class="([^"]+)"/g)].forEach(m =>
+      m[1].split(/\s+/).forEach(c => { if (/^[a-zA-Z_][\w-]*$/.test(c)) used.add(c); }));
+  });
+  [...tplJs.matchAll(/classList\.(?:add|remove|toggle)\(\s*['"]([\w-]+)['"]/g)].forEach(m => used.add(m[1]));
+  [...tplJs.matchAll(/replace\(\s*['"]([\w-]+)['"]\s*,\s*['"]([\w-]+)['"]\s*\)/g)].forEach(m => { used.add(m[1]); used.add(m[2]); });
+  const allowTpl = ['theme-', 'mark-tone-'];
+  const undefTpl = [...used].filter(c => !defined.has(c) && !allowTpl.some(pre => c.startsWith(pre))).sort();
+  row('模板·类已定义', '模板与共用脚本挂的类都在资产或 tpl-demo.css 有定义',
+    '0 未定义', undefTpl.length ? undefTpl.join(', ') : '0 未定义',
+    missing.length || undefTpl.length ? '不通过' : '通过');
 })();
 
 /* ========== 4e) M4 主题档：theme-overrides.css 必须与令牌层逐值一致 ==========
@@ -1974,7 +2361,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
      它自己的外壳类（showcase.css 里定义的）算已声明，不算资产件。
      源码里的 class 常由字符串拼接：先剔除模板插值、展开三元里的字面量、抹掉变量名，再取类名。 */
   const showcaseDir = path.join(HERE, '..', 'showcase');
-  const showcaseFiles = ['index.html', 'app.js', 'data.js', 'showcase.css'];
+  const showcaseFiles = ['index.html', 'app.js', 'data.js', 'showcase.css', '../rtgo.js'];
   const showcaseMissing = showcaseFiles.filter(f => !fs.existsSync(path.join(showcaseDir, f)));
   const showcaseUsed = new Set();
   showcaseFiles.forEach(f => {
@@ -1997,10 +2384,171 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     [...t.matchAll(/class(?:List)?\.(?:add|remove|toggle)\(['"]([\w-]+)['"]/g)].forEach(m => showcaseUsed.add(m[1]));
     [...t.matchAll(/cls:\s*'([\w-]+)'/g)].forEach(m => showcaseUsed.add(m[1]));
   });
+  /* 整页模板：同样纳入反向空类检查；tpl-demo.css 里的类计入 declared，模板 HTML / 共用脚本里的类计入 used */
+  const templatesDir = path.join(HERE, '..', 'templates');
+  const templateFiles = ['list.html', 'detail.html', 'form.html', 'settings.html', 'status.html', 'tpl-demo.css', 'tpl-demo.js'];
+  const tplMissing = templateFiles.filter(f => !fs.existsSync(path.join(templatesDir, f)));
+  templateFiles.forEach(f => {
+    const p = path.join(templatesDir, f);
+    if (!fs.existsSync(p)) return;
+    const t = fs.readFileSync(p, 'utf8');
+    if (f.endsWith('.css')) {
+      [...t.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].forEach(m => declared.add(m[1]));
+      return;
+    }
+    if (f.endsWith('.js')) {
+      [...t.matchAll(/classList\.(?:add|remove|toggle)\(\s*['"]([\w-]+)['"]/g)].forEach(m => showcaseUsed.add(m[1]));
+      [...t.matchAll(/replace\(\s*['"]([\w-]+)['"]\s*,\s*['"]([\w-]+)['"]\s*\)/g)].forEach(m => { showcaseUsed.add(m[1]); showcaseUsed.add(m[2]); });
+      return;
+    }
+    [...t.matchAll(/class="([^"]+)"/g)].forEach(m =>
+      m[1].split(/\s+/).forEach(c => { if (/^[a-zA-Z_][\w-]*$/.test(c)) showcaseUsed.add(c); }));
+  });
   const undef = [...new Set([...used, ...showcaseUsed])].filter(c => !declared.has(c) && !allowUndef.has(c)).sort();
-  const undefNote = [undef.length ? undef.join(', ') : '0', showcaseMissing.length ? '缺文件:' + showcaseMissing.join(',') : ''].filter(Boolean).join(' · ');
-  row('接线·空类', 'gallery / 样板间 挂的类都有样式定义（拼错/不存在的类不会报错，只会没样式）',
-    '0', undefNote, undef.length || showcaseMissing.length ? '不通过' : '通过');
+  const missingHostFiles = showcaseMissing.concat(tplMissing);
+  const undefNote = [undef.length ? undef.join(', ') : '0', missingHostFiles.length ? '缺文件:' + missingHostFiles.join(',') : ''].filter(Boolean).join(' · ');
+  row('接线·空类', 'gallery / 样板间 / 整页模板 挂的类都有样式定义（拼错/不存在的类不会报错，只会没样式）',
+    '0', undefNote, undef.length || missingHostFiles.length ? '不通过' : '通过');
+})();
+
+/* ========== 4f) 打包产物：min 在位 / 可复现 / 体积 / package.json / exports / 零依赖 ========== */
+(function packagingLayer() {
+  const crypto = require('crypto');
+  const zlib = require('zlib');
+  const ROOT = path.join(HERE, '..');
+  const entries = [
+    { src: 'rtgo-slate.css', out: 'rtgo.min.css', kind: 'css', limit: 30000 },
+    { src: 'rtgo.js', out: 'rtgo.min.js', kind: 'js', limit: 15000 }
+  ];
+  const readIf = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+  const codeOnly = (text, kind) => kind === 'css'
+    ? text.replace(/\/\*[\s\S]*?\*\//g, '')
+    : text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g, '');
+  const fpOf = (text, kind) => crypto.createHash('sha256').update(codeOnly(text, kind), 'utf8').digest('hex').slice(0, 12);
+
+  const minState = entries.map(t => {
+    const srcPath = path.join(ROOT, t.src);
+    const outPath = path.join(ROOT, t.out);
+    const src = readIf(srcPath);
+    const out = readIf(outPath);
+    return Object.assign({}, t, { srcPath, outPath, srcText: src, outText: out });
+  });
+
+  const headerErrors = [];
+  minState.forEach(t => {
+    const prefix = `/* 生成物：由 check/minify.js 从 ${t.src} 生成，勿手改`;
+    if (t.outText == null) headerErrors.push(t.out + ' 缺失');
+    else if (!t.outText.startsWith(prefix)) headerErrors.push(t.out + ' 头部不是生成物标记');
+    else if (!t.srcText) headerErrors.push(t.src + ' 缺失');
+    else if (!t.outText.includes('源指纹 ' + fpOf(t.srcText, t.kind))) headerErrors.push(t.out + ' 源指纹不符');
+  });
+  row('打包·min在位', 'rtgo.min.css / rtgo.min.js 在位，带「生成物」头部且源指纹与当前源一致',
+    '2 个生成物 + 生成物头部 + 源指纹',
+    headerErrors.length ? headerErrors.join(' ; ') :
+      minState.map(t => `${t.out} ${Buffer.byteLength(t.outText, 'utf8')} B`).join(' · '),
+    headerErrors.length ? '不通过' : '通过');
+
+  let minifyMod = null;
+  const minifyPath = path.join(HERE, 'minify.js');
+  try { if (fs.existsSync(minifyPath)) minifyMod = require(minifyPath); } catch (e) { minifyMod = null; }
+  const reproErrors = [];
+  if (minifyMod) {
+    try { minifyMod.selfTest(); } catch (e) { reproErrors.push('边界自测：' + e.message); }
+    minState.forEach(t => {
+      if (!t.srcText || t.outText == null) { reproErrors.push(t.out + ' 缺文件，无法复算'); return; }
+      try { if (minifyMod.buildOne(t) !== t.outText) reproErrors.push(t.out + ' 与重算不一致'); }
+      catch (e) { reproErrors.push(t.out + ' 重算异常：' + e.message); }
+    });
+  }
+  row('打包·可复现', '压缩产物可复算：真源仓重跑压缩逐字一致；发布版无压缩脚本时校验源指纹',
+    '重跑逐字一致 / 源指纹一致',
+    reproErrors.length ? reproErrors.join(' ; ') :
+      (minifyMod ? '重跑逐字一致 · 边界自测✓ · 源指纹 ' + minState.map(t => fpOf(t.srcText, t.kind)).join(' / ')
+                 : '源指纹一致（发布版不含压缩脚本） ' + minState.map(t => fpOf(t.srcText, t.kind)).join(' / ')),
+    reproErrors.length || headerErrors.length ? '不通过' : '通过');
+
+  const sizeErrors = [];
+  const sizeNotes = [];
+  minState.forEach(t => {
+    if (t.outText == null) { sizeErrors.push(t.out + ' 缺失'); return; }
+    const raw = Buffer.byteLength(t.outText, 'utf8');
+    const gz = zlib.gzipSync(Buffer.from(t.outText, 'utf8'), { level: 9 }).length;
+    if (gz > t.limit) sizeErrors.push(`${t.out} gzip ${gz} B > ${t.limit} B`);
+    sizeNotes.push(`${t.kind.toUpperCase()} ${raw} B → gzip ${gz} B（≤${t.limit.toLocaleString('en-US')} B）`);
+  });
+  row('打包·体积', 'min+gzip 门槛：默认入口 CSS ≤30,000 B，运行时 JS ≤15,000 B',
+    'CSS ≤30,000 B · JS ≤15,000 B',
+    sizeErrors.length ? sizeErrors.join(' ; ') : sizeNotes.join(' · '),
+    sizeErrors.length ? '不通过' : '通过');
+
+  const pkgPath = path.join(ROOT, 'package.json');
+  const verPath = path.join(ROOT, 'VERSION');
+  const pkgRaw = readIf(pkgPath);
+  let pkg = null, pkgParseErr = '';
+  if (!pkgRaw) pkgParseErr = 'package.json 缺失';
+  else { try { pkg = JSON.parse(pkgRaw); } catch (e) { pkgParseErr = 'package.json 非法 JSON：' + e.message; } }
+  const hasPubVersion = fs.existsSync(verPath);
+  const pubVer = hasPubVersion ? fs.readFileSync(verPath, 'utf8').trim() : '';
+  const pkgErrors = [];
+  if (pkgParseErr) pkgErrors.push(pkgParseErr);
+  else {
+    ['name', 'version', 'description', 'license', 'main', 'exports', 'files', 'sideEffects'].forEach(k => {
+      const v = pkg[k];
+      if (v == null || v === '' || (Array.isArray(v) && !v.length)) pkgErrors.push('缺字段 ' + k);
+    });
+    if (pkg.name !== 'rtgo-slate') pkgErrors.push('name=' + pkg.name);
+    if (hasPubVersion) {
+      if (pkg.version !== pubVer) pkgErrors.push(`version ${pkg.version} ≠ VERSION ${pubVer}`);
+    } else if (pkg.version !== '0.0.0') {
+      pkgErrors.push('真源 version 应为占位 0.0.0，实际 ' + pkg.version);
+    }
+  }
+  row('打包·package', 'package.json 字段齐全；发布版 version === VERSION，真源版为占位 0.0.0',
+    'name/version/description/license/main/exports/files/sideEffects',
+    pkgErrors.length ? pkgErrors.join(' ; ') :
+      `字段齐 · version ${pkg.version}${hasPubVersion ? ' = VERSION' : '（源占位）'}`,
+    pkgErrors.length ? '不通过' : '通过');
+
+  const expErrors = [];
+  let expChecked = 0;
+  if (pkg && typeof pkg === 'object') {
+    const targets = [['main', pkg.main]].concat(Object.entries(pkg.exports || {}));
+    targets.forEach(([k, t]) => {
+      if (typeof t !== 'string') { expErrors.push(k + ' 目标不是字符串'); return; }
+      if (k !== 'main' && !t.startsWith('./')) { expErrors.push(k + ' 目标须以 ./ 开头'); return; }
+      const rel = t.startsWith('./') ? t.slice(2) : t;
+      expChecked++;
+      if (rel.includes('*')) {
+        const dir = rel.split('*')[0].replace(/\/$/, '');
+        const dirPath = path.join(ROOT, dir);
+        const files = fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()
+          ? fs.readdirSync(dirPath).filter(f => !f.startsWith('.')) : [];
+        if (!files.length) expErrors.push(k + ' 通配目录无文件：' + t);
+      } else if (!fs.existsSync(path.join(ROOT, rel))) {
+        expErrors.push(k + ' 目标不存在：' + t);
+      }
+    });
+  } else expErrors.push('package.json 不可用');
+  row('打包·exports目标', 'main 与 exports 的每个目标文件在包内存在（通配目录非空）',
+    '全部目标在位',
+    expErrors.length ? expErrors.join(' ; ') : `${expChecked} 个目标在位`,
+    expErrors.length ? '不通过' : '通过');
+
+  const depErrors = [];
+  if (!pkg) depErrors.push('package.json 不可用');
+  else {
+    ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].forEach(k => {
+      if (Object.prototype.hasOwnProperty.call(pkg, k)) depErrors.push('出现 ' + k);
+    });
+  }
+  const minJs = minState.find(t => t.kind === 'js');
+  const minCss = minState.find(t => t.kind === 'css');
+  if (minJs && minJs.outText != null && /\brequire\s*\(|(^|[^.\w])import\s*[('"]/.test(minJs.outText)) depErrors.push('rtgo.min.js 含 import/require');
+  if (minCss && minCss.outText != null && /@import\b/.test(minCss.outText)) depErrors.push('rtgo.min.css 含 @import');
+  row('打包·零依赖', 'package.json 无依赖字段；压缩运行时无 import/require；压缩样式无 @import',
+    'dependencies 0 · 产物零依赖',
+    depErrors.length ? depErrors.join(' ; ') : 'dependencies 0 · min.js 无 import/require · min.css 无 @import',
+    depErrors.length ? '不通过' : '通过');
 })();
 
 /* ---------- 输出 ---------- */

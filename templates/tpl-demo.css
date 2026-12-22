@@ -1,0 +1,57 @@
+/* 整页模板共用演示样式
+   上：Web 补充（自定义标签回退、隐藏态、应用壳高度）
+   下：模板局部演示版式与线路色类；不新增资产类，不改资产值 */
+
+/* ── Web 补充 ───────────────────────────────────────────── */
+view{display:block}
+text{display:inline}
+view[hidden]{display:none}
+[hidden]{display:none !important}
+.is-hidden{display:none}
+.app{height:100%}
+
+/* ── 线路色：只给模板内联示例标色，色值与本页数据一致 ───────── */
+.tpl-line-intercity{--line-color:#414f8d}
+.tpl-line-line2{--line-color:#2C659B}
+.tpl-line-line7{--line-color:#A8D24E}
+.tpl-line-line11{--line-color:#ECBC43}
+.mode-badge[class*="tpl-line-"],
+.line-pill[class*="tpl-line-"],
+.preview-line-dot[class*="tpl-line-"],
+.station-line-dot[class*="tpl-line-"]{background:var(--line-color)}
+.node[class*="tpl-line-"]{border-color:var(--line-color)}
+.rail-line[class*="tpl-line-"]{background:var(--line-color)}
+.station-line-chip[class*="tpl-line-"]{--chip-fill:var(--line-color)}
+.station-line-chip.tpl-line-line7,
+.station-line-chip.tpl-line-line11{--chip-ink:var(--text)}
+
+/* ── 页面内演示区（对应样板的展示外壳）──────────────────── */
+.sc-sec{margin-top:18px}
+.sc-sec:first-child{margin-top:0}
+.sc-h{
+  margin:0 2px 8px;color:var(--text-2);
+  font-size:var(--fs-sub-13);font-weight:700;line-height:1.3;
+}
+.sc-row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sc-row-between .sc-h{margin:0}
+.sc-chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sc-chip-row .chip{cursor:pointer}
+.sc-hint{margin-top:10px;color:var(--text-2);font-size:var(--fs-small-12);line-height:1.5}
+.sc-about-name{font-size:var(--fs-title-21);font-weight:800;line-height:1.2;color:var(--text)}
+.sc-about-ver{margin-top:6px;font-size:var(--fs-small-12);color:var(--text-2)}
+.skeleton-pick .skeleton.line + .skeleton.line{margin-top:8px}
+
+/* ── 下载行与进度演示 ───────────────────────────────────── */
+.sc-dl-row{display:flex;align-items:center;gap:12px}
+.sc-dl-row + .sc-dl-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-weak)}
+.sc-dl-main{flex:1 1 auto;min-width:0}
+.sc-dl-done{flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:var(--text-3);margin-right:-10px}
+.sc-ring-demo{display:flex;align-items:center;gap:14px;margin-top:14px}
+
+/* ── 时间滚轮骨架（无吸附逻辑，仅占位展示）───────────────── */
+.sc-wheel-cols{position:relative;display:grid;grid-template-columns:1fr 1fr;height:190px}
+.sc-wheel-cols .dtp-wheel{overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sc-wheel-cols .dtp-wheel::-webkit-scrollbar{display:none}
+.sc-wheel-cols .dtp-wheel-item{scroll-snap-align:center}
+.dtp-wheel-pad{height:76px;pointer-events:none}
+.dtp-band{height:38px}

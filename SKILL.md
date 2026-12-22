@@ -13,12 +13,18 @@ description: 用 RTGo_slate 设计系统构建或修改移动端 Web / 小程序
 |---|---|---|
 | 令牌 | `rtgo-tokens.css` | 颜色（浅/暗两套）+ 字阶 17 档 + 圆角/阴影/动效/层级。**定制只发生在这里** |
 | 组件 | `rtgo-components.css` | 全部组件类。**值不要改**（要改 = 改令牌或在宿主层覆盖） |
-| 合体 | `rtgo-slate.css` | 上两者拼合，只想引一个文件时用它 |
+| 底座 | `rtgo-base.css` | 浏览器默认行为的最小纠正 + 顶栏默认口径（安全区 + 62 内容高）；默认入口已含 |
+| 合体 | `rtgo-slate.css` | 底座 + 令牌 + 组件拼合，只想引一个文件时用它 |
+| 压缩 | `rtgo.min.css` / `rtgo.min.js` | 默认入口与运行时的保守压缩产物，内容与未压缩版一致；生成物勿手改 |
+| 运行时 | `rtgo.js` | 零依赖行为运行时（`window.RTGo`）：按压 / 弹层 / 菜单 / 标题接力 / 滚动记忆，按需引入 |
 | 主题 | `theme-overrides.css` | 可选。手动切浅/深用（`.theme-light` / `.theme-dark`）；不加类即跟随系统 |
 | 展示 | `gallery.html` | 113 张逐件实况样片，双击即开；按压类样片可按住体验 |
 | 样板 | `showcase/index.html` | 能点开的 Slate 样板间：基础 / 模式 / 设置。先看它：双栏骨架、底栏叠坞、顶栏「更多」菜单（T24）、选择栏与环形进度都在里面 |
+| 片段 | `fragments/*.html` | 10 个起步片段真源（屏幕 / 顶栏 / 卡片 / 字段 / 操作 / 胶囊 / 弹层 / 设置行 / 菜单 / 进度环），复制即用 |
+| 模板 | `templates/list.html` | 整页模板五页：`list` / `detail` / `form` / `settings` / `status`，纯 HTML 可复制改槽位，双击即开 |
+| 包清单 | `package.json` | `main` / `exports` 入口映射与 `files` 清单；无运行时依赖 |
 
-无需构建、无需装依赖。三个 CSS 是全部组件产物；需要手动切主题时再引 `theme-overrides.css`（给 `<body>` 挂 `.theme-light` / `.theme-dark`，都不挂 = 跟随系统）。
+无需构建、无需装依赖。默认入口是 `rtgo-slate.css`（底座 + 令牌 + 组件三源拼合），生产可按需换用 `rtgo.min.css`；需要交互时再引 `rtgo.js` 或 `rtgo.min.js`；需要手动切主题时再引 `theme-overrides.css`（给 `<body>` 挂 `.theme-light` / `.theme-dark`，都不挂 = 跟随系统）。
 
 ## 构建一个界面的标准流程
 

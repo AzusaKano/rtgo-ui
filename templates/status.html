@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>状态与进度 · RTGo 整页模板</title>
+<link rel="stylesheet" href="../rtgo-slate.css">
+<link rel="stylesheet" href="../theme-overrides.css">
+<link rel="stylesheet" href="./tpl-demo.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="screen">
+    <div class="ios-fixed-topbar is-translucent">
+      <a class="back" href="./list.html" aria-label="返回" data-hover-class="press"><i class="glyph glyph-back"></i></a>
+      <div class="topbar-main">
+        <div class="title"><!-- slot: page-title -->状态与进度<!-- /slot: page-title --></div>
+        <div class="sub"><!-- slot: page-sub -->四态切换、提示条与进度环<!-- /slot: page-sub --></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn menu-trigger" type="button" data-rtgo-menu="topbar" aria-label="更多" aria-haspopup="menu" aria-expanded="false" data-hover-class="press">
+          <i class="glyph glyph-more-disc"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-scroll" id="screenScroll">
+      <div class="screen-body has-topbar is-dockless" id="view">
+        <section class="sc-sec">
+          <div class="sc-row-between">
+            <div class="sc-h">加载与状态卡</div>
+          </div>
+          <div class="sc-chip-row" data-state-tabs>
+            <button class="chip" type="button" data-state-toggle="loading" aria-pressed="false" data-hover-class="press-scale">加载</button>
+            <button class="chip active" type="button" data-state-toggle="loaded" aria-pressed="true" data-hover-class="press-scale">有内容</button>
+            <button class="chip" type="button" data-state-toggle="empty" aria-pressed="false" data-hover-class="press-scale">空态</button>
+            <button class="chip" type="button" data-state-toggle="error" aria-pressed="false" data-hover-class="press-scale">错误</button>
+          </div>
+          <div data-states-stage>
+            <div class="panel" data-state-panel="loading" hidden>
+              <div class="skeleton-row"><div class="skeleton line w40"></div><div class="skeleton line w24"></div></div>
+              <div class="skeleton-row"><div class="skeleton line w55"></div><div class="skeleton line w20"></div></div>
+              <div class="skeleton-row"><div class="skeleton line w35"></div><div class="skeleton line w30"></div></div>
+              <div class="skeleton-row tall"><div class="skeleton-pick">
+                <div class="skeleton line w65"></div>
+                <div class="skeleton line w100"></div>
+                <div class="skeleton line w45"></div>
+              </div></div>
+            </div>
+
+            <div data-state-panel="loaded">
+              <div class="set-list">
+                <!-- 重复：status-row -->
+                <div class="set-row" data-slot="status-row">
+                  <div class="set-main">
+                    <div class="set-title"><!-- slot: status-1-title -->城际 · 广佛肇<!-- /slot: status-1-title --></div>
+                    <div class="set-sub"><!-- slot: status-1-sub -->行车间隔 12 分 · 末班 22:45<!-- /slot: status-1-sub --></div>
+                  </div>
+                </div>
+                <!-- 重复：status-row -->
+                <div class="set-row" data-slot="status-row">
+                  <div class="set-main">
+                    <div class="set-title"><!-- slot: status-2-title -->14 号线<!-- /slot: status-2-title --></div>
+                    <div class="set-sub"><!-- slot: status-2-sub -->行车间隔 4 分 · 末班 23:12<!-- /slot: status-2-sub --></div>
+                  </div>
+                </div>
+                <!-- 重复：status-row -->
+                <div class="set-row" data-slot="status-row">
+                  <div class="set-main">
+                    <div class="set-title"><!-- slot: status-3-title -->7 号线<!-- /slot: status-3-title --></div>
+                    <div class="set-sub"><!-- slot: status-3-sub -->延误约 8 分 · 末班 23:05<!-- /slot: status-3-sub --></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div data-state-panel="empty" hidden>
+              <div class="panel"><div class="empty">没有符合条件的方案<br>试试放宽出发时间</div></div>
+            </div>
+
+            <div data-state-panel="error" hidden>
+              <div class="state-card">
+                <div class="state-title">线路状态加载失败</div>
+                <div class="state-desc">网络连接超时，请检查网络后重试。</div>
+                <button class="state-btn" type="button" data-states-retry data-hover-class="press-scale">重新加载</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-sec">
+          <div class="sc-h">空态与提醒</div>
+          <div class="service-warning-card">
+            <view class="service-warning-icon">!</view>
+            <div class="service-warning-content">
+              <div class="service-warning-title"><!-- slot: warning-title -->换乘时间紧张<!-- /slot: warning-title --></div>
+              <div class="service-warning-desc"><!-- slot: warning-desc -->换乘步行约需 4 分钟，当前预留 <b>2 分钟</b>。<!-- /slot: warning-desc --></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-sec">
+          <div class="sc-h">提示条</div>
+          <div class="notice-strip" data-notice-strip>
+            <div class="notice-head">
+              <div class="notice-title" role="button" tabindex="0" aria-expanded="false" data-notice-toggle><!-- slot: notice-title -->12 月 20 日起，7 号线陈村站 A 口封闭<!-- /slot: notice-title --></div>
+              <i class="glyph glyph-chevron-down"></i>
+              <button class="notice-close" type="button" aria-label="关闭提示" data-notice-close><i class="glyph glyph-close"></i></button>
+            </div>
+            <div class="notice-body" hidden><!-- slot: notice-body -->受地面施工影响，陈村站 A 口自 12 月 20 日起封闭，预计 2027 年 1 月 15 日恢复。<br>期间请由 B 口进出；换乘城际需多步行约 3 分钟。<!-- /slot: notice-body --></div>
+          </div>
+          <div class="notice-strip is-quiet">
+            <span class="notice-dot"></span>
+            <div class="notice-text" data-quiet-text><!-- slot: notice-quiet -->线路数据为 2026-11-03 的查询记录，非实时<!-- /slot: notice-quiet --></div>
+            <button class="notice-action" type="button" data-quiet-refresh>刷新</button>
+          </div>
+          <div class="error"><!-- slot: error-text -->未查询到该时段方案，请调整出发时间。<!-- /slot: error-text --></div>
+        </section>
+
+        <section class="sc-sec">
+          <div class="sc-h">进度</div>
+          <div class="panel">
+            <div class="sc-dl-row">
+              <div class="sc-dl-main">
+                <div class="set-title"><!-- slot: dl-line-title -->城际时刻包 · 全量<!-- /slot: dl-line-title --></div>
+                <div class="set-sub"><!-- slot: dl-line-sub -->12.4 MB / 20.1 MB<!-- /slot: dl-line-sub --></div>
+                <div class="progress-line" style="--p:62%"><i></i></div>
+              </div>
+              <button class="progress-act is-edge" type="button" data-playing="1" aria-label="暂停下载" data-progress-toggle>
+                <i class="glyph glyph-pause-bare"></i>
+              </button>
+            </div>
+            <div class="sc-dl-row">
+              <div class="sc-dl-main">
+                <div class="set-title"><!-- slot: dl-ring-title -->站点图缓存 · 广佛线<!-- /slot: dl-ring-title --></div>
+                <div class="set-sub"><!-- slot: dl-ring-sub -->6.1 MB / 20.1 MB<!-- /slot: dl-ring-sub --></div>
+              </div>
+              <button class="progress-ring is-sm" type="button" style="--p:30" data-playing="0" aria-label="继续下载" data-progress-toggle>
+                <svg viewBox="0 0 42 42" aria-hidden="true">
+                  <circle class="ring-track" cx="21" cy="21" r="19"/>
+                  <path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/>
+                  <path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/>
+                </svg>
+                <i class="glyph glyph-play-bare ring-center"></i>
+              </button>
+            </div>
+            <div class="sc-dl-row">
+              <div class="sc-dl-main">
+                <div class="set-title"><!-- slot: dl-done-title -->路网底图 · 2026-12<!-- /slot: dl-done-title --></div>
+                <div class="set-sub"><!-- slot: dl-done-sub -->20.1 MB · 3 分 12 秒<!-- /slot: dl-done-sub --></div>
+              </div>
+              <div class="sc-dl-done"><i class="glyph glyph-downloaded"></i></div>
+            </div>
+          </div>
+          <div class="panel sc-ring-demo">
+            <div class="sc-dl-main">
+              <div class="set-title"><!-- slot: dl-page-title -->路网底图 · 增量更新<!-- /slot: dl-page-title --></div>
+              <div class="set-sub"><!-- slot: dl-page-sub -->18.0 MB / 25.0 MB · 已暂停<!-- /slot: dl-page-sub --></div>
+            </div>
+            <button class="progress-ring" type="button" style="--p:72" data-playing="0" aria-label="继续更新" data-progress-toggle>
+              <svg viewBox="0 0 42 42" aria-hidden="true">
+                <circle class="ring-track" cx="21" cy="21" r="19"/>
+                <path class="ring-arc" d="M21 40A19 19 0 0 1 21 2" pathLength="100"/>
+                <path class="ring-arc" d="M21 40A19 19 0 0 0 21 2" pathLength="100"/>
+              </svg>
+              <i class="glyph glyph-play ring-center"></i>
+            </button>
+          </div>
+          <div class="sc-hint">行内进度配裸动作，环形进度用 26 环；42 环只用于单处主控，同一处不并两条进度。</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-layer" id="menuLayer" hidden>
+  <div class="menu" role="menu" aria-label="更多" tabindex="-1">
+    <div class="menu-group-label">外观</div>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="auto" data-hover-class="press-flat">
+      <span class="menu-text">跟随系统</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="light" data-hover-class="press-flat">
+      <span class="menu-text">浅色</span><span class="menu-check"></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme="dark" data-hover-class="press-flat">
+      <span class="menu-text">深色</span><span class="menu-check"></span>
+    </button>
+    <div class="menu-sep"></div>
+    <div class="menu-group-label">参考</div>
+    <button class="menu-item has-desc" type="button" role="menuitem" data-href="../gallery.html" data-hover-class="press-flat">
+      <span class="menu-main"><span class="menu-text">逐件样片</span><span class="menu-desc">按家族分区，按压档可按住试</span></span>
+    </button>
+    <button class="menu-item" type="button" role="menuitem" data-href="../docs/组件手册.md" data-hover-class="press-flat">
+      <span class="menu-text">组件手册</span>
+    </button>
+  </div>
+</div>
+
+<script src="../rtgo.js"></script>
+<script src="./tpl-demo.js"></script>
+</body>
+</html>
