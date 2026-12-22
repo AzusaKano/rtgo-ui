@@ -820,188 +820,8 @@
     '</div></div>';
   }
 
-  var DTP_ROW_PX = 38;
-  var DTP_LOOP_MIN_STEPS = 180;
-  var dtpWheelCache = null;
-
   function pad2(n) {
     return String(n).padStart(2, '0');
-  }
-
-  function toHalfWidth(text) {
-    return String(text == null ? '' : text)
-      .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-      .replace(/[\uFF0F]/g, '/')
-      .replace(/[\uFF0D\uFF0E\u2010-\u2015\u2212]/g, '-');
-  }
-
-  function dtpWheelModels() {
-    if (dtpWheelCache) return dtpWheelCache;
-    function build(base) {
-      var len = base.length;
-      var copiesPerSide = Math.max(1, Math.ceil(DTP_LOOP_MIN_STEPS / len));
-      var repeat = copiesPerSide * 2 + 1;
-      var offset = copiesPerSide * len;
-      var items = [];
-      for (var r = 0; r < repeat; r++) {
-        for (var i = 0; i < len; i++) items.push(base[i]);
-      }
-      return { base: base, len: len, repeat: repeat, offset: offset, items: items };
-    }
-    dtpWheelCache = {
-      hour: build(DATA.form.hours),
-      minute: build(DATA.form.minutes)
-    };
-    return dtpWheelCache;
-  }
-
-  function dtpCal() {
-    var s = sheetState.dtp;
-    var fixed = DATA.form.calendarMonths[s.ym];
-    if (fixed) return fixed;
-    var parts = s.ym.split('-').map(Number);
-    var year = parts[0];
-    var month = parts[1];
-    return {
-      year: year,
-      month: month,
-      lead: new Date(year, month - 1, 1).getDay(),
-      days: new Date(year, month, 0).getDate()
-    };
-  }
-
-  function shiftDtpYm(ym, delta) {
-    var parts = ym.split('-').map(Number);
-    var date = new Date(parts[0], parts[1] - 1 + delta, 1);
-    return date.getFullYear() + '-' + pad2(date.getMonth() + 1);
-  }
-
-  function parseDtpDate(text) {
-    var s = toHalfWidth(text).trim()
-      .replace(/[年月]/g, '-')
-      .replace(/[日号]/g, '')
-      .replace(/[／/.]/g, '-');
-    if (!s) return '';
-
-    var baseYear = dtpCal().year;
-    var y, m, d;
-    if (s.indexOf('-') >= 0) {
-      var parts = s.split('-').filter(Boolean);
-      if (parts.length === 3) {
-        y = Number(parts[0]); m = Number(parts[1]); d = Number(parts[2]);
-      } else if (parts.length === 2) {
-        y = baseYear; m = Number(parts[0]); d = Number(parts[1]);
-      } else {
-        return '';
-      }
-      if (!parts.every(function (p) { return /^\d+$/.test(p); })) return '';
-    } else {
-      if (!/^\d+$/.test(s)) return '';
-      if (s.length === 8) {
-        y = Number(s.slice(0, 4)); m = Number(s.slice(4, 6)); d = Number(s.slice(6, 8));
-      } else if (s.length === 4) {
-        y = baseYear; m = Number(s.slice(0, 2)); d = Number(s.slice(2, 4));
-      } else if (s.length === 3) {
-        y = baseYear; m = Number(s.slice(0, 1)); d = Number(s.slice(1, 3));
-      } else {
-        return '';
-      }
-    }
-
-    if (y < 100) y += 2000;
-    if (y < 1900 || y > 2999 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return '';
-    return y + '-' + pad2(m) + '-' + pad2(d);
-  }
-
-  function parseDtpTime(text) {
-    var s = toHalfWidth(text).trim().replace(/[：]/g, ':').replace(/[时点]/g, ':').replace(/分/g, '');
-    if (!s) return '';
-    var h, minute;
-    if (s.indexOf(':') >= 0) {
-      var parts = s.split(':').filter(Boolean);
-      if (parts.length < 1 || parts.length > 2 || !/^\d+$/.test(parts[0]) || (parts[1] && !/^\d+$/.test(parts[1]))) return '';
-      h = Number(parts[0]);
-      minute = parts.length === 2 ? Number(parts[1]) : 0;
-    } else {
-      if (!/^\d+$/.test(s)) return '';
-      if (s.length <= 2) { h = Number(s); minute = 0; }
-      else if (s.length === 3) { h = Number(s.slice(0, 1)); minute = Number(s.slice(1, 3)); }
-      else if (s.length === 4) { h = Number(s.slice(0, 2)); minute = Number(s.slice(2, 4)); }
-      else return '';
-    }
-    if (h < 0 || h > 23 || minute < 0 || minute > 59) return '';
-    return pad2(h) + ':' + pad2(minute);
-  }
-
-  function applyDtpDraft(value) {
-    var d = sheetState.dtp;
-    if (!value) return false;
-    if (d.mode === 'date') {
-      var parts = value.split('-');
-      d.ym = parts[0] + '-' + parts[1];
-      d.day = Number(parts[2]);
-    } else {
-      var time = value.split(':');
-      d.hour = time[0];
-      d.minute = time[1];
-    }
-    return true;
-  }
-
-  function dtpInputValue() {
-    var s = sheetState.dtp;
-    if (s.mode === 'time') return s.hour + ':' + s.minute;
-    var cal = dtpCal();
-    return cal.year + '-' + String(cal.month).padStart(2, '0') + '-' + String(s.day).padStart(2, '0');
-  }
-
-  function dtpDateHTML() {
-    var s = sheetState.dtp;
-    var cal = dtpCal();
-    var today = currentDate();
-    var cells = '';
-    for (var i = 0; i < 42; i++) {
-      var dt = new Date(cal.year, cal.month - 1, 1 - cal.lead + i);
-      var ym = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1);
-      var day = dt.getDate();
-      var cls = 'dtp-cell' + (ym === s.ym ? '' : ' is-out') +
-        (ym === s.ym && day === s.day ? ' is-selected' : '') +
-        (ym === today.ym && day === today.day ? ' is-today' : '');
-      cells += '<div class="' + cls + '" data-hover-class="dtp-press-flat" data-dtp-day="' + day + '"' +
-        (ym === s.ym ? '' : ' data-dtp-ym="' + ym + '"') + '><div class="dtp-cell-inner">' + day + '</div></div>';
-    }
-    return '<div class="dtp-month"><div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-prev><i class="glyph glyph-switch-left"></i></div>' +
-      '<div class="dtp-month-label">' + cal.year + '年' + cal.month + '月</div>' +
-      '<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-next><i class="glyph glyph-switch-right"></i></div></div>' +
-      '<div class="dtp-week">' + ['日', '一', '二', '三', '四', '五', '六'].map(function (w) { return '<div class="dtp-week-cell">' + w + '</div>'; }).join('') + '</div>' +
-      '<div class="dtp-grid">' + cells + '</div>';
-  }
-
-  function dtpWheelColumn(key) {
-    var model = dtpWheelModels()[key];
-    var items = model.items.map(function (v, index) {
-      return '<div class="dtp-wheel-item" data-wheel-index="' + index + '">' + v + '</div>';
-    }).join('');
-    return '<div class="dtp-wheel" data-wheel="' + key + '">' +
-      '<div class="dtp-wheel-pad"></div>' + items + '<div class="dtp-wheel-pad"></div></div>';
-  }
-
-  function dtpTimeHTML() {
-    return '<div class="dtp-wheels">' +
-      '<div class="dtp-band" style="height:' + DTP_ROW_PX + 'px"></div>' +
-      '<div class="sc-wheel-cols">' +
-        dtpWheelColumn('hour') +
-        dtpWheelColumn('minute') +
-      '</div>' +
-      '<div class="dtp-fade dtp-fade-top"></div><div class="dtp-fade dtp-fade-bottom"></div>' +
-      '<div class="dtp-unit dtp-unit-a">时</div><div class="dtp-unit dtp-unit-b">分</div>' +
-    '</div>' +
-    '<div class="dtp-quicks"><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="15">+15 分</div>' +
-      '<div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="30">+30 分</div></div>';
-  }
-
-  function dtpBodyHTML() {
-    return sheetState.dtp.mode === 'date' ? dtpDateHTML() : dtpTimeHTML();
   }
 
   function dtpSheetHTML() {
@@ -1009,9 +829,9 @@
     var cls = 'dtp-mask is-hidden';
     return '<div class="' + cls + '" data-rtgo-sheet="dtp"><div class="dtp-panel">' +
       '<div class="dtp-head"><div class="dtp-title" data-dtp-title>' + (s.mode === 'date' ? '出发日期' : '出发时间') + '</div></div>' +
-      '<div class="dtp-input-row"><div class="dtp-input-wrap"><input class="dtp-input" data-dtp-input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="' + (s.mode === 'date' ? '输入出发日期' : '输入出发时间') + '" value="' + dtpInputValue() + '"></div>' +
+      '<div class="dtp-input-row"><div class="dtp-input-wrap"><input class="dtp-input" data-dtp-input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="' + (s.mode === 'date' ? '输入出发日期' : '输入出发时间') + '" value="' + (s.mode === 'date' ? RTGo.dtp.dateValue(s) : RTGo.dtp.timeValue(s)) + '"></div>' +
       '<div class="dtp-quick" data-hover-class="dtp-press-scale" data-dtp-quick>' + (s.mode === 'date' ? '今天' : '现在') + '</div></div>' +
-      '<div data-dtp-body>' + dtpBodyHTML() + '</div>' +
+      '<div data-dtp-body>' + RTGo.dtp.bodyHTML(s.mode, s, { today: currentDate() }) + '</div>' +
       '<div class="dtp-actions"><div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="dtp">取消</div>' +
       '<div class="dtp-btn is-confirm" data-hover-class="dtp-press-scale" data-dtp-confirm>确定</div></div>' +
       '</div></div>';
@@ -1097,13 +917,16 @@
 
   function setDtpInput(force) {
     var input = document.querySelector('[data-dtp-input]');
-    if (input && (force || document.activeElement !== input)) input.value = dtpInputValue();
+    var d = sheetState.dtp;
+    if (input && (force || document.activeElement !== input)) {
+      input.value = d.mode === 'time' ? RTGo.dtp.timeValue(d) : RTGo.dtp.dateValue(d);
+    }
   }
 
   function previewDtpInput(raw) {
     var d = sheetState.dtp;
-    var parsed = d.mode === 'date' ? parseDtpDate(raw) : parseDtpTime(raw);
-    if (!parsed || !applyDtpDraft(parsed)) return;
+    var parsed = d.mode === 'date' ? RTGo.dtp.parseDate(raw, RTGo.dtp.calendar(d.ym).year) : RTGo.dtp.parseTime(raw);
+    if (!parsed || !RTGo.dtp.applyDraft(d, parsed)) return;
     if (d.mode === 'date') paintDtpBody();
     else alignDtpWheels(false);
   }
@@ -1112,88 +935,34 @@
     var input = document.querySelector('[data-dtp-input]');
     if (!input) return;
     var d = sheetState.dtp;
-    var parsed = d.mode === 'date' ? parseDtpDate(input.value) : parseDtpTime(input.value);
+    var parsed = d.mode === 'date' ? RTGo.dtp.parseDate(input.value, RTGo.dtp.calendar(d.ym).year) : RTGo.dtp.parseTime(input.value);
     if (parsed) {
-      applyDtpDraft(parsed);
+      RTGo.dtp.applyDraft(d, parsed);
       if (d.mode === 'date') paintDtpBody();
       else alignDtpWheels(false);
     }
-    input.value = dtpInputValue();
+    setDtpInput(true);
   }
 
   function alignDtpWheels(smooth) {
     var mask = sheetMask('dtp');
     var s = sheetState.dtp;
     if (!mask || !s || s.mode !== 'time' || !RTGo.sheet.isOpen('dtp')) return;
-    var models = dtpWheelModels();
-    ['hour', 'minute'].forEach(function (key) {
-      var el = mask.querySelector('[data-wheel="' + key + '"]');
-      var model = models[key];
-      var baseIdx = model.base.indexOf(s[key]);
-      if (!el || baseIdx < 0) return;
-      var idx = model.offset + baseIdx;
-      el.scrollTo({ top: idx * DTP_ROW_PX, behavior: smooth ? 'smooth' : 'auto' });
-    });
+    RTGo.dtp.alignWheels(mask, s, smooth);
   }
 
   function wireDtpWheels() {
     var mask = sheetMask('dtp');
     if (!mask) return;
-    var models = dtpWheelModels();
-    mask.querySelectorAll('[data-wheel]').forEach(function (el) {
-      var key = el.dataset.wheel;
-      var model = models[key];
-      var nearestIndex = function () {
-        return Math.max(0, Math.min(model.items.length - 1, Math.round(el.scrollTop / DTP_ROW_PX)));
-      };
-      var syncFromScroll = function () {
-        var idx = nearestIndex();
-        var baseIdx = ((idx % model.len) + model.len) % model.len;
-        sheetState.dtp[key] = model.base[baseIdx];
-        setDtpInput();
-      };
-      var settleTimer = null;
-      var pressIndex = null;
-      var pressX = 0;
-      var pressY = 0;
-      el.addEventListener('scroll', function () {
-        syncFromScroll();
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () {
-          var idx = nearestIndex();
-          el.scrollTo({ top: idx * DTP_ROW_PX, behavior: 'smooth' });
-        }, 90);
-      }, { passive: true });
-      el.addEventListener('pointerdown', function (e) {
-        pressIndex = nearestIndex();
-        pressX = e.clientX;
-        pressY = e.clientY;
-      }, { passive: true });
-      el.addEventListener('click', function (e) {
-        var item = e.target.closest('[data-wheel-index]');
-        if (!item) return;
-        var idx = Number(item.dataset.wheelIndex);
-        if (!Number.isInteger(idx)) return;
-        var moved = Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10;
-        var isCenterPress = pressIndex === idx && !moved;
-        pressIndex = null;
-        el.scrollTo({ top: idx * DTP_ROW_PX, behavior: 'smooth' });
-        if (isCenterPress) {
-          var input = document.querySelector('[data-dtp-input]');
-          if (input) {
-            input.focus();
-            input.select();
-          }
-        }
-      });
+    RTGo.dtp.wireWheels(mask, sheetState.dtp, {
+      onChange: function () { setDtpInput(); }
     });
-    requestAnimationFrame(function () { alignDtpWheels(false); });
   }
 
   function paintDtpBody() {
     var body = document.querySelector('[data-dtp-body]');
     if (!body) return;
-    body.innerHTML = dtpBodyHTML();
+    body.innerHTML = RTGo.dtp.bodyHTML(sheetState.dtp.mode, sheetState.dtp, { today: currentDate() });
     RTGo.press.refresh(body);
     if (sheetState.dtp.mode === 'time') wireDtpWheels();
   }
@@ -1260,7 +1029,7 @@
   function commitDtp() {
     var dtp = sheetState.dtp;
     if (dtp.mode === 'date') {
-      var cal = dtpCal();
+      var cal = RTGo.dtp.calendar(dtp.ym);
       var today = currentDate();
       formState.dateYm = dtp.ym;
       formState.dateDay = dtp.day;
@@ -1885,8 +1654,7 @@
     }
     if (e.target.matches && e.target.matches('[data-dtp-input]')) {
       var d = sheetState.dtp;
-      var maxLength = d.mode === 'date' ? 8 : 4;
-      var raw = toHalfWidth(e.target.value).replace(/\D/g, '').slice(0, maxLength);
+      var raw = RTGo.dtp.sanitizeInput(d.mode, e.target.value);
       if (raw !== e.target.value) e.target.value = raw;
       previewDtpInput(raw);
     }
@@ -2063,8 +1831,8 @@
     var dtpNext = e.target.closest('[data-dtp-next]');
     if (dtpPrev || dtpNext) {
       var d0 = sheetState.dtp;
-      d0.ym = shiftDtpYm(d0.ym, dtpPrev ? -1 : 1);
-      d0.day = Math.min(d0.day, dtpCal().days);
+      d0.ym = RTGo.dtp.shiftYm(d0.ym, dtpPrev ? -1 : 1);
+      d0.day = Math.min(d0.day, RTGo.dtp.calendar(d0.ym).days);
       paintDtpBody();
       setDtpInput(true);
       return;

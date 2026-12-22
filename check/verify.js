@@ -1400,7 +1400,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     sheet: ['init', 'open', 'close', 'closeAllNow', 'isOpen', 'sync'],
     menu: ['init', 'open', 'close', 'closeNow', 'anchor'],
     relay: ['init', 'bind'],
-    scrollMemory: ['init', 'save', 'restore', 'setKey']
+    scrollMemory: ['init', 'save', 'restore', 'setKey'],
+    dtp: ['toHalfWidth', 'sanitizeInput', 'parseDate', 'parseTime', 'calendar', 'shiftYm',
+      'buildWheel', 'wheels', 'dateValue', 'timeValue', 'applyDraft', 'bodyHTML', 'alignWheels', 'wireWheels']
   };
   const sandbox = { document: {} };
   sandbox.window = sandbox;
@@ -1420,8 +1422,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     });
     if (typeof RTGo.readTokenMs !== 'function') apiMissing.push('readTokenMs');
   }
-  row('运行时·API', '五个模块 + readTokenMs 挂在 window.RTGo，方法齐全',
-    'press/sheet/menu/relay/scrollMemory + readTokenMs',
+  row('运行时·API', '六个模块 + readTokenMs 挂在 window.RTGo，方法齐全',
+    'press/sheet/menu/relay/scrollMemory/dtp + readTokenMs',
     apiMissing.length ? apiMissing.join(', ') : '齐全',
     !rtText || apiMissing.length ? '不通过' : '通过', '真源：rtgo.js');
 
@@ -1465,16 +1467,91 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     idxText.indexOf('../rtgo.js') < idxText.indexOf('src="data.js"') &&
     idxText.indexOf('src="data.js"') < idxText.indexOf('src="app.js"');
   const paintInit = /function paintSheets\(\)[\s\S]*?RTGo\.sheet\.init\(\{\s*root:\s*box\s*\}\)/.test(appText);
-  const dtpKept = /function alignDtpWheels\(/.test(appText) && /function wireDtpWheels\(/.test(appText) &&
-    !/alignDtpWheels|wireDtpWheels/.test(rtText);
-  const wireOk = scriptOk && localRedef.length === 0 && missingCalls.length === 0 && paintInit && dtpKept;
-  row('运行时·接线', 'showcase 先引 rtgo.js；13 个旧函数无本地定义；RTGo 调用齐全；paintSheets 后重建 sheet；DTP 滚轮未迁',
-    '脚本顺序✓ · 旧函数 0 · 调用齐 · init✓ · 滚轮留 app.js',
+  const dtpLocal = ['parseDtpDate', 'parseDtpTime', 'dtpWheelModels', 'dtpCal', 'dtpDateHTML', 'dtpTimeHTML']
+    .filter(n => new RegExp('function\\s+' + n + '\\s*\\(').test(appText));
+  const dtpWrapBad = ['alignDtpWheels', 'wireDtpWheels'].filter(n => {
+    const m = appText.match(new RegExp('function\\s+' + n + '\\s*\\([^)]*\\)\\s*\\{[\\s\\S]*?\\n  \\}'));
+    return !m || !/RTGo\.dtp\./.test(m[0]);
+  });
+  const dtpCalls = ['RTGo.dtp.bodyHTML', 'RTGo.dtp.wireWheels', 'RTGo.dtp.alignWheels',
+    'RTGo.dtp.parseDate', 'RTGo.dtp.parseTime', 'RTGo.dtp.calendar', 'RTGo.dtp.shiftYm'];
+  const dtpMissing = dtpCalls.filter(c => !appText.includes(c));
+  const dtpShared = dtpLocal.length === 0 && dtpWrapBad.length === 0 && dtpMissing.length === 0;
+  const wireOk = scriptOk && localRedef.length === 0 && missingCalls.length === 0 && paintInit && dtpShared;
+  row('运行时·接线', 'showcase 先引 rtgo.js；13 个旧函数无本地定义；RTGo 调用齐全；paintSheets 后重建 sheet；DTP 由 RTGo.dtp 承接',
+    '脚本顺序✓ · 旧函数 0 · 调用齐 · init✓ · DTP 走 RTGo.dtp',
     (scriptOk ? '顺序✓' : '顺序✗') +
     ' 旧函数=' + (localRedef.length ? localRedef.join(',') : '0') +
     ' 缺调用=' + (missingCalls.length ? missingCalls.join(',') : '0') +
-    ' init=' + (paintInit ? '✓' : '✗') + ' 滚轮=' + (dtpKept ? '留app.js' : '✗'),
+    ' init=' + (paintInit ? '✓' : '✗') +
+    ' DTP=' + (dtpShared ? 'RTGo.dtp' : '残留:' + dtpLocal.concat(dtpWrapBad, dtpMissing).join(',')),
     wireOk ? '通过' : '不通过');
+
+  const dtpBad = [];
+  const DTP = RTGo && RTGo.dtp;
+  if (!DTP) dtpBad.push('缺 RTGo.dtp');
+  else {
+    const eq = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) dtpBad.push(name + '=' + JSON.stringify(got)); };
+    eq('rowPx', DTP.rowPx, 38);
+    eq('loopMinSteps', DTP.loopMinSteps, 180);
+    eq('settleMs', DTP.settleMs, 90);
+    eq('hours', DTP.hours.length, 24);
+    eq('minutes', DTP.minutes.length, 60);
+    const wh = DTP.buildWheel(DTP.hours, 180);
+    const wm = DTP.buildWheel(DTP.minutes, 180);
+    eq('hourWheel', [wh.repeat, wh.offset, wh.items.length], [17, 192, 408]);
+    eq('minuteWheel', [wm.repeat, wm.offset, wm.items.length], [7, 180, 420]);
+    eq('cal2026-12', DTP.calendar('2026-12'), { year: 2026, month: 12, lead: 2, days: 31 });
+    eq('cal2026-11', DTP.calendar('2026-11'), { year: 2026, month: 11, lead: 0, days: 30 });
+    eq('cal2027-01', DTP.calendar('2027-01'), { year: 2027, month: 1, lead: 5, days: 31 });
+    eq('shift+1', DTP.shiftYm('2026-12', 1), '2027-01');
+    eq('shift-1', DTP.shiftYm('2026-01', -1), '2025-12');
+    eq('date-', DTP.parseDate('2026-12-25', 2026), '2026-12-25');
+    eq('date8', DTP.parseDate('20261225', 2026), '2026-12-25');
+    eq('date4', DTP.parseDate('1225', 2026), '2026-12-25');
+    eq('date中文', DTP.parseDate('12月25日', 2026), '2026-12-25');
+    eq('date全角', DTP.parseDate('１２／２５', 2026), '2026-12-25');
+    eq('date非法', DTP.parseDate('2026-13-40', 2026), '');
+    eq('time冒号', DTP.parseTime('9:30'), '09:30');
+    eq('time3', DTP.parseTime('930'), '09:30');
+    eq('time4', DTP.parseTime('0930'), '09:30');
+    eq('time时分', DTP.parseTime('9时30分'), '09:30');
+    eq('time点', DTP.parseTime('9点30'), '09:30');
+    eq('time非法1', DTP.parseTime('25:00'), '');
+    eq('time非法2', DTP.parseTime('12:75'), '');
+    eq('sanitizeDate', DTP.sanitizeInput('date', '２０２６－１２－２５abc'), '20261225');
+    eq('sanitizeTime', DTP.sanitizeInput('time', '9:30x'), '930');
+    const dh = DTP.bodyHTML('date', { mode: 'date', ym: '2026-12', day: 20, hour: '19', minute: '15' }, { today: { ym: '2026-12', day: 22 } });
+    eq('dateCells', (dh.match(/class="dtp-cell[ "]/g) || []).length, 42);
+    if (!dh.includes('is-selected')) dtpBad.push('date缺is-selected');
+    if (!/class="dtp-cell is-today"[^>]*data-dtp-day="22"/.test(dh)) dtpBad.push('date缺is-today');
+    if (!dh.includes('is-out') || !dh.includes('data-dtp-ym="')) dtpBad.push('date缺跨月格');
+    const th = DTP.bodyHTML('time', { mode: 'time', ym: '2026-12', day: 20, hour: '19', minute: '15' });
+    if (!th.includes('data-wheel="hour"') || !th.includes('data-wheel="minute"')) dtpBad.push('time缺滚轮列');
+    const parts = th.split('data-wheel="minute"');
+    eq('timeHourItems', (parts[0].match(/class="dtp-wheel-item"/g) || []).length, 408);
+    eq('timeMinuteItems', (parts[1].match(/class="dtp-wheel-item"/g) || []).length, 420);
+    if (!th.includes('data-dtp-add="15"') || !th.includes('data-dtp-add="30"')) dtpBad.push('time缺加时钮');
+  }
+  row('运行时·DTP 规格', 'RTGo.dtp 常量、值表、滚轮模型、月历、解析、输入归一与标记输出齐全',
+    '38/180/90 · 24/60 · 408/420 · 42 格 · 解析与标记',
+    dtpBad.length ? dtpBad.slice(0, 4).join(' ; ') : '常量/模型/月历/解析/标记全对',
+    !rtText || dtpBad.length ? '不通过' : '通过', '沙箱执行 rtgo.js 后调用');
+
+  const tplDemoPath = path.join(HERE, '..', 'templates', 'tpl-demo.js');
+  const tplDemoText = fs.existsSync(tplDemoPath) ? fs.readFileSync(tplDemoPath, 'utf8') : '';
+  const shareBad = [];
+  if (!/var dtp = \(function/.test(rtText)) shareBad.push('rtgo.js缺dtp模块');
+  ['bodyHTML', 'wireWheels', 'alignWheels', 'parseDate', 'parseTime', 'calendar', 'shiftYm', 'sanitizeInput', 'buildWheel', 'applyDraft', 'dateValue', 'timeValue']
+    .forEach(n => { if (!new RegExp('function\\s+' + n + '\\s*\\(').test(rtText)) shareBad.push('rtgo.js缺' + n); });
+  ['parseDtpDate', 'parseDtpTime', 'dtpWheelModels', 'dtpCal', 'dtpDateHTML', 'dtpTimeHTML']
+    .forEach(n => { if (new RegExp('function\\s+' + n + '\\s*\\(').test(appText)) shareBad.push('app.js仍有' + n); });
+  ['parseDate', 'parseTime']
+    .forEach(n => { if (new RegExp('function\\s+' + n + '\\s*\\(').test(tplDemoText)) shareBad.push('tpl-demo.js仍有' + n); });
+  row('运行时·DTP 共享', 'RTGo.dtp 是唯一实现：rtgo.js 含模块与解析/月历/吸附/标记函数，showcase 与模板脚本不留本地解析副本',
+    'rtgo.js 含 dtp 全函数 · app.js / tpl-demo.js 0 本地副本',
+    shareBad.length ? shareBad.join(' ; ') : 'rtgo.js 单源 · app.js 0 副本 · tpl-demo.js 0 副本',
+    !rtText || shareBad.length ? '不通过' : '通过');
 })();
 
 /* ========== 4d2) 整页模板：五页在位 / 体积 / 零样板依赖 / 槽位 / 类已定义 ========== */

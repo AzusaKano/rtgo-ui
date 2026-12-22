@@ -1,6 +1,6 @@
 /* RTGo_slate 行为运行时
-   五个模块：按压反馈 press、底部弹层 sheet、菜单 menu、标题接力 relay、滚动记忆 scrollMemory，
-   外加计时令牌读取 readTokenMs。零依赖，直接 <script src> 引入后用 window.RTGo 调用。 */
+   六个模块：按压反馈 press、底部弹层 sheet、菜单 menu、标题接力 relay、滚动记忆 scrollMemory、
+   日期时间选择器 dtp，外加计时令牌读取 readTokenMs。零依赖，直接 <script src> 引入后用 window.RTGo 调用。 */
 (function (global) {
   'use strict';
 
@@ -489,12 +489,331 @@
     return { init: init, save: save, restore: restore, setKey: setKey };
   })();
 
+  /* ── 日期时间选择器：月历与滚轮标记生成、输入解析、滚动回写与吸附 ──────
+     纯函数产出标记字符串；对传入的草稿对象与弹层壳元素操作，不持有宿主状态，加载期不读取文档。 */
+  var dtp = (function () {
+    var ROW_PX = 38;
+    var LOOP_MIN_STEPS = 180;
+    var SETTLE_MS = 90;
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    var DEFAULT_HOURS = [];
+    for (var hi = 0; hi < 24; hi++) DEFAULT_HOURS.push(pad2(hi));
+    var DEFAULT_MINUTES = [];
+    for (var mi = 0; mi < 60; mi++) DEFAULT_MINUTES.push(pad2(mi));
+
+    var wheelCache = null;
+    var wheelKey = '';
+
+    /* 全角数字、全角斜杠与各类横线折成半角 */
+    function toHalfWidth(text) {
+      return String(text == null ? '' : text)
+        .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+        .replace(/[\uFF0F]/g, '/')
+        .replace(/[\uFF0D\uFF0E\u2010-\u2015\u2212]/g, '-');
+    }
+
+    /* 半角化后只留数字：日期 8 位、时间 4 位 */
+    function sanitizeInput(mode, text) {
+      var maxLength = mode === 'date' ? 8 : 4;
+      return toHalfWidth(text).replace(/\D/g, '').slice(0, maxLength);
+    }
+
+    /* 日期解析：支持分隔写法、8 位连写、两位或三位短写法；只写月日时年份取 baseYear */
+    function parseDate(text, baseYear) {
+      var s = toHalfWidth(text).trim()
+        .replace(/[年月]/g, '-')
+        .replace(/[日号]/g, '')
+        .replace(/[／/.]/g, '-');
+      if (!s) return '';
+      var base = Number(baseYear);
+      if (!(base > 0)) base = new Date().getFullYear();
+      var y, m, d;
+      if (s.indexOf('-') >= 0) {
+        var parts = s.split('-').filter(Boolean);
+        if (parts.length === 3) {
+          y = Number(parts[0]); m = Number(parts[1]); d = Number(parts[2]);
+        } else if (parts.length === 2) {
+          y = base; m = Number(parts[0]); d = Number(parts[1]);
+        } else {
+          return '';
+        }
+        if (!parts.every(function (p) { return /^\d+$/.test(p); })) return '';
+      } else {
+        if (!/^\d+$/.test(s)) return '';
+        if (s.length === 8) {
+          y = Number(s.slice(0, 4)); m = Number(s.slice(4, 6)); d = Number(s.slice(6, 8));
+        } else if (s.length === 4) {
+          y = base; m = Number(s.slice(0, 2)); d = Number(s.slice(2, 4));
+        } else if (s.length === 3) {
+          y = base; m = Number(s.slice(0, 1)); d = Number(s.slice(1, 3));
+        } else {
+          return '';
+        }
+      }
+      if (y < 100) y += 2000;
+      if (y < 1900 || y > 2999 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return '';
+      return y + '-' + pad2(m) + '-' + pad2(d);
+    }
+
+    /* 时间解析：支持冒号、时分汉字写法与 1~4 位数字连写 */
+    function parseTime(text) {
+      var s = toHalfWidth(text).trim().replace(/[：]/g, ':').replace(/[时点]/g, ':').replace(/分/g, '');
+      if (!s) return '';
+      var h, minute;
+      if (s.indexOf(':') >= 0) {
+        var parts = s.split(':').filter(Boolean);
+        if (parts.length < 1 || parts.length > 2 || !/^\d+$/.test(parts[0]) || (parts[1] && !/^\d+$/.test(parts[1]))) return '';
+        h = Number(parts[0]);
+        minute = parts.length === 2 ? Number(parts[1]) : 0;
+      } else {
+        if (!/^\d+$/.test(s)) return '';
+        if (s.length <= 2) { h = Number(s); minute = 0; }
+        else if (s.length === 3) { h = Number(s.slice(0, 1)); minute = Number(s.slice(1, 3)); }
+        else if (s.length === 4) { h = Number(s.slice(0, 2)); minute = Number(s.slice(2, 4)); }
+        else return '';
+      }
+      if (h < 0 || h > 23 || minute < 0 || minute > 59) return '';
+      return pad2(h) + ':' + pad2(minute);
+    }
+
+    /* 月历参数：'YYYY-MM' → 年份、月份、首日周几、当月天数 */
+    function calendar(ym) {
+      var parts = String(ym == null ? '' : ym).split('-').map(Number);
+      return {
+        year: parts[0],
+        month: parts[1],
+        lead: new Date(parts[0], parts[1] - 1, 1).getDay(),
+        days: new Date(parts[0], parts[1], 0).getDate()
+      };
+    }
+
+    function shiftYm(ym, delta) {
+      var parts = String(ym == null ? '' : ym).split('-').map(Number);
+      var date = new Date(parts[0], parts[1] - 1 + delta, 1);
+      return date.getFullYear() + '-' + pad2(date.getMonth() + 1);
+    }
+
+    /* 滚轮值表复制奇数份，每侧份数保证至少 minSteps 步 */
+    function buildWheel(base, minSteps) {
+      var len = base.length;
+      var steps = minSteps == null ? LOOP_MIN_STEPS : minSteps;
+      var copiesPerSide = Math.max(1, Math.ceil(steps / len));
+      var repeat = copiesPerSide * 2 + 1;
+      var offset = copiesPerSide * len;
+      var items = [];
+      for (var r = 0; r < repeat; r++) {
+        for (var i = 0; i < len; i++) items.push(base[i]);
+      }
+      return { base: base, len: len, repeat: repeat, offset: offset, items: items };
+    }
+
+    function wheels(opts) {
+      opts = opts || {};
+      var hours = opts.hours || DEFAULT_HOURS;
+      var minutes = opts.minutes || DEFAULT_MINUTES;
+      var steps = opts.loopMinSteps == null ? LOOP_MIN_STEPS : opts.loopMinSteps;
+      var key = hours.join('') + '/' + minutes.join('') + '/' + steps;
+      if (!wheelCache || wheelKey !== key) {
+        wheelKey = key;
+        wheelCache = {
+          hour: buildWheel(hours, steps),
+          minute: buildWheel(minutes, steps)
+        };
+      }
+      return wheelCache;
+    }
+
+    function dateValue(draft) {
+      var cal = calendar(draft.ym);
+      return cal.year + '-' + pad2(cal.month) + '-' + pad2(draft.day);
+    }
+
+    function timeValue(draft) {
+      return draft.hour + ':' + draft.minute;
+    }
+
+    /* 把解析结果写回草稿：日期写 ym/day，时间写 hour/minute */
+    function applyDraft(draft, value) {
+      if (!value) return false;
+      if (draft.mode === 'date') {
+        var parts = value.split('-');
+        draft.ym = parts[0] + '-' + parts[1];
+        draft.day = Number(parts[2]);
+      } else {
+        var time = value.split(':');
+        draft.hour = time[0];
+        draft.minute = time[1];
+      }
+      return true;
+    }
+
+    function systemToday() {
+      var d = new Date();
+      return { ym: d.getFullYear() + '-' + pad2(d.getMonth() + 1), day: d.getDate() };
+    }
+
+    function dateHTML(draft, opts) {
+      var cal = calendar(draft.ym);
+      var today = opts.today || systemToday();
+      var cells = '';
+      for (var i = 0; i < 42; i++) {
+        var dt = new Date(cal.year, cal.month - 1, 1 - cal.lead + i);
+        var ym = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1);
+        var day = dt.getDate();
+        var cls = 'dtp-cell' + (ym === draft.ym ? '' : ' is-out') +
+          (ym === draft.ym && day === draft.day ? ' is-selected' : '') +
+          (ym === today.ym && day === today.day ? ' is-today' : '');
+        cells += '<div class="' + cls + '" data-hover-class="dtp-press-flat" data-dtp-day="' + day + '"' +
+          (ym === draft.ym ? '' : ' data-dtp-ym="' + ym + '"') + '><div class="dtp-cell-inner">' + day + '</div></div>';
+      }
+      return '<div class="dtp-month"><div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-prev><i class="glyph glyph-switch-left"></i></div>' +
+        '<div class="dtp-month-label">' + cal.year + '年' + cal.month + '月</div>' +
+        '<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-next><i class="glyph glyph-switch-right"></i></div></div>' +
+        '<div class="dtp-week">' + ['日', '一', '二', '三', '四', '五', '六'].map(function (w) { return '<div class="dtp-week-cell">' + w + '</div>'; }).join('') + '</div>' +
+        '<div class="dtp-grid">' + cells + '</div>';
+    }
+
+    function wheelColumnHTML(model, key) {
+      var items = model.items.map(function (v, index) {
+        return '<div class="dtp-wheel-item" data-wheel-index="' + index + '">' + v + '</div>';
+      }).join('');
+      return '<div class="dtp-wheel" data-wheel="' + key + '">' +
+        '<div class="dtp-wheel-pad"></div>' + items + '<div class="dtp-wheel-pad"></div></div>';
+    }
+
+    function timeHTML(opts) {
+      var rowPx = opts.rowPx == null ? ROW_PX : opts.rowPx;
+      var models = wheels(opts);
+      return '<div class="dtp-wheels">' +
+        '<div class="dtp-band" style="height:' + rowPx + 'px"></div>' +
+        '<div class="sc-wheel-cols">' +
+          wheelColumnHTML(models.hour, 'hour') +
+          wheelColumnHTML(models.minute, 'minute') +
+        '</div>' +
+        '<div class="dtp-fade dtp-fade-top"></div><div class="dtp-fade dtp-fade-bottom"></div>' +
+        '<div class="dtp-unit dtp-unit-a">时</div><div class="dtp-unit dtp-unit-b">分</div>' +
+      '</div>' +
+      '<div class="dtp-quicks"><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="15">+15 分</div>' +
+        '<div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="30">+30 分</div></div>';
+    }
+
+    /* 面板主体标记：mode 取 'date' 出月历、'time' 出两列滚轮与快捷钮 */
+    function bodyHTML(mode, draft, opts) {
+      opts = opts || {};
+      return mode === 'date' ? dateHTML(draft, opts) : timeHTML(opts);
+    }
+
+    /* 把两列滚轮滚到草稿时间所在的居中行；不依赖弹层状态机 */
+    function alignWheels(mask, draft, smooth, opts) {
+      if (!mask || !draft || draft.mode !== 'time') return;
+      opts = opts || {};
+      var rowPx = opts.rowPx == null ? ROW_PX : opts.rowPx;
+      var models = wheels(opts);
+      ['hour', 'minute'].forEach(function (key) {
+        var el = mask.querySelector('[data-wheel="' + key + '"]');
+        var model = models[key];
+        if (!el || !model) return;
+        var baseIdx = model.base.indexOf(draft[key]);
+        if (baseIdx < 0) return;
+        var idx = model.offset + baseIdx;
+        el.scrollTo({ top: idx * rowPx, behavior: smooth ? 'smooth' : 'auto' });
+      });
+    }
+
+    /* 为面板内滚轮列绑定滚动回写与吸附、按下与点击判定；结束时按草稿对齐一次 */
+    function wireWheels(mask, draft, hooks, opts) {
+      if (!mask || !draft) return;
+      opts = opts || {};
+      var rowPx = opts.rowPx == null ? ROW_PX : opts.rowPx;
+      var settleMs = opts.settleMs == null ? SETTLE_MS : opts.settleMs;
+      var inputSel = opts.input || '[data-dtp-input]';
+      var change = hooks && hooks.onChange;
+      var models = wheels(opts);
+      var list = mask.querySelectorAll('[data-wheel]');
+      for (var i = 0; i < list.length; i++) {
+        (function (el) {
+          var key = el.getAttribute('data-wheel');
+          var model = models[key];
+          if (!model) return;
+          function nearestIndex() {
+            return Math.max(0, Math.min(model.items.length - 1, Math.round(el.scrollTop / rowPx)));
+          }
+          var settleTimer = null;
+          var pressIndex = null;
+          var pressX = 0;
+          var pressY = 0;
+          el.addEventListener('scroll', function () {
+            var idx = nearestIndex();
+            var baseIdx = ((idx % model.len) + model.len) % model.len;
+            draft[key] = model.base[baseIdx];
+            if (typeof change === 'function') change(key, draft);
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(function () {
+              var settleIdx = nearestIndex();
+              el.scrollTo({ top: settleIdx * rowPx, behavior: 'smooth' });
+            }, settleMs);
+          }, { passive: true });
+          el.addEventListener('pointerdown', function (e) {
+            pressIndex = nearestIndex();
+            pressX = e.clientX;
+            pressY = e.clientY;
+          }, { passive: true });
+          el.addEventListener('click', function (e) {
+            var item = e.target.closest('[data-wheel-index]');
+            if (!item) return;
+            var idx = Number(item.getAttribute('data-wheel-index'));
+            if (!Number.isInteger(idx)) return;
+            var moved = Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10;
+            var isCenterPress = pressIndex === idx && !moved;
+            pressIndex = null;
+            el.scrollTo({ top: idx * rowPx, behavior: 'smooth' });
+            if (isCenterPress) {
+              var input = mask.querySelector(inputSel);
+              if (input) {
+                input.focus();
+                input.select();
+              }
+            }
+          });
+        })(list[i]);
+      }
+      requestAnimationFrame(function () { alignWheels(mask, draft, false, opts); });
+    }
+
+    return {
+      rowPx: ROW_PX,
+      loopMinSteps: LOOP_MIN_STEPS,
+      settleMs: SETTLE_MS,
+      hours: DEFAULT_HOURS,
+      minutes: DEFAULT_MINUTES,
+      toHalfWidth: toHalfWidth,
+      sanitizeInput: sanitizeInput,
+      parseDate: parseDate,
+      parseTime: parseTime,
+      calendar: calendar,
+      shiftYm: shiftYm,
+      buildWheel: buildWheel,
+      wheels: wheels,
+      dateValue: dateValue,
+      timeValue: timeValue,
+      applyDraft: applyDraft,
+      bodyHTML: bodyHTML,
+      alignWheels: alignWheels,
+      wireWheels: wireWheels
+    };
+  })();
+
   global.RTGo = {
     press: press,
     sheet: sheet,
     menu: menu,
     relay: relay,
     scrollMemory: scrollMemory,
+    dtp: dtp,
     readTokenMs: readTokenMs
   };
 })(typeof window !== 'undefined' ? window : this);

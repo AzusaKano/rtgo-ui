@@ -77,7 +77,7 @@ body.theme-dark  { --brand: #7aa2ff; }   /* 深色下品牌色提亮，保证对
 | `rtgo-components.css` | 组件层，只消费 `var(--*)` |
 | `rtgo-slate.css` | 底座 + 令牌 + 组件三源拼合，默认入口；只想引一个文件时用它 |
 | `rtgo.min.css` | `rtgo-slate.css` 的保守压缩产物，生成物勿手改；生产可按需换用 |
-| `rtgo.js` | 行为运行时：按压反馈 / 底部弹层 / 菜单 / 标题接力 / 滚动记忆，零依赖，按需引入 |
+| `rtgo.js` | 行为运行时：按压反馈 / 底部弹层 / 菜单 / 标题接力 / 滚动记忆 / 日期时间选择器，零依赖，按需引入 |
 | `rtgo.min.js` | `rtgo.js` 的保守压缩产物，生成物勿手改；生产可按需换用 |
 | `theme-overrides.css` | 主题档（`.theme-light` / `.theme-dark`），手动切主题时才引 |
 | `gallery.html` | 逐件样片与版式参考，纯静态，双击即开 |

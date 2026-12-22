@@ -185,32 +185,7 @@
 <div class="dtp-input-wrap"><input class="dtp-input" data-dtp-input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="输入出发日期" value="2026-12-20"></div>
 <div class="dtp-quick" data-hover-class="dtp-press-scale" data-dtp-quick><!-- slot: dtp-quick-label -->今天<!-- /slot: dtp-quick-label --></div>
 </div>
-<div data-dtp-body>
-<div data-dtp-view="date">
-<div class="dtp-month">
-<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-prev><i class="glyph glyph-switch-left"></i></div>
-<div class="dtp-month-label"><!-- slot: dtp-month-label -->2026年12月<!-- /slot: dtp-month-label --></div>
-<div class="dtp-nav" data-hover-class="dtp-press-round" data-dtp-next><i class="glyph glyph-switch-right"></i></div>
-</div>
-<div class="dtp-week"><div class="dtp-week-cell">日</div><div class="dtp-week-cell">一</div><div class="dtp-week-cell">二</div><div class="dtp-week-cell">三</div><div class="dtp-week-cell">四</div><div class="dtp-week-cell">五</div><div class="dtp-week-cell">六</div></div>
-<div class="dtp-grid">
-<div class="dtp-cell" data-dtp-day="13"><div class="dtp-cell-inner">13</div></div><div class="dtp-cell" data-dtp-day="14"><div class="dtp-cell-inner">14</div></div><div class="dtp-cell" data-dtp-day="15"><div class="dtp-cell-inner">15</div></div><div class="dtp-cell" data-dtp-day="16"><div class="dtp-cell-inner">16</div></div><div class="dtp-cell" data-dtp-day="17"><div class="dtp-cell-inner">17</div></div><div class="dtp-cell" data-dtp-day="18"><div class="dtp-cell-inner">18</div></div><div class="dtp-cell" data-dtp-day="19"><div class="dtp-cell-inner">19</div></div>
-<div class="dtp-cell is-selected" data-dtp-day="20"><div class="dtp-cell-inner">20</div></div><div class="dtp-cell" data-dtp-day="21"><div class="dtp-cell-inner">21</div></div><div class="dtp-cell is-today" data-dtp-day="22"><div class="dtp-cell-inner">22</div></div><div class="dtp-cell" data-dtp-day="23"><div class="dtp-cell-inner">23</div></div><div class="dtp-cell" data-dtp-day="24"><div class="dtp-cell-inner">24</div></div><div class="dtp-cell" data-dtp-day="25"><div class="dtp-cell-inner">25</div></div><div class="dtp-cell" data-dtp-day="26"><div class="dtp-cell-inner">26</div></div>
-</div>
-</div>
-<div data-dtp-view="time" hidden>
-<div class="dtp-wheels">
-<div class="dtp-band"></div>
-<div class="sc-wheel-cols">
-<div class="dtp-wheel" data-wheel="hour"><div class="dtp-wheel-pad"></div><div class="dtp-wheel-item">18</div><div class="dtp-wheel-item">19</div><div class="dtp-wheel-item">20</div><div class="dtp-wheel-item">21</div><div class="dtp-wheel-pad"></div></div>
-<div class="dtp-wheel" data-wheel="minute"><div class="dtp-wheel-pad"></div><div class="dtp-wheel-item">10</div><div class="dtp-wheel-item">15</div><div class="dtp-wheel-item">20</div><div class="dtp-wheel-item">25</div><div class="dtp-wheel-pad"></div></div>
-</div>
-<div class="dtp-fade dtp-fade-top"></div><div class="dtp-fade dtp-fade-bottom"></div>
-<div class="dtp-unit dtp-unit-a">时</div><div class="dtp-unit dtp-unit-b">分</div>
-</div>
-<div class="dtp-quicks"><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="15">+15 分</div><div class="dtp-chip" data-hover-class="dtp-press-scale" data-dtp-add="30">+30 分</div></div>
-</div>
-</div>
+<div data-dtp-body></div>
 <div class="dtp-actions">
 <div class="dtp-btn is-cancel" data-hover-class="dtp-press-scale" data-rtgo-sheet-close="dtp">取消</div>
 <div class="dtp-btn is-confirm" data-hover-class="dtp-press-scale" data-dtp-confirm>确定</div>
@@ -252,50 +227,5 @@
 </div>
 <script src="../rtgo.js"></script>
 <script src="./tpl-demo.js"></script>
-<script>
-(function () {
-function hw(v) { return String(v == null ? '' : v).replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[\uFF0F]/g, '/').replace(/[\uFF0D\uFF0E\u2010-\u2015\u2212]/g, '-'); }
-function pad(n) { return String(n).padStart(2, '0'); }
-function parseDate(v) {
-var s = hw(v).trim().replace(/[年月]/g, '-').replace(/[日号]/g, '').replace(/[\/.]/g, '-');
-if (!s) return '';
-var p = s.split('-').filter(Boolean), y, m, d;
-if (p.length === 3) { y = Number(p[0]); m = Number(p[1]); d = Number(p[2]); }
-else if (p.length === 2) { y = 2026; m = Number(p[0]); d = Number(p[1]); }
-else return '';
-if (p.some(function (x) { return !/^\d+$/.test(x); })) return '';
-if (y < 100) y += 2000;
-if (y < 1900 || y > 2999 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return '';
-return y + '-' + pad(m) + '-' + pad(d);
-}
-function parseTime(v) {
-var s = hw(v).trim().replace(/[：时点]/g, ':').replace(/分/g, '');
-if (!s) return '';
-var p = s.split(':').filter(Boolean), h, mi;
-if (p.length > 2) return '';
-if (p.length === 2) { if (!/^\d+$/.test(p[0]) || !/^\d+$/.test(p[1])) return ''; h = Number(p[0]); mi = Number(p[1]); }
-else if (/^\d+$/.test(s)) { h = s.length <= 2 ? Number(s) : s.length === 3 ? Number(s.slice(0, 1)) : s.length === 4 ? Number(s.slice(0, 2)) : -1; mi = s.length <= 2 ? 0 : Number(s.slice(-2)); }
-else return '';
-if (h < 0 || h > 23 || mi < 0 || mi > 59) return '';
-return pad(h) + ':' + pad(mi);
-}
-function onEdit(e) {
-var el = e.target;
-if (!el.matches || !el.matches('[data-dtp-input]')) return;
-var view = document.querySelector('[data-dtp-view]:not([hidden])');
-var mode = view ? view.getAttribute('data-dtp-view') : 'date';
-if (mode === 'date') {
-el.value = hw(el.value).replace(/[年月]/g, '-').replace(/[日号]/g, '').replace(/[^0-9-]/g, '');
-el.dataset.parsed = parseDate(el.value);
-} else {
-el.value = hw(el.value).replace(/[：时点]/g, ':').replace(/分/g, '').replace(/[^0-9:]/g, '');
-el.dataset.parsed = parseTime(el.value);
-}
-}
-document.addEventListener('input', onEdit);
-document.addEventListener('change', onEdit);
-window.tplParseDtp = { date: parseDate, time: parseTime };
-})();
-</script>
 </body>
 </html>

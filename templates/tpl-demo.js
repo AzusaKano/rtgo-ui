@@ -120,59 +120,143 @@
     b.textContent = tmp;
   }
 
-  function activeDtpView() { return $('[data-dtp-view]:not([hidden])'); }
-  function activeDtpMode() { var v = activeDtpView(); return v ? v.getAttribute('data-dtp-view') : 'date'; }
+  /* ── 日期时间选择器 ─────────────────────────────────────
+     模型、月历、解析与滚轮由 RTGo.dtp 产出并接线，这里只同步草稿与表单值。
+     「今天」取系统当前日期，「现在」取系统当前时间 HH:mm；与样板间的唯一差异：样板间的「现在」固定为样例 19:15。 */
+  var dtpDraft = { mode: 'date', ym: '2026-12', day: 20, hour: '19', minute: '15' };
+  var formState = { dateYm: '2026-12', dateDay: 20, dateLabel: '', dateSub: '', timeLabel: '19:15' };
 
-  function parseDtp(mode, value) {
-    if (window.tplParseDtp && typeof window.tplParseDtp[mode] === 'function') return window.tplParseDtp[mode](value);
-    var s = String(value || '').trim();
-    if (mode === 'date') {
-      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      return m ? m[1] + '-' + m[2] + '-' + m[3] : '';
-    }
-    var t = s.match(/^(\d{1,2}):(\d{2})$/);
-    return t && Number(t[1]) < 24 && Number(t[2]) < 60 ? pad2(t[1]) + ':' + t[2] : '';
+  function todayInfo() {
+    var d = new Date();
+    var mm = pad2(d.getMonth() + 1);
+    return { ym: d.getFullYear() + '-' + mm, day: d.getDate(), sub: mm + '-' + pad2(d.getDate()) };
   }
 
-  function setDtpInput(value, parsed) {
+  function nowTime() {
+    var d = new Date();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function dtpMask() { return $('[data-rtgo-sheet="dtp"]'); }
+
+  function dtpInputValue() {
+    return dtpDraft.mode === 'time' ? RTGo.dtp.timeValue(dtpDraft) : RTGo.dtp.dateValue(dtpDraft);
+  }
+
+  function setDtpInput(force) {
     var input = $('[data-dtp-input]');
-    if (!input) return;
-    input.value = value;
-    input.dataset.parsed = parsed || '';
+    if (input && (force || document.activeElement !== input)) input.value = dtpInputValue();
+  }
+
+  function paintFormDateValue() {
+    var el = $('[data-form-date-value]');
+    if (!el) return;
+    var html = formState.dateSub
+      ? '<text class="is-now">' + formState.dateLabel + '</text><text class="dt-sub">' + formState.dateSub + '</text>'
+      : '<text>' + formState.dateLabel + '</text>';
+    el.innerHTML = html + '<span class="dt-chev"><i class="glyph glyph-caret-down"></i></span>';
+  }
+
+  function paintFormTimeValue() {
+    var el = $('[data-form-time-value]');
+    if (el) el.innerHTML = '<text>' + formState.timeLabel + '</text><span class="dt-chev"><i class="glyph glyph-caret-down"></i></span>';
+  }
+
+  function syncDtpDraftFromForm() {
+    var d = dtpDraft;
+    if (d.mode === 'date') {
+      d.ym = formState.dateYm;
+      d.day = formState.dateDay;
+    } else {
+      var parts = String(formState.timeLabel).split(':');
+      d.hour = parts[0] || '19';
+      d.minute = parts[1] || '15';
+    }
+  }
+
+  function wireDtpWheels() {
+    var mask = dtpMask();
+    if (!mask) return;
+    RTGo.dtp.wireWheels(mask, dtpDraft, {
+      onChange: function () { setDtpInput(); }
+    });
+  }
+
+  function alignDtpWheels(smooth) {
+    var mask = dtpMask();
+    if (!mask || dtpDraft.mode !== 'time' || !RTGo.sheet.isOpen('dtp')) return;
+    RTGo.dtp.alignWheels(mask, dtpDraft, smooth);
+  }
+
+  function paintDtpBody() {
+    var body = $('[data-dtp-body]');
+    if (!body) return;
+    body.innerHTML = RTGo.dtp.bodyHTML(dtpDraft.mode, dtpDraft, { today: todayInfo() });
+    RTGo.press.refresh(body);
+    if (dtpDraft.mode === 'time') wireDtpWheels();
+  }
+
+  function previewDtpInput(raw) {
+    var d = dtpDraft;
+    var parsed = d.mode === 'date' ? RTGo.dtp.parseDate(raw, RTGo.dtp.calendar(d.ym).year) : RTGo.dtp.parseTime(raw);
+    if (!parsed || !RTGo.dtp.applyDraft(d, parsed)) return;
+    if (d.mode === 'date') paintDtpBody();
+    else alignDtpWheels(false);
+  }
+
+  function normalizeDtpInput() {
+    var input = $('[data-dtp-input]');
+    if (!input || !RTGo || !RTGo.dtp) return;
+    var d = dtpDraft;
+    var parsed = d.mode === 'date' ? RTGo.dtp.parseDate(input.value, RTGo.dtp.calendar(d.ym).year) : RTGo.dtp.parseTime(input.value);
+    if (parsed) {
+      RTGo.dtp.applyDraft(d, parsed);
+      if (d.mode === 'date') paintDtpBody();
+      else alignDtpWheels(false);
+    }
+    setDtpInput(true);
+  }
+
+  function updateDtpSheet() {
+    var d = dtpDraft;
+    var title = $('[data-dtp-title]');
+    var quick = $('[data-dtp-quick]');
+    var input = $('[data-dtp-input]');
+    if (title) title.textContent = d.mode === 'date' ? '出发日期' : '出发时间';
+    if (quick) quick.textContent = d.mode === 'date' ? '今天' : '现在';
+    if (input) input.setAttribute('aria-label', d.mode === 'date' ? '输入出发日期' : '输入出发时间');
+    setDtpInput(true);
+    paintDtpBody();
   }
 
   function openDtp(mode) {
-    var viewDate = $('[data-dtp-view="date"]');
-    var viewTime = $('[data-dtp-view="time"]');
-    if (viewDate) viewDate.hidden = mode !== 'date';
-    if (viewTime) viewTime.hidden = mode !== 'time';
-    var title = $('[data-dtp-title]');
-    if (title) title.textContent = mode === 'date' ? '出发日期' : '出发时间';
-    var quick = $('[data-dtp-quick]');
-    if (quick) quick.textContent = mode === 'date' ? '今天' : '现在';
-    var input = $('[data-dtp-input]');
-    if (input) input.setAttribute('aria-label', mode === 'date' ? '输入出发日期' : '输入出发时间');
-    if (mode === 'date') setDtpInput('2026-12-20', '2026-12-20');
-    else {
-      var cur = $('[data-form-time-text]');
-      var tv = cur ? cur.textContent.trim() : '19:15';
-      setDtpInput(tv, parseDtp('time', tv) || tv);
-    }
-    if (RTGo) RTGo.sheet.open('dtp');
+    if (!RTGo || !RTGo.dtp) return;
+    dtpDraft.mode = mode === 'time' ? 'time' : 'date';
+    syncDtpDraftFromForm();
+    updateDtpSheet();
+    RTGo.sheet.open('dtp');
+    requestAnimationFrame(function () { alignDtpWheels(false); });
   }
 
-  function commitDtp(mode, value) {
-    var parsed = parseDtp(mode, value);
-    if (!parsed) return false;
-    if (mode === 'date') {
-      var p = parsed.split('-');
-      var out = $('[data-form-date-text]');
-      if (out) out.textContent = Number(p[1]) + '月' + Number(p[2]) + '日';
+  function commitDtp() {
+    var d = dtpDraft;
+    if (d.mode === 'date') {
+      var cal = RTGo.dtp.calendar(d.ym);
+      var today = todayInfo();
+      formState.dateYm = d.ym;
+      formState.dateDay = d.day;
+      if (d.ym === today.ym && d.day === today.day) {
+        formState.dateLabel = '今天';
+        formState.dateSub = today.sub;
+      } else {
+        formState.dateLabel = cal.month + '月' + d.day + '日';
+        formState.dateSub = '';
+      }
+      paintFormDateValue();
     } else {
-      var t = $('[data-form-time-text]');
-      if (t) t.textContent = parsed;
+      formState.timeLabel = d.hour + ':' + d.minute;
+      paintFormTimeValue();
     }
-    return true;
   }
 
   /* ── 状态 / 进度 ──────────────────────────────────────── */
@@ -357,51 +441,57 @@
       return;
     }
 
-    var dtpQuick = e.target.closest('[data-dtp-quick]');
-    if (dtpQuick) {
-      var qMode = activeDtpMode();
-      if (qMode === 'date') {
-        setDtpInput('2026-12-22', '2026-12-22');
-        commitDtp('date', '2026-12-22');
-      } else {
-        setDtpInput('19:15', '19:15');
-        commitDtp('time', '19:15');
-      }
-      if (RTGo) RTGo.sheet.close('dtp');
+    var dtpPrev = e.target.closest('[data-dtp-prev]');
+    var dtpNext = e.target.closest('[data-dtp-next]');
+    if (dtpPrev || dtpNext) {
+      dtpDraft.ym = RTGo.dtp.shiftYm(dtpDraft.ym, dtpPrev ? -1 : 1);
+      dtpDraft.day = Math.min(dtpDraft.day, RTGo.dtp.calendar(dtpDraft.ym).days);
+      paintDtpBody();
+      setDtpInput(true);
       return;
     }
 
     var dayCell = e.target.closest('[data-dtp-day]');
     if (dayCell) {
-      $all('.dtp-cell').forEach(function (c) { c.classList.remove('is-selected'); });
-      dayCell.classList.add('is-selected');
-      var day = dayCell.getAttribute('data-dtp-day');
-      var dval = '2026-12-' + pad2(Number(day));
-      setDtpInput(dval, dval);
+      if (dayCell.getAttribute('data-dtp-ym')) dtpDraft.ym = dayCell.getAttribute('data-dtp-ym');
+      dtpDraft.day = Number(dayCell.getAttribute('data-dtp-day'));
+      paintDtpBody();
+      setDtpInput(true);
+      return;
+    }
+
+    var dtpQuick = e.target.closest('[data-dtp-quick]');
+    if (dtpQuick) {
+      if (dtpDraft.mode === 'date') {
+        var td = todayInfo();
+        dtpDraft.ym = td.ym;
+        dtpDraft.day = td.day;
+      } else {
+        var nt = nowTime().split(':');
+        dtpDraft.hour = nt[0];
+        dtpDraft.minute = nt[1];
+      }
+      commitDtp();
+      if (RTGo) RTGo.sheet.close('dtp');
       return;
     }
 
     var addChip = e.target.closest('[data-dtp-add]');
     if (addChip) {
-      var input = $('[data-dtp-input]');
-      if (!input) return;
-      var curT = parseDtp('time', input.value);
-      if (!curT) return;
-      var parts = curT.split(':');
       var add = Number(addChip.getAttribute('data-dtp-add') || 15);
-      var total = (Number(parts[0]) * 60 + Number(parts[1]) + add) % 1440;
-      var nextT = pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
-      setDtpInput(nextT, nextT);
+      var total = (Number(dtpDraft.hour) * 60 + Number(dtpDraft.minute) + add) % 1440;
+      dtpDraft.hour = pad2(Math.floor(total / 60));
+      dtpDraft.minute = pad2(total % 60);
+      setDtpInput(true);
+      alignDtpWheels(true);
       return;
     }
 
     var dtpConfirm = e.target.closest('[data-dtp-confirm]');
     if (dtpConfirm) {
-      var mode = activeDtpMode();
-      var dtpInput = $('[data-dtp-input]');
-      var val = dtpInput ? dtpInput.value : '';
-      var ok = commitDtp(mode, val);
-      if (ok && RTGo) RTGo.sheet.close('dtp');
+      normalizeDtpInput();
+      commitDtp();
+      if (RTGo) RTGo.sheet.close('dtp');
       return;
     }
 
@@ -463,9 +553,28 @@
 
   document.addEventListener('input', function (e) {
     if (e.target && e.target.matches && e.target.matches('[data-station-search]')) filterStations();
+    if (RTGo && RTGo.dtp && e.target && e.target.matches && e.target.matches('[data-dtp-input]')) {
+      var raw = RTGo.dtp.sanitizeInput(dtpDraft.mode, e.target.value);
+      if (raw !== e.target.value) e.target.value = raw;
+      previewDtpInput(raw);
+    }
+  });
+
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.matches && e.target.matches('[data-dtp-input]')) e.target.select();
+  });
+
+  document.addEventListener('focusout', function (e) {
+    if (e.target && e.target.matches && e.target.matches('[data-dtp-input]')) normalizeDtpInput();
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-dtp-input]') && e.key === 'Enter') {
+      e.preventDefault();
+      normalizeDtpInput();
+      e.target.blur();
+      return;
+    }
     if (e.key === 'Escape') {
       if (menuIsOpen() && RTGo) RTGo.menu.close(true);
       if (RTGo) ['station', 'dtp', 'confirm'].forEach(function (k) { if (RTGo.sheet.isOpen(k)) RTGo.sheet.close(k); });
