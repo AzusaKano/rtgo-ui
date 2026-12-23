@@ -1,6 +1,6 @@
 /* RTGo_slate 行为运行时
-   六个模块：按压反馈 press、底部弹层 sheet、菜单 menu、标题接力 relay、滚动记忆 scrollMemory、
-   日期时间选择器 dtp，外加计时令牌读取 readTokenMs。零依赖，直接 <script src> 引入后用 window.RTGo 调用。 */
+   七个模块：按压反馈 press、底部弹层 sheet、菜单 menu、标题接力 relay、滚动记忆 scrollMemory、
+   日期时间选择器 dtp、轻提示 toast，外加计时令牌读取 readTokenMs。零依赖，直接 <script src> 引入后用 window.RTGo 调用。 */
 (function (global) {
   'use strict';
 
@@ -807,6 +807,59 @@
     };
   })();
 
+  /* ── 轻提示：常驻单节点，空即收起（:empty）；新替旧、计时归零 ────── */
+  var toast = (function () {
+    var el = null;
+    var timer = null;
+    var DWELL = 1800;      /* 14 字以内停留（ms） */
+    var DWELL_MAX = 3600;  /* 长文案停留上限（ms） */
+    var DWELL_STEP = 60;   /* 超出 14 字后每字加时（ms） */
+    var DWELL_FREE = 14;
+
+    function node() {
+      if (el && el.parentNode) return el;
+      el = doc.querySelector('[data-rtgo-toast]');
+      if (!el) {
+        el = doc.createElement('div');
+        el.className = 'toast';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        el.setAttribute('aria-atomic', 'true');
+        el.setAttribute('data-rtgo-toast', '');
+        doc.body.appendChild(el);
+      }
+      el.addEventListener('animationend', function (e) {
+        if (e.animationName === 'toast-out') { el.classList.remove('is-leaving'); el.textContent = ''; }
+      });
+      return el;
+    }
+
+    function hide() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      var t = node();
+      if (!t.textContent || t.classList.contains('is-leaving')) return;
+      t.classList.add('is-leaving');
+    }
+
+    function show(text, opts) {
+      var t = node();
+      var str = String(text == null ? '' : text);
+      if (!str) { hide(); return; }
+      t.textContent = str;
+      t.classList.remove('is-leaving');
+      t.style.animation = 'none';
+      void t.offsetWidth;
+      t.style.animation = '';
+      var o = opts || {};
+      var ms = o.duration != null ? Number(o.duration)
+        : Math.min(DWELL_MAX, DWELL + Math.max(0, str.length - DWELL_FREE) * DWELL_STEP);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(hide, ms > 0 ? ms : DWELL);
+    }
+
+    return { init: function () { node(); }, show: show, hide: hide };
+  })();
+
   global.RTGo = {
     press: press,
     sheet: sheet,
@@ -814,6 +867,7 @@
     relay: relay,
     scrollMemory: scrollMemory,
     dtp: dtp,
+    toast: toast,
     readTokenMs: readTokenMs
   };
 })(typeof window !== 'undefined' ? window : this);

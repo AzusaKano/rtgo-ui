@@ -3,6 +3,14 @@
 > 格式：版本 · 日期 · 变更（按件号表 T-ID 锚定）。**ID 永不复用**：某件被否决升级 A 时改表不改号。
 > 破坏性变更标 ⚠。
 
+## v1.43 — 2026-12-23（通用件第一期 + 资产工程化）
+
+本版新增 T26 轻提示族与 T25-04 不确定加载环、异步四态版式，并收入资产工程化与相关修复。
+
+- **资产工程化**：底座自足：`rtgo-base.css` 进默认入口 `rtgo-slate.css`，顶栏高默认 `calc(62px + env(safe-area-inset-top))`。10 个起步片段落在 `fragments/`：`actions` / `card` / `chips` / `field` / `menu` / `progress-ring` / `screen` / `settings-row` / `sheet` / `topbar`；行为运行时 `rtgo.js` 提供 `RTGo.press` / `sheet` / `menu` / `relay` / `scrollMemory` / `dtp` / `toast` / `readTokenMs`；5 个整页模板在 `templates/`：`list` / `detail` / `form` / `settings` / `status`，配模板演示资产 `tpl-demo.css`、`tpl-demo.js`；完整日期时间选择器 `RTGo.dtp`（月历 42 格、两列滚轮、输入解析与吸附）；片段 / 模板 / 发布链校验接通（`check/fragments.js`、`check/templates.js`、`check/publish.js` 等）。同时修复：样板间滚动按路由记忆、底栏按压档、模板页按钮默认背景、模板间距与表单页渐隐、线路色。
+- **通用件第一期（自建）**：`T25-04 .load-ring` 不确定加载环：24 主档 / `.is-sm` 16 行内档，48 画布 / r20 / 双圆，轨 `--fill`、弧 `--brand-ink`，伸缩弧 `load-ring-rot` / `load-ring-dash`，周期 `var(--load-spin,1.5s)`，减弱动效下为静态弧（27%）；`T26-01 .toast` 轻提示：新 T26 族，随主题浮起小卡（`--card` 底 / `--text` 字 / 1px `--border` / `--shadow-menu`），无图标、无色条、不接指针，`z-index: calc(var(--z-topbar) + 2)`，`:empty` 收起，`.is-leaving` 退场、`.is-dockless` 无坞档，运行时 `RTGo.toast` 的 `init` / `show` / `hide`；异步四态版式：`data-async-state` 五值（`loading` / `error` / `login` / `empty` / `ready`），不占件号、0 新类 0 CSS 0 JS，仅在 gallery 有版式参考样片。
+- **gallery / 文档 / 断言 / 体量**：gallery 新增 T26-01、T25-04、异步四态三片样片（`#s-t26`、`#s-async-pattern`、`#s-t25` 末）；件号表加 T26 节与 T26-01 行、T25 节加 T25-04 行；组件手册新增三节；断言 189 → 204（新增 15 条）；体量：`rtgo.min.css` gzip 29,370 B（门槛 30,000）、`rtgo.min.js` gzip 7,058 B（门槛 15,000）。
+
 ## v1.42 — 2026-12-19（T18 图形件新增 T18-59~65 七枚，三档全出）
 
 新增七枚 T18 图形件：文件夹（闭合 / 打开）、解锁、静音 / 取消静音、撤销 / 重做。全部为 24 盒 / 描边 2 / 圆头圆角 / 单色，并同批出齐圆钮 24 主档、20 裸档、底栏档（24 盒 ×1.12 / 1.607）三档；三档同 path，只差盒与 stroke-unit。

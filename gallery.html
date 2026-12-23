@@ -2378,7 +2378,69 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint"><b>壳 = 动作等级，不是装饰</b>。带 1px 描边 + <code>--shadow-pop</code> 的 42 圆钮（<code>.icon-btn</code>）是<b>页面级</b>动作位 —— 顶栏、坞、条带端点；列表行尾反复出现的动作<b>不给壳</b>，用裸图标 + 44 热区（同 T24-05 <code>.menu-dots</code> 的做法）。<br>环是唯一合法的「行内壳」，因为它的壳来自<b>数据</b>（那一圈就是进度），不是来自按钮。<br>按压只降透明度（<code>:active{opacity:.55}</code>）—— 无壳可缩，缩了会跟环混。44 热区比 20 视觉宽出 24，卡片右缘同样加 <code>.is-edge</code> 收 12。</p>
       </div>
     </figure>
+<figure class="g-spec" id="spec-T25-04">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T25-04</span></summary>
+    <span class="g-cls">.load-ring .is-sm</span><span class="g-src">不确定加载环：24 主档 / 16 行内档；--fill 整环 + --brand-ink 一段圆头弧，从起点冒出、边转边拉长再收短；不接 --p、无百分比、请求结束即摘</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+      <span class="load-ring" role="progressbar" aria-label="正在加载"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span>
+      <span class="load-ring is-sm" role="progressbar" aria-label="正在加载"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span>
+      <button class="icon-btn" type="button" aria-label="正在加载" aria-busy="true"><span class="load-ring" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span></button>
+      <div class="set-row" style="border:0;padding:0;gap:12px"><div class="set-main"><div class="set-title">行尾站位</div></div><span class="load-ring" role="progressbar" aria-label="正在加载"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span></div>
+    </div>
   </div>
+  <p class="g-hint">站位：顶栏动作位（借 42 圆钮壳）/ 行尾 / 行内 .is-sm；环不自带定位；首屏载入用 T17-06 骨架，不用它；确定值用 T25-01 / T25-02</p>
+</figure>
+  </div>
+</section>
+
+<section class="g-sec" id="s-t26">
+  <h2><span class="g-secid">T26</span> 轻提示族（本仓自建）</h2>
+  <p class="g-note">一次性操作结果回执：随主题的浮起小卡，说完就走；不带图标、不带按钮、不接指针，挂在 .app 之外。</p>
+  <div class="g-grid">
+<figure class="g-spec" id="spec-T26-01">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T26-01</span></summary>
+    <span class="g-cls">.toast .is-leaving .is-dockless</span><span class="g-src">一次性轻提示：随主题的浮起小卡（--card 底 + 1px 描边 + 阴影），浮在坞上 14，说完就走</span></details></figcaption>
+  <div class="g-stage bg-page" style="position:relative;min-height:132px;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px">
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;bottom:16px">已加入书架</div>
+  </div>
+  <p class="g-hint">展示态：fixed 改 absolute；真跑时挂 .app 之外、退场挂 .is-leaving、无坞页加 .is-dockless</p>
+</figure>
+  </div>
+</section>
+
+<section class="g-sec" id="s-async-pattern">
+  <h2><span class="g-secid">版式参考</span> 异步四态（不占件号）</h2>
+  <p class="g-note">槽位根挂 data-async-state，五选一、只渲染其一；零件全部复用既有骨架与状态卡，0 新类。</p>
+<figure class="g-spec">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">版式参考</span></summary>
+    <span class="g-cls">data-async-state="loading|error|login|empty|ready" · .state-card .skeleton*</span><span class="g-src">异步四态（+ready）：槽位根挂属性，五选一、只渲染其一；零件全复用</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <section data-async-state="loading" aria-busy="true">
+        <div class="panel" aria-hidden="true">
+          <div class="skeleton-row"><div class="skeleton line w40"></div><div class="skeleton line w24"></div></div>
+          <div class="skeleton-row"><div class="skeleton line w55"></div><div class="skeleton line w20"></div></div>
+        </div>
+      </section>
+      <section data-async-state="error" role="status">
+        <div class="state-card"><div class="state-title">加载失败</div><div class="state-desc">网络开小差了，请稍后再试一次。</div>
+          <button class="state-btn" type="button" data-async-retry>重新加载</button></div>
+      </section>
+      <section data-async-state="login" role="status">
+        <div class="state-card"><div class="state-title">登录后使用</div><div class="state-desc">登录账号后就能查看这一页的内容。</div>
+          <button class="state-btn" type="button" data-async-login>去登录</button></div>
+      </section>
+      <section data-async-state="empty" role="status">
+        <div class="state-card"><div class="state-title">暂无内容</div><div class="state-desc">这里还没有内容。</div></div>
+      </section>
+      <section data-async-state="ready">
+        <div class="set-list"><div class="set-row"><div class="set-main"><div class="set-title">示例条目</div><div class="set-sub">只有 ready 才渲染内容</div></div></div></div>
+      </section>
+    </div>
+  </div>
+  <p class="g-hint">四态互斥、一次只出现一段；重试与首次加载共用同一个 reload()；整槽位用四态，已有内容只刷新用 T25-04 环</p>
+</figure>
 </section>
 
 <section class="g-sec" id="s-t19">
@@ -2753,6 +2815,32 @@ function replayAnim(el,anim){el.style.animation='none';void el.offsetWidth;el.st
     var p=(navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(text) : Promise.reject();
     p.then(function(){ done(btn,true); }, function(){ fallback(btn,text); });
   });
+})();
+
+/* T26-01 轻提示样片演示：入场 → 停留 → 挂 is-leaving 退场 → animationend 摘类清空，循环播放；点舞台立即重播 */
+(function(){
+  var spec=document.getElementById('spec-T26-01');
+  if(!spec)return;
+  var stage=spec.querySelector('.g-stage');
+  var el=spec.querySelector('.toast');
+  if(!stage||!el)return;
+  var timer=null;
+  function enter(){
+    clearTimeout(timer);
+    el.classList.remove('is-leaving');
+    el.textContent='已加入书架';
+    el.style.animation='none';void el.offsetWidth;el.style.animation='';
+    timer=setTimeout(function(){ el.classList.add('is-leaving'); },2000);
+  }
+  el.addEventListener('animationend',function(e){
+    if(e.animationName==='toast-out'){
+      el.classList.remove('is-leaving');
+      el.textContent='';
+      timer=setTimeout(enter,700);
+    }
+  });
+  stage.addEventListener('click',enter);
+  enter();
 })();
 </script>
 </body>

@@ -1402,7 +1402,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     relay: ['init', 'bind'],
     scrollMemory: ['init', 'save', 'restore', 'setKey'],
     dtp: ['toHalfWidth', 'sanitizeInput', 'parseDate', 'parseTime', 'calendar', 'shiftYm',
-      'buildWheel', 'wheels', 'dateValue', 'timeValue', 'applyDraft', 'bodyHTML', 'alignWheels', 'wireWheels']
+      'buildWheel', 'wheels', 'dateValue', 'timeValue', 'applyDraft', 'bodyHTML', 'alignWheels', 'wireWheels'],
+    toast: ['init', 'show', 'hide']
   };
   const sandbox = { document: {} };
   sandbox.window = sandbox;
@@ -1422,8 +1423,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     });
     if (typeof RTGo.readTokenMs !== 'function') apiMissing.push('readTokenMs');
   }
-  row('运行时·API', '六个模块 + readTokenMs 挂在 window.RTGo，方法齐全',
-    'press/sheet/menu/relay/scrollMemory/dtp + readTokenMs',
+  row('运行时·API', '七个模块 + readTokenMs 挂在 window.RTGo，方法齐全',
+    'press/sheet/menu/relay/scrollMemory/dtp/toast + readTokenMs',
     apiMissing.length ? apiMissing.join(', ') : '齐全',
     !rtText || apiMissing.length ? '不通过' : '通过', '真源：rtgo.js');
 
@@ -1979,9 +1980,9 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     smBlk ? (smBlk.includes('stroke-width') ? '含' : '不含') : '无此选择器',
     (smBlk && !smBlk.includes('stroke-width')) ? '通过' : '不通过',
     '两档弧宽同为外径的 7.1%；给 26 单写一个 px 值，等比关系就断了');
-  const t25Gallery = ['.progress-line', '.progress-ring', '.progress-act'].filter(c => galleryText.includes(c));
-  row('T25', '三件在 gallery 都有样片', '3 件', t25Gallery.length + ' 件',
-    t25Gallery.length === 3 ? '通过' : '不通过', '新件没有样片 = gallery 里没有对照');
+  const t25Gallery = ['.progress-line', '.progress-ring', '.progress-act', '.load-ring'].filter(c => galleryText.includes(c));
+  row('T25', '四件在 gallery 都有样片', '4 件', t25Gallery.length + ' 件',
+    t25Gallery.length === 4 ? '通过' : '不通过', '新件没有样片 = gallery 里没有对照');
 
   /* T18-15/16 是本族第一枚「同形两态」，泛型那四条（尺寸 + 双前缀 mask + 样片）对两态之间的
      关系一个字都不查：把选中态的 path 改一个点、或去掉那道描边，四条照样全过。
@@ -2626,6 +2627,94 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     'dependencies 0 · 产物零依赖',
     depErrors.length ? depErrors.join(' ; ') : 'dependencies 0 · min.js 无 import/require · min.css 无 @import',
     depErrors.length ? '不通过' : '通过');
+})();
+
+/* ========== 4g) v1.43 新增：T26-01 轻提示 / 异步四态模式 / T25-04 不确定加载环（自建自洽断言） ========== */
+(function selfBuiltFeedbackLayer() {
+  const cleanCss = stripComments(componentsText).replace(/\s+/g, '');
+  const ruleBlk = (sel) => {
+    const ns = norm(sel);
+    const i = cleanCss.indexOf(ns);
+    return i < 0 ? '' : cleanCss.slice(i, cleanCss.indexOf('}', i) + 1);
+  };
+  const figOf = (marker) => {
+    const m = galleryText.indexOf(marker);
+    if (m < 0) return '';
+    const s = galleryText.lastIndexOf('<figure', m);
+    const e = galleryText.indexOf('</figure>', m);
+    return s >= 0 && e > m ? galleryText.slice(s, e + 9) : '';
+  };
+  const hasAll = (text, list) => list.every(s => text.includes(s));
+  const countOf = (text, needle) => text.split(needle).length - 1;
+
+  /* T26-01 轻提示（5 条） */
+  const toastBase = ruleBlk('.toast{');
+  row('T26-01', '.toast 基础块含 pointer-events:none 与 z-index:calc(var(--z-topbar) + 2)', 'pointer-events:none · z-index 算术', (toastBase.includes('pointer-events:none') && toastBase.includes('z-index:calc(var(--z-topbar)+2)')) ? '齐' : '缺', (toastBase && toastBase.includes('pointer-events:none') && toastBase.includes('z-index:calc(var(--z-topbar)+2)')) ? '通过' : '不通过', '不挡点击；层级高于菜单层 calc(var(--z-topbar)+1)');
+  const toastTokens = ['background:var(--card)', 'color:var(--text)', 'border:1pxsolidvar(--border)', 'border-radius:var(--radius-inner)', 'box-shadow:var(--shadow-menu)', 'animation:toast-invar(--dur-fade)'];
+  const toastTokOk = !!toastBase && hasAll(toastBase, toastTokens) && !toastBase.includes('#');
+  row('T26-01', '.toast 基础块消费既有令牌且无裸色值 #', '6 项声明齐 · # 0 处', toastTokOk ? '齐 · 0 处 #' : (toastBase || '无此规则'), toastTokOk ? '通过' : '不通过');
+  const toastLeave = ruleBlk('.toast.is-leaving{');
+  const toastEmpty = ruleBlk('.toast:empty{');
+  const kfInN = countOf(cleanCss, '@keyframestoast-in{'), kfOutN = countOf(cleanCss, '@keyframestoast-out{');
+  const toastAnimOk = kfInN === 1 && kfOutN === 1 &&
+    toastLeave.includes('animation:toast-outvar(--dur-fade)') && toastEmpty.includes('display:none') &&
+    !cleanCss.includes('.toast::before') && !cleanCss.includes('.toast:before');
+  const toastAnimGot = 'toast-in:' + kfInN + '/toast-out:' + kfOutN + ' leave=' + (toastLeave.includes('animation:toast-outvar(--dur-fade)') ? 1 : 0) + ' empty=' + (toastEmpty.includes('display:none') ? 1 : 0) + ' before=' + (cleanCss.includes('.toast::before') || cleanCss.includes('.toast:before') ? 1 : 0);
+  row('T26-01', 'toast-in / toast-out 关键帧各 1 处，is-leaving / :empty 规则在位且无 ::before 装饰', '各 1 处 · 无 ::before', toastAnimOk ? '符合（' + toastAnimGot + '）' : toastAnimGot, toastAnimOk ? '通过' : '不通过');
+  const toastFig = figOf('<span class="g-id">T26-01</span>');
+  const toastFigOk = hasAll(toastFig, ['>T26-01<', 'class="toast"', 'role="status"', 'aria-live="polite"']);
+  row('T26-01', 'gallery 有 T26-01 样片且含 .toast 与 role=status / aria-live=polite', '样片与 4 串齐', toastFigOk ? '齐' : '缺', toastFigOk ? '通过' : '不通过');
+  const rtText = fs.readFileSync(path.join(path.dirname(COMPONENTS), 'rtgo.js'), 'utf8');
+  const sb = { document: {} }; sb.window = sb;
+  let rtApi = null;
+  try { require('vm').runInNewContext(rtText, sb, { timeout: 1000 }); rtApi = sb.RTGo && sb.RTGo.toast; } catch (e) { rtApi = null; }
+  const rtOk = !!rtApi && ['init', 'show', 'hide'].every(m => typeof rtApi[m] === 'function') && rtText.includes('data-rtgo-toast');
+  row('T26-01', '沙箱加载 rtgo.js 后 RTGo.toast.init/show/hide 均为函数且含 data-rtgo-toast', '3 个函数 + 属性标记', rtOk ? '齐' : '缺', rtOk ? '通过' : '不通过');
+
+  /* 异步四态模式（版式参考 · 不占件号，5 条） */
+  const a2Fig = figOf('data-async-state="loading|error|login|empty|ready"');
+  const a2States = ['loading', 'error', 'login', 'empty', 'ready'];
+  const a2StateMiss = a2States.filter(s => countOf(a2Fig, 'data-async-state="' + s + '"') < 1);
+  row('A2-模式', '版式样片含 loading/error/login/empty/ready 五段 data-async-state', '5 个取值各 ≥1', a2Fig ? (a2StateMiss.length ? '缺:' + a2StateMiss.join(',') : '5 段齐') : '无样片', (a2Fig && !a2StateMiss.length) ? '通过' : '不通过');
+  const a2Load = (a2Fig.match(/<section data-async-state="loading"[\s\S]*?<\/section>/) || [''])[0];
+  const a2LoadOk = a2Load.includes('aria-busy="true"') && a2Load.includes('aria-hidden="true"');
+  row('A2-模式', 'loading 段根含 aria-busy="true" 且骨架容器含 aria-hidden="true"', '两串同段在位', a2LoadOk ? '齐' : '缺', a2LoadOk ? '通过' : '不通过');
+  const secOf = (st) => (a2Fig.match(new RegExp('<section data-async-state="' + st + '"[\\s\\S]*?</section>')) || [''])[0];
+  const eS = secOf('error'), lS = secOf('login'), mS = secOf('empty');
+  const a2CardOk = [eS, lS, mS].every(s => s.includes('role="status"') && s.includes('class="state-card"')) &&
+    eS.includes('data-async-retry') && eS.includes('<button class="state-btn"') &&
+    lS.includes('data-async-login') && lS.includes('<button class="state-btn"');
+  row('A2-模式', 'error/login/empty 三段含 role=status 与 state-card，error/login 含原生 state-btn 与动作属性', '三卡 + 两钮属性齐', a2CardOk ? '齐' : '缺', a2CardOk ? '通过' : '不通过');
+  const a2Copy = ['加载失败', '重新加载', '登录后使用', '去登录', '暂无内容'];
+  const a2CopyMiss = a2Copy.filter(s => !a2Fig.includes(s));
+  row('A2-模式', '版式样片含 5 条固定文案', a2Copy.join('/'), a2CopyMiss.length ? '缺:' + a2CopyMiss.join(',') : '5 条齐', (a2Fig && !a2CopyMiss.length) ? '通过' : '不通过');
+  const a2CssHits = (cleanCss.match(/\.async/g) || []).length;
+  const a2NoNewCls = a2CssHits === 0 && !/class="async-/.test(a2Fig);
+  row('A2-模式', '资产 CSS 中 .async 命中 0 且版式样片无 async- 前缀类', '0 命中', a2CssHits + ' 处 CSS 命中', a2NoNewCls ? '通过' : '不通过');
+
+  /* T25-04 不确定加载环（5 条） */
+  const lrBase = ruleBlk('.load-ring{');
+  const lrBaseOk = hasAll(lrBase, ['display:inline-block', 'flex:00auto', 'width:24px', 'height:24px', 'vertical-align:middle']);
+  row('T25-04', '.load-ring 基础块含 inline-block / flex:0 0 auto / 24×24 / vertical-align:middle', '5 项声明齐', lrBaseOk ? '齐' : (lrBase || '无此规则'), lrBaseOk ? '通过' : '不通过');
+  const lrSvg = ruleBlk('.load-ring svg{'), lrC1 = ruleBlk('.load-ring circle{'), lrC2 = ruleBlk('.load-ring circle+circle{');
+  const lrRuleOk = hasAll(lrSvg, ['animation:load-ring-rotvar(--load-spin,1.5s)linearinfinite']) &&
+    hasAll(lrC1, ['fill:none', 'stroke:var(--fill)', 'stroke-width:4', 'stroke-linecap:round']) &&
+    hasAll(lrC2, ['stroke:var(--brand-ink)', 'stroke-dasharray:34,150', 'animation:load-ring-dashvar(--load-spin,1.5s)ease-in-outinfinite']);
+  row('T25-04', 'svg 旋转、轨道圆 --fill、品牌弧圆头与 dash 动画声明齐全', '三规则 10 项声明齐', lrRuleOk ? '齐' : '缺', lrRuleOk ? '通过' : '不通过');
+  const lrSeg = cleanCss.slice(cleanCss.indexOf('.load-ring{') < 0 ? 0 : cleanCss.indexOf('.load-ring{'));
+  const lrRotN = countOf(cleanCss, '@keyframesload-ring-rot{'), lrDashN = countOf(cleanCss, '@keyframesload-ring-dash{');
+  const loadBarSel = /(?:^|[{},])\.load-bar(?=[{:.,])/.test(cleanCss);
+  const lrKfOk = lrRotN === 1 && lrDashN === 1 &&
+    cleanCss.includes('@keyframesload-ring-rot{to{transform:rotate(1turn)}}') && lrSeg.includes('stroke-dasharray:90,150') && lrSeg.includes('stroke-dashoffset:-124') &&
+    !lrSeg.includes('--p') && !loadBarSel;
+  const lrKfGot = 'rot:' + lrRotN + '/dash:' + lrDashN + ' 90,150=' + (lrSeg.includes('stroke-dasharray:90,150') ? 1 : 0) + ' -124=' + (lrSeg.includes('stroke-dashoffset:-124') ? 1 : 0) + ' --p=' + (lrSeg.includes('--p') ? 1 : 0) + ' .load-bar选择器=' + (loadBarSel ? 1 : 0);
+  row('T25-04', 'load-ring-rot / load-ring-dash 关键帧各 1 处且参数齐，段内无 --p、资产无 .load-bar', '各 1 处 · --p 0 · load-bar 0', lrKfOk ? '符合（' + lrKfGot + '）' : lrKfGot, lrKfOk ? '通过' : '不通过');
+  const lrSm = ruleBlk('.load-ring.is-sm{'), lrSmC = ruleBlk('.load-ring.is-sm circle{');
+  const lrSmOk = hasAll(lrSm, ['width:16px', 'height:16px']) && hasAll(lrSmC, ['stroke-width:4.5']);
+  row('T25-04', '.load-ring.is-sm 为 16×16 且描边 stroke-width:4.5', '16px / 4.5', lrSmOk ? '符合' : '不符', lrSmOk ? '通过' : '不通过');
+  const lrFig = figOf('id="spec-T25-04"');
+  const lrFigStrOk = hasAll(lrFig, ['>T25-04<', 'class="load-ring"', 'load-ring is-sm', 'role="progressbar"', 'aria-label="正在加载"', 'aria-hidden="true"', 'viewBox="0 0 48 48"']) && !lrFig.includes('aria-valuenow');
+  row('T25-04', 'gallery 有 T25-04 样片（多站位 + ARIA 齐）且样片内 aria-valuenow 为 0', '7 串齐 · aria-valuenow 0', lrFigStrOk ? '符合' : '不符', lrFigStrOk ? '通过' : '不通过');
 })();
 
 /* ---------- 输出 ---------- */

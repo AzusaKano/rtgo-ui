@@ -1,6 +1,6 @@
 {
   "name": "rtgo-slate",
-  "version": "v1.42",
+  "version": "v1.43",
   "private": false,
   "description": "RTGo_slate 移动端设计系统（令牌 / 组件 / 底座 / 行为 / 片段与模板）",
   "license": "BSD-3-Clause",

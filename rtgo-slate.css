@@ -3489,3 +3489,32 @@ button::after{display:none;width:0;height:0;border:0}
 .dtp-press-round{background:var(--press);transform:scale(.96);transition:transform var(--dur-press) var(--ease-press)}
 .dtp-press-scale{transform:scale(.96);transition:transform var(--dur-press) var(--ease-press)}
 .snp-press{background:var(--press);transform:scale(.96);transition:transform var(--dur-press) var(--ease-press)}
+
+/* ===== T26-01 轻提示（自建）=====
+   常驻单节点：空即不显示（:empty），文本由运行时写入；挂在 .app 之外（与 .menu-layer 同级），
+   层级站在菜单层之上（--z-topbar + 2）；不接指针（pointer-events:none）。
+   表面随主题走：--card 底 + --text 字；1px --border 与 --shadow-menu 让它浮起来（同 T24 浮起块档）。 */
+.toast{position:fixed;left:0;right:0;bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)) + var(--page-pad));
+  z-index:calc(var(--z-topbar) + 2);box-sizing:border-box;width:fit-content;max-width:min(calc(100% - 28px),var(--dialog-max));margin:0 auto;
+  padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-inner);background:var(--card);color:var(--text);
+  font-size:var(--fs-sub-13);font-weight:700;line-height:1.45;box-shadow:var(--shadow-menu);pointer-events:none;
+  animation:toast-in var(--dur-fade) ease-out both}
+.toast:empty{display:none}
+.toast.is-leaving{animation:toast-out var(--dur-fade) ease-in both}
+.toast.is-dockless{bottom:calc(max(env(safe-area-inset-bottom),var(--nav-bar-height,0px)) + var(--page-pad))}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(4px)}}
+
+/* ===== T25-04 不确定加载环（自建）=====
+   一次网络在途的「站位」：一只 24 的环落在调用方给的站位上（顶栏动作位 / 行尾 / 行内），
+   不接 --p、没有百分比。--fill 整环轨道 + --brand-ink 一段圆头弧（同 T25-02 的 svg + stroke 口径）：
+   弧从起点冒出、越转越长、再边转边收短；整环匀速旋转。周期 --load-spin（默认 1.5s），请求结束即摘。
+   circle+circle 的静态 stroke-dasharray 是减弱动效（底座全局把时长归零）时的落点：一段 27% 的静止弧。 */
+.load-ring{display:inline-block;flex:0 0 auto;width:24px;height:24px;vertical-align:middle}
+.load-ring svg{display:block;width:100%;height:100%;animation:load-ring-rot var(--load-spin,1.5s) linear infinite}
+.load-ring circle{fill:none;stroke:var(--fill);stroke-width:4;stroke-linecap:round}
+.load-ring circle+circle{stroke:var(--brand-ink);stroke-dasharray:34,150;animation:load-ring-dash var(--load-spin,1.5s) ease-in-out infinite}
+.load-ring.is-sm{width:16px;height:16px}
+.load-ring.is-sm circle{stroke-width:4.5}
+@keyframes load-ring-rot{to{transform:rotate(1turn)}}
+@keyframes load-ring-dash{0%{stroke-dasharray:1,150;stroke-dashoffset:0}50%{stroke-dasharray:90,150;stroke-dashoffset:-35}100%{stroke-dasharray:90,150;stroke-dashoffset:-124}}
