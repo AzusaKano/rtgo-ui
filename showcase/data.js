@@ -313,7 +313,7 @@ window.SHOWCASE = {
 
   about: {
     app: '0.2.1',
-    assets: 'v1.43',
+    assets: 'v1.44',
     shape: '单栏 · 双栏（≥790）',
     privacy: '本地静态示例，不上报任何信息。',
     license: '../LICENSE'

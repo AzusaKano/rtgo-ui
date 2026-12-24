@@ -1630,6 +1630,108 @@ button{cursor:pointer;pointer-events:auto}
 </div>
 <!-- FRAG:settings-row:end -->
     </figure>
+<figure class="g-spec" id="spec-T17-20">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T17-20</span></summary><span class="g-cls">.work-row .work-row-head .work-row-title .work-row-foot .work-row-author .work-row-time</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div class="set-list" style="margin-bottom:0">
+      <button type="button" class="work-row" data-hover-class="press-flat">
+        <div class="work-row-head"><span class="work-row-title">潮汐之间：北方海岛慢游记</span><span class="tag">连载中</span></div>
+        <div class="work-row-foot"><span class="work-row-author">林渡 · 授权转载</span><span class="work-row-time">12-24 更新</span><span class="tag">游记</span></div>
+      </button>
+      <button type="button" class="work-row" data-hover-class="press-flat">
+        <div class="work-row-head"><span class="work-row-title">短标题</span></div>
+        <div class="work-row-foot"><span class="work-row-author">夜航员</span><span class="work-row-time">昨天</span></div>
+      </button>
+      <button type="button" class="work-row" data-hover-class="press-flat">
+        <div class="work-row-head"><span class="work-row-title">TheExtraordinarilyLongUnbrokenTitleWithoutAnySpacesOrSeparators2026</span><span class="tag brand">连载中</span></div>
+        <div class="work-row-foot"><span class="work-row-time">12-20 更新</span><span class="tag">科幻</span></div>
+      </button>
+    </div>
+  </div>
+  <p class="g-hint">书名与状态签同处首行、分类签放底行右端，空槽节点不渲染；无封面无尾箭头，整行 button 承接键盘与行按压底色。</p>
+</figure>
+<figure class="g-spec" id="spec-T17-21">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T17-21</span></summary><span class="g-cls">.cover .cover-sm .cover-ph .cover-img</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px">
+      <div style="width:104px"><div class="cover"><div class="cover-ph" aria-hidden="true">潮</div></div><div class="set-sub" style="margin-top:6px">大封面占位</div></div>
+      <div style="width:104px"><div class="cover"><img class="cover-img" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20260%22%3E%3Crect%20width%3D%22400%22%20height%3D%22260%22%20fill%3D%22%233970e5%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22180%22%20width%3D%22400%22%20height%3D%2280%22%20fill%3D%22%23244da3%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22130%22%20r%3D%2264%22%20fill%3D%22%23E8EEFB%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2232%22%20width%3D%2296%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23E8EEFB%22%2F%3E%3C%2Fsvg%3E"></div><div class="set-sub" style="margin-top:6px">有图裁切满铺</div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div><div class="cover cover-sm"><div class="cover-ph" aria-hidden="true">阅</div></div><div class="set-sub" style="margin-top:6px">46×62 空题兜底</div></div>
+        <div class="detail-top" style="margin:0"><div class="cover cover-sm"><div class="cover-ph" aria-hidden="true">潮</div></div><div style="min-width:0"><div class="detail-name">详情头封面占位</div><div class="set-sub" style="margin-top:4px">76×102 档位</div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">.cover 与 .cover-sm 基座声明不动；占位与加载中同为静态 .cover-ph，就绪后替换为 img.cover-img，失败换回 .cover-ph；字档按既有容器分 16/21/24 三档。</p>
+</figure>
+<figure class="g-spec" id="spec-T17-22">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T17-22</span></summary><span class="g-cls">.detail-actions .detail-toggle .btn-primary .glyph-bookmark .glyph-favorite .glyph-favorite-on .load-ring .is-sm .has-pre-ring .facts-plain .fact-plain</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page" style="padding-left:14px;padding-right:14px;display:flex;flex-direction:column;gap:14px">
+    <div>
+      <div class="detail-actions" role="group" aria-label="作品操作">
+        <button type="button" class="btn-primary" data-hover-class="press-scale">开始阅读</button>
+        <button type="button" class="detail-toggle" aria-pressed="false" data-hover-class="press-scale"><span class="glyph glyph-bookmark" aria-hidden="true"></span>加入书架</button>
+        <button type="button" class="detail-toggle" aria-pressed="false" data-hover-class="press-scale"><span class="glyph glyph-favorite" aria-hidden="true"></span>收藏</button>
+      </div>
+      <div class="facts-plain" aria-label="作品数据">
+        <div class="fact-plain"><span class="k">点击</span><span class="v">128000</span></div>
+        <div class="fact-plain"><span class="k">收藏</span><span class="v">3412</span></div>
+        <div class="fact-plain"><span class="k">评分</span><span class="v">9.4</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="set-sub" style="margin-bottom:6px">带图标胶囊 · 开启态</div>
+      <div class="detail-actions" role="group" aria-label="作品操作开启态示例">
+        <button type="button" class="btn-primary" data-hover-class="press-scale">继续阅读</button>
+        <button type="button" class="detail-toggle" aria-pressed="true" data-hover-class="press-scale"><span class="glyph glyph-bookmark" aria-hidden="true"></span>已在书架</button>
+        <button type="button" class="detail-toggle" aria-pressed="true" data-hover-class="press-scale"><span class="glyph glyph-favorite-on" aria-hidden="true"></span>已收藏</button>
+      </div>
+    </div>
+    <div>
+      <div class="set-sub" style="margin-bottom:6px">纯文字胶囊 · 关/开两态</div>
+      <div class="detail-actions" role="group" aria-label="纯文字胶囊示例" data-b3-text-only>
+        <button type="button" class="btn-primary" data-hover-class="press-scale">继续阅读</button>
+        <button type="button" class="detail-toggle" aria-pressed="false" data-hover-class="press-scale">加入书架</button>
+        <button type="button" class="detail-toggle" aria-pressed="true" data-hover-class="press-scale">已收藏</button>
+      </div>
+    </div>
+    <div>
+      <div class="set-sub" style="margin-bottom:6px">开启态蓝胶囊内嵌 16 环（通用在途模式）</div>
+      <div class="detail-actions" role="group" aria-label="按钮在途示例">
+        <button type="button" class="btn-primary" data-hover-class="press-scale">继续阅读</button>
+        <button type="button" class="detail-toggle has-pre-ring" aria-pressed="true" data-hover-class="press-scale"><span class="load-ring is-sm" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span>已在书架</button>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">主钮撑满剩余宽；翻转钮为灰底胶囊↔实心品牌蓝胶囊，图标是可选子槽，带图标与纯文字共用同一套样式；开态蓝胶囊内嵌环时轨道与弧转白保持可辨。</p>
+</figure>
+<figure class="g-spec" id="spec-T17-23">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T17-23</span></summary><span class="g-cls">.offline-bar .offline-act .offline-list .offline-box .offline-status</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div class="offline-bar"><span class="set-title">目录</span><button type="button" class="offline-act"><span class="glyph glyph-download-bare" aria-hidden="true"></span>离线</button></div>
+    <div class="sheet-mask" style="position:relative;inset:auto;height:540px;margin-top:12px;border-radius:var(--radius-card);overflow:hidden">
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="offline-demo-title" style="height:100%;animation:none">
+        <div class="sheet-head"><div class="sheet-title" id="offline-demo-title">离线</div><button type="button" class="sheet-close" aria-label="关闭离线弹层" data-hover-class="press"><span class="glyph glyph-close"></span></button></div>
+        <div class="offline-bar"><span>队列 3 话 · 已缓存 128 MB</span><button type="button" class="offline-act">停止</button></div>
+        <div class="offline-bar"><span>勾选要下载的内容</span><button type="button" class="offline-act">全选</button></div>
+        <div class="offline-list screen-scroll">
+          <label class="set-row" data-preview-group-head="g1"><span class="set-main"><span class="set-title">第一卷</span></span><span class="offline-status">已选 1/3</span><span class="offline-box"><input type="checkbox" aria-label="全选第一卷"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row is-picked" data-offline-state="none" data-preview-group="g1"><span class="set-main"><span class="set-title">第 1 话 海边的来信</span></span><span class="offline-box"><input type="checkbox" checked aria-label="勾选第 1 话 海边的来信"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row" data-offline-state="none" data-preview-group="g1"><span class="set-main"><span class="set-title">第 2 话 夜行列车</span></span><span class="offline-box"><input type="checkbox" aria-label="勾选第 2 话 夜行列车"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row" data-offline-state="failed" data-preview-group="g1"><span class="set-main"><span class="set-title">第 3 话 信号盲区</span></span><span class="offline-status">上次失败</span><span class="offline-box"><input type="checkbox" aria-label="勾选第 3 话 信号盲区"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row" data-offline-state="queued"><span class="set-main"><span class="set-title">第 4 话 潮汐表</span></span><span class="offline-status">排队中</span><span class="offline-box"><input type="checkbox" disabled aria-label="第 4 话 潮汐表"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row" data-offline-state="running"><span class="set-main"><span class="set-title">第 5 话 逆风</span></span><span class="offline-status">下载中</span><span class="offline-box"><input type="checkbox" disabled aria-label="第 5 话 逆风"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+          <label class="set-row" data-offline-state="done"><span class="set-main"><span class="set-title">第 6 话 归港</span></span><span class="offline-status">已下载</span><span class="offline-box"><input type="checkbox" disabled aria-label="第 6 话 归港"><span class="nb-row-chk is-hollow" aria-hidden="true"><span class="check-glyph"></span></span></span></label>
+        </div>
+        <div style="margin-top:14px;flex:0 0 auto">
+          <button type="button" class="btn-primary" style="width:100%">下载 1 话 · 约 13 MB</button>
+          <button type="button" class="offline-act is-danger" style="width:100%;margin-top:4px">删除离线内容（12 话 · 156 MB）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">复用 T12-06b 空心圆环勾：未选为空心圆环，选中为品牌实心圆勾；不可勾行是灰底圆槽且行文字不淡；组勾纯二态，全选才亮圆勾，部分选用空圆环加「已选 k/n」表意。正式接入用 data-rtgo-sheet="offline" 配 RTGo.sheet 开合。</p>
+</figure>
   </div>
 </section>
 
@@ -2282,6 +2384,18 @@ button{cursor:pointer;pointer-events:auto}
         <p class="g-hint">back / close 的字符类已全部从资产清出（v1.37 清掉最后三个 <code>.sd-close-x</code> / <code>.nb-sheet-close-x</code> / <code>.ig-close-x</code>），外壳用 <code>color:var(--text-strong)</code> 承墨、图标走 currentColor；上面只留图形版样片，<b>新页面一律用图形版</b>。</p>
       </div>
     </figure>
+<figure class="g-spec" id="spec-T18-66">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T18-66</span></summary>
+    <span class="g-cls">.glyph .glyph-toc .glyph-toc-bare .bn-ico .toc</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px"><span class="glyph glyph-toc" aria-hidden="true"></span><span>主档 24</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="glyph glyph-toc-bare" aria-hidden="true"></span><span>裸档 20</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="bn-ico toc" aria-hidden="true"></span><span>底栏档</span></div>
+    </div>
+  </div>
+  <p class="g-hint">三横线加行首实心圆点，与文件夹（T18-59 / T18-60）和书签（T18-48）区分；三档同一几何串，只改描边与底栏缩放。</p>
+</figure>
   </div>
 </section>
 
@@ -2409,6 +2523,164 @@ button{cursor:pointer;pointer-events:auto}
   </div>
 </section>
 
+<section class="g-sec" id="s-t27">
+  <h2><span class="g-secid">T27</span> 阅读器族（自建）</h2>
+  <p class="g-note">沉浸阅读：外壳让上下 chrome 可整条收起且不截留焦点，分页舞台只承载当前页，页码滑杆包原生 range 做直跳与拖动预览，章内位置恢复是不占件号的版式参考与行为契约。</p>
+  <div class="g-grid">
+<figure class="g-spec is-wide" id="spec-T27-01">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T27-01</span></summary>
+    <span class="g-cls">.reader-shell .reader-scroll .reader-paged .reader-top .reader-top-bar .reader-bottom .reader-tools .reader-tool .reader-info</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start">
+      <div class="reader-shell" style="height:468px;width:100%;max-width:320px;flex:0 1 320px;border:1px solid var(--border);border-radius:var(--radius-box)">
+        <div class="reader-scroll">
+          <h3 class="h2" style="margin:0 0 10px">第1章 洗发水之谜</h3>
+          <p style="margin:0 0 10px;font-size:var(--fs-body-15);line-height:1.8">和往常一样，结束一天课程的杨雨绫回到宿舍房间。和往常一样，杨雨绫走进浴室，准备舒服地享受淋浴的过程。</p>
+          <p style="margin:0 0 10px;font-size:var(--fs-body-15);line-height:1.8">就在这时，杨雨绫察觉到了一些不一样之处。放在架子上的洗发水消失了。塑料瓶罐当然不可能自己长翅膀飞走，于是杨雨绫回到房间内，向先一步回到宿舍的舍友问道：</p>
+          <p style="margin:0 0 14px;font-size:var(--fs-body-15);line-height:1.8">「锦涵啊，你有看到我的洗发水吗？」</p>
+          <div class="actions">
+            <button type="button" class="btn-secondary" disabled>已经是第一章</button>
+            <button type="button" class="btn-primary">下一章</button>
+          </div>
+        </div>
+        <header class="reader-top">
+          <div class="reader-top-bar">
+            <button type="button" class="back" aria-label="返回"><span class="glyph glyph-back" aria-hidden="true"></span></button>
+            <div class="topbar-main set-main">
+              <div class="set-title">第1章 洗发水之谜</div>
+              <div class="set-sub">第0卷 · 番外集</div>
+            </div>
+            <button type="button" class="topbar-action">作品详情</button>
+          </div>
+          <div class="progress-line" role="progressbar" aria-label="章内阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" style="--p:42%"><i></i></div>
+        </header>
+        <footer class="reader-bottom">
+          <div class="reader-tools" style="--reader-tools-n:4">
+            <button type="button" class="reader-tool"><span class="glyph glyph-toc" aria-hidden="true"></span><span>目录</span></button>
+            <button type="button" class="reader-tool" aria-pressed="true"><span class="glyph glyph-bookmark" aria-hidden="true"></span><span>书签</span></button>
+            <div class="reader-info">12 / 38</div>
+            <button type="button" class="reader-tool"><span class="glyph glyph-settings" aria-hidden="true"></span><span>设置</span></button>
+          </div>
+        </footer>
+      </div>
+      <div class="reader-shell" data-chrome="off" style="height:468px;width:100%;max-width:320px;flex:0 1 320px;border:1px solid var(--border);border-radius:var(--radius-box)">
+        <div class="reader-paged">
+          <article style="height:100%;box-sizing:border-box;padding:24px 20px;overflow:hidden">
+            <h3 class="h2" style="margin:0 0 10px">第1章 洗发水之谜</h3>
+            <p style="margin:0 0 10px;font-size:var(--fs-body-15);line-height:1.8">「诶，是说放在架子下层的那个瓶子吗…？」正坐在椅子上看着书的锦涵微微抬起头，侧着看向杨雨绫。</p>
+            <p style="margin:0 0 10px;font-size:var(--fs-body-15);line-height:1.8">「嗯。」</p>
+            <p style="margin:0 0 10px;font-size:var(--fs-body-15);line-height:1.8">「因为已经用完了，所以今天打扫的时候我扔掉了。」</p>
+            <p style="margin:0;font-size:var(--fs-body-15);line-height:1.8">「虽然确实没剩多少但其实还没用完噢。」</p>
+          </article>
+        </div>
+        <header class="reader-top">
+          <div class="reader-top-bar">
+            <button type="button" class="back" aria-label="返回"><span class="glyph glyph-back" aria-hidden="true"></span></button>
+            <div class="topbar-main set-main">
+              <div class="set-title">第1章 洗发水之谜</div>
+              <div class="set-sub">第0卷 · 番外集</div>
+            </div>
+            <button type="button" class="topbar-action">作品详情</button>
+          </div>
+          <div class="progress-line" role="progressbar" aria-label="章内阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" style="--p:42%"><i></i></div>
+        </header>
+        <footer class="reader-bottom">
+          <div class="reader-tools" style="--reader-tools-n:4">
+            <button type="button" class="reader-tool"><span class="glyph glyph-toc" aria-hidden="true"></span><span>目录</span></button>
+            <button type="button" class="reader-tool" aria-pressed="true"><span class="glyph glyph-bookmark" aria-hidden="true"></span><span>书签</span></button>
+            <div class="reader-info">12 / 38</div>
+            <button type="button" class="reader-tool"><span class="glyph glyph-settings" aria-hidden="true"></span><span>设置</span></button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">左：滚动模式，chrome 开（顶栏 58 + 进度线 3 + 边框 1 = 62；工具格 --reader-tools-n:4，第 2 格开态，第 3 格只读读数，底部 .actions 复用主 / 次钮做章末区）。右：分页模式，data-chrome="off" 后 chrome 节点滑出壳外不可见、不接指针、退出 Tab 序（样片照常摆出节点），正文槽 .reader-paged 交给 T27-02。</p>
+</figure>
+<figure class="g-spec is-wide" id="spec-T27-02">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T27-02</span></summary>
+    <span class="g-cls">.paged-stage .paged-page .paged-sr</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div class="paged-stage" role="region" aria-label="第 2 页，共 5 页" tabindex="0" style="height:264px;max-width:340px;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-box);background:var(--bg)">
+      <div class="paged-page" style="box-sizing:border-box;padding:18px 20px">
+        <h3 class="h2" style="margin:0 0 10px">第1章 洗发水之谜</h3>
+        <p style="margin:0 0 8px;font-size:var(--fs-body-15);line-height:1.8">「锦涵啊，你有看到我的洗发水吗？」</p>
+        <p style="margin:0 0 8px;font-size:var(--fs-body-15);line-height:1.8">「诶，是说放在架子下层的那个瓶子吗…？」正坐在椅子上看着书的锦涵微微抬起头，侧着看向杨雨绫。</p>
+        <p style="margin:0;font-size:var(--fs-body-15);line-height:1.8">「嗯。」</p>
+      </div>
+      <button type="button" class="paged-sr">上一页</button>
+      <button type="button" class="paged-sr">下一页</button>
+    </div>
+  </div>
+  <p class="g-hint">样片是宿主交给分页槽的一页：舞台不画分区框线 / 色块（分区按容器左 / 中 / 右各 1/3 判点击），不套滚动容器，无过渡无关键帧（±1 与远距都立即落位）；两枚 .paged-sr 是视觉隐藏的原生按钮，供读屏与键盘到达。页码读数在 T27-01 的 .reader-info 格。</p>
+</figure>
+<figure class="g-spec is-wide" id="spec-T27-03">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">T27-03</span></summary>
+    <span class="g-cls">.page-slider .page-tip .is-dragging</span><span class="g-src">自建</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-end">
+      <div class="reader-bottom" style="position:relative;width:300px;border:1px solid var(--border);border-radius:var(--radius-box);background:var(--card);border-top:0;padding-top:10px">
+        <div class="page-slider">
+          <div class="page-tip" aria-hidden="true" style="left:93px">12 / 38</div>
+          <input type="range" min="1" max="38" value="12" step="1" aria-label="页码" aria-valuetext="第 12 页，共 38 页" style="--ps:29.73%">
+        </div>
+        <div class="reader-tools" style="--reader-tools-n:2">
+          <button type="button" class="reader-tool"><span class="glyph glyph-toc" aria-hidden="true"></span><span>目录</span></button>
+          <div class="reader-info">12 / 38</div>
+        </div>
+      </div>
+      <div class="reader-bottom" style="position:relative;width:300px;border:1px solid var(--border);border-radius:var(--radius-box);background:var(--card);border-top:0;padding-top:10px">
+        <div class="page-slider is-dragging">
+          <div class="page-tip" aria-hidden="true" style="left:93px">12 / 38</div>
+          <input type="range" min="1" max="38" value="12" step="1" aria-label="页码" aria-valuetext="第 12 页，共 38 页" style="--ps:29.73%">
+        </div>
+        <div class="reader-tools" style="--reader-tools-n:2">
+          <button type="button" class="reader-tool"><span class="glyph glyph-toc" aria-hidden="true"></span><span>目录</span></button>
+          <div class="reader-info">12 / 38</div>
+        </div>
+      </div>
+      <div class="reader-bottom" style="position:relative;width:300px;border:1px solid var(--border);border-radius:var(--radius-box);background:var(--card);border-top:0;padding-top:10px">
+        <div class="page-slider">
+          <div class="page-tip" aria-hidden="true">1 / 1</div>
+          <input type="range" min="1" max="1" value="1" step="1" aria-label="页码" aria-valuetext="第 1 页，共 1 页" disabled style="--ps:0%">
+        </div>
+        <div class="reader-tools" style="--reader-tools-n:2">
+          <button type="button" class="reader-tool"><span class="glyph glyph-toc" aria-hidden="true"></span><span>目录</span></button>
+          <div class="reader-info">1 / 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">三态：常规（无气泡）；拖动中 .is-dragging（气泡是浮起小卡配方，left 由宿主脚本按滑块居中并夹在两端内，aria-hidden）；仅一页 total=1（原生 disabled + 读数 1 / 1，不弹气泡）。样片里 .reader-bottom 用内联 position:relative 贴进画框，正式页面不保留。</p>
+</figure>
+<figure class="g-spec is-wide" id="spec-reader-restore-pattern">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">版式参考</span></summary>
+    <span class="g-cls">0 新类 · 复用 .set-list / .set-row / .set-main / .set-title / .set-sub / .tag</span><span class="g-src">组合参考</span></details></figcaption>
+  <div class="g-stage bg-page">
+    <div class="set-list">
+      <div class="set-row">
+        <div class="set-main"><div class="set-title">① 等待布局</div><div class="set-sub">rAF 重试读 maxScroll = scrollHeight - clientHeight，> 0 才落位；最多 30 帧仍为 0 就放弃，不写 scrollTop</div></div>
+        <span class="tag">rAF ≤ 30 帧</span>
+      </div>
+      <div class="set-row">
+        <div class="set-main"><div class="set-title">② 首次落位</div><div class="set-sub">y = round(percent × maxScroll)，用 scrollTo({ top, behavior: 'instant' }) 瞬时直写</div></div>
+        <span class="tag">instant</span>
+      </div>
+      <div class="set-row">
+        <div class="set-main"><div class="set-title">③ 漂移重落</div><div class="set-sub">落位后 1500ms 观察窗每 100ms 读一次：maxScroll 变大且 scrollTop 仍贴着上次写入值（±1px）→ 按新高度重落；没变不重写</div></div>
+        <span class="tag">1500ms / 100ms</span>
+      </div>
+      <div class="set-row">
+        <div class="set-main"><div class="set-title">④ 用户优先与清理</div><div class="set-sub">滚轮 / 触摸移动 / 滚动键 / 按下容器即让权；让权或观察窗结束立即取消 rAF、清 interval、摘下全部监听，不再写 scrollTop</div></div>
+        <span class="tag brand">让权即停</span>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">版式参考不占件号（0 新类 0 CSS 0 JS）：恢复目标容器由宿主传入（多数即 T27-01 的滚动正文槽），percent 取宿主自己的持久化；完整六步契约与可调参数见组件手册「章内阅读位置恢复模式」。</p>
+</figure>
+  </div>
+</section>
+
 <section class="g-sec" id="s-async-pattern">
   <h2><span class="g-secid">版式参考</span> 异步四态（不占件号）</h2>
   <p class="g-note">槽位根挂 data-async-state，五选一、只渲染其一；零件全部复用既有骨架与状态卡，0 新类。</p>
@@ -2441,6 +2713,31 @@ button{cursor:pointer;pointer-events:auto}
   </div>
   <p class="g-hint">四态互斥、一次只出现一段；重试与首次加载共用同一个 reload()；整槽位用四态，已有内容只刷新用 T25-04 环</p>
 </figure>
+<figure class="g-spec" id="spec-btn-loading-pattern">
+  <figcaption class="g-tag"><details class="g-meta"><summary><span class="g-id">版式参考</span></summary><span class="g-cls">.load-ring .is-sm .has-pre-ring .btn-primary .btn-secondary .is-disabled</span><span class="g-src">组合参考</span></details></figcaption>
+  <div class="g-stage bg-page" style="padding-left:14px;padding-right:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <div>
+        <div class="set-sub" style="margin-bottom:6px">① 文前 16 环 + 文案 + 原生置灰</div>
+        <button type="button" class="btn-primary has-pre-ring" disabled><span class="load-ring is-sm" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span>处理中…</button>
+      </div>
+      <div>
+        <div class="set-sub" style="margin-bottom:6px">② 24 环整替（aria-label 保留动作名）</div>
+        <div style="display:flex"><button type="button" class="btn-secondary" aria-label="正在查询"><span class="load-ring" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span></button></div>
+      </div>
+      <div>
+        <div class="set-sub" style="margin-bottom:6px">③ 文前 16 环 + 文案 + .is-disabled</div>
+        <div style="display:flex"><button type="button" class="btn-secondary has-pre-ring is-disabled"><span class="load-ring is-sm" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20"/></svg></span>加入书架</button></div>
+      </div>
+      <div>
+        <div class="set-sub" style="margin-bottom:6px">④ 不加环，仅换文案与 aria-disabled</div>
+        <div style="display:flex"><button type="button" class="btn-secondary" aria-disabled="true">处理中…</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="g-hint">环、文案、置灰与提示可按需组合，非固定套餐；整替纯环时按钮用 aria-label 保留动作名，环本身对读屏隐藏。</p>
+</figure>
+
 </section>
 
 <section class="g-sec" id="s-t19">

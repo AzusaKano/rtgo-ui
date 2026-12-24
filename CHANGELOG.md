@@ -3,6 +3,17 @@
 > 格式：版本 · 日期 · 变更（按件号表 T-ID 锚定）。**ID 永不复用**：某件被否决升级 A 时改表不改号。
 > 破坏性变更标 ⚠。
 
+## v1.44 — 2026-12-25（作品 / 封面 / 详情 / 离线 / 阅读器通用件与目录图形件）
+
+本版新增 8 个件号（组件 7 件与图形件 1 枚）及两套不占件号的模式契约，补齐顶栏文字动作透明底，CSS 打包体积上限改为预算制管理。
+
+- **作品 / 封面 / 详情 / 离线（T17-20～T17-23）**：`T17-20` 作品行 `.work-row`（标题 `--fs-body-15` / 700 / 两行截断，头行与底行信息排布，`.press-flat` 与 `:active` 按压铺 `--press`）；`T17-21` 封面占位与回落 `.cover-ph`（复用 `.cover` / `.cover-sm` 外框基座，`100%` 宽高随框、`--fill` 底、`--text-strong` 首字占位、1px `--border` 描边，`border-radius:inherit`）；`T17-22` 详情操作块 `.detail-actions` 与胶囊开关 `.detail-toggle`（44px 高全圆胶囊，关态 `--fill` 底 `--text` 字、开态 `aria-pressed="true"` 实心 `--brand` 底 `#fff` 字，图标为可选 16px `.glyph` 子槽与纯文字共用同一套规则；主按钮沿用 `.btn-primary`）；`T17-23` 离线下载界面 `.offline-bar` / `.offline-act` / `.offline-list` / `.offline-status` / `.offline-box`（勾选复用 `T12-06b` `.nb-row-chk.is-hollow` 圆环勾，透明原生 checkbox 覆盖驱动显隐；组勾二态：全选亮勾、部分选空环；不可勾行画 `--fill` 灰底圆槽、行文字不降透明度；失败状态文字走 `--danger`）。
+- **阅读器（`T27` 阅读器族，自建）**：`T27-01` 阅读器外壳 `.reader-shell`（`isolation:isolate` 壳内层级；`.reader-scroll` 唯一滚动容器与 `.reader-paged` 分页槽并列；`.reader-top` / `.reader-bottom` 与壳统一 `var(--bg)` 底、1px `--border-weak` 分隔，顶栏 `.reader-top-bar` 58px 内容盒，底栏 `.reader-tools` 参数列数 `.reader-tool` 普通钮 / `aria-pressed` 开启钮与 `.reader-info` 只读格；`data-chrome="off"` 收起态同时隐藏指针命中、焦点与上下滑出，顶栏文字动作仅保留回跳详情类入口，目录只放底栏）；`T27-02` 分页正文与翻页控制 `.paged-stage` / `.paged-page` / `.paged-sr`（整页舞台、点按分区与键盘翻页行为契约、首末页边界与未知页数口径，不含文字自动分包引擎、末页不自动跨章）；`T27-03` 页码滑杆 `.page-slider`（原生 range 输入，轨道 `--ps` 进度渐变、`.is-dragging` 拖动态 `.page-tip` 气泡预览、松手提交 / 取消回滚与键盘步进契约，页数未知或 1 页禁用）。
+- **目录图形件 `T18-66`**：三档齐出——24 盒主档 `.glyph.glyph-toc`（stroke 2）、20 盒裸档 `.glyph-toc-bare`（stroke 2.4）、底栏档 `.bn-ico.toc`（scale 1.12 / stroke 1.607）；三档同一几何串：三行横线（y=6.8 / 12 / 17.2，x 10.4→19.3）加行首实心圆点（cx 6.3，r 1.1，`stroke=none`），与 T18 既有 mask 规范一致；`T27-01` 样片目录格使用 `.glyph-toc`。
+- **两套模式契约（不占件号）**：按钮在途组合模式（进度环复用 `T25-04` `.load-ring` 文前加环或内容整替、文案保留或换「处理中…」、原生 `disabled` 或 `.is-disabled` 置灰外观、宿主逻辑防重与 Toast 反馈五个维度自由叠加；资产提供 `.has-pre-ring` 间距、`:is()` 实心品牌底按钮白环描边适配与主 / 次钮 `.is-disabled` 作用域规则，0 新关键帧 0 新令牌，gallery 摆「版式参考」样片）；章内阅读位置恢复模式（0 新类、0 资产 JS，纯契约 + gallery 参考：键名独立读写分离、按最大可滚高度夹取落位、高度变大或变小均重落、观察窗口内不响应被动滚动、`overflow-anchor:none` 防浏览器自动锚定干扰，不调用也不写入既有 `scrollMemory`）。
+- **`T22-04` 顶栏文字动作**：`.topbar-action` 基类补 `background:transparent`，修复用原生 `<button>` 承载文字动作时露出浏览器默认按钮底色的问题；颜色、字号、高度与 `:active` 透明度不变，全局 `button` 重置未改。
+- **gallery / 文档 / 断言 / 体量与预算**：gallery 新增 T17-20～T17-23、T18-66、T27-01～T27-03 正式样片（新设 `#s-t27` 阅读器节）与按钮在途、位置恢复两张版式参考样片；件号表加 T27 节、T17-20～T17-23 与 T18-66 行；组件手册新增对应小节与两套模式契约；showcase 资产版本标 v1.44；断言 204 → 244（新增 40 条）；CSS 打包体积上限 30,000 → 34,000 B 并改为预算制（每期先报估算预算，实测超预算即停复核），JS 上限 15,000 B 不变。当前实测 `rtgo.min.css` min+gzip 30,845 B、`rtgo.min.js` min+gzip 7,058 B。
+
 ## v1.43 — 2026-12-23（通用件第一期 + 资产工程化）
 
 本版新增 T26 轻提示族与 T25-04 不确定加载环、异步四态版式，并收入资产工程化与相关修复。

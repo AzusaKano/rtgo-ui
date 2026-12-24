@@ -2495,7 +2495,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const zlib = require('zlib');
   const ROOT = path.join(HERE, '..');
   const entries = [
-    { src: 'rtgo-slate.css', out: 'rtgo.min.css', kind: 'css', limit: 30000 },
+    { src: 'rtgo-slate.css', out: 'rtgo.min.css', kind: 'css', limit: 34000 },
     { src: 'rtgo.js', out: 'rtgo.min.js', kind: 'js', limit: 15000 }
   ];
   const readIf = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
@@ -2554,8 +2554,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     if (gz > t.limit) sizeErrors.push(`${t.out} gzip ${gz} B > ${t.limit} B`);
     sizeNotes.push(`${t.kind.toUpperCase()} ${raw} B → gzip ${gz} B（≤${t.limit.toLocaleString('en-US')} B）`);
   });
-  row('打包·体积', 'min+gzip 门槛：默认入口 CSS ≤30,000 B，运行时 JS ≤15,000 B',
-    'CSS ≤30,000 B · JS ≤15,000 B',
+  row('打包·体积', 'min+gzip 预算：默认入口 CSS ≤34,000 B，运行时 JS ≤15,000 B',
+    'CSS ≤34,000 B · JS ≤15,000 B',
     sizeErrors.length ? sizeErrors.join(' ; ') : sizeNotes.join(' · '),
     sizeErrors.length ? '不通过' : '通过');
 
@@ -2715,6 +2715,323 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const lrFig = figOf('id="spec-T25-04"');
   const lrFigStrOk = hasAll(lrFig, ['>T25-04<', 'class="load-ring"', 'load-ring is-sm', 'role="progressbar"', 'aria-label="正在加载"', 'aria-hidden="true"', 'viewBox="0 0 48 48"']) && !lrFig.includes('aria-valuenow');
   row('T25-04', 'gallery 有 T25-04 样片（多站位 + ARIA 齐）且样片内 aria-valuenow 为 0', '7 串齐 · aria-valuenow 0', lrFigStrOk ? '符合' : '不符', lrFigStrOk ? '通过' : '不通过');
+})();
+
+/* B 类小批一：T17-20 / T17-21 / T17-22 / T17-23 + 按钮在途模式（20 条静态断言） */
+(function bClassSubBatch1Assertions() {
+  const clean = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
+    .replace(/\s*([{};])\s*/g, '$1').replace(/:\s+/g, ':').trim();
+  const cssAll = '}' + clean(componentsText);
+  const ruleBody = (sel) => {
+    const needle = '}' + sel + '{';
+    const i = cssAll.indexOf(needle);
+    if (i < 0) return null;
+    const e = cssAll.indexOf('}', i + needle.length);
+    return e < 0 ? null : cssAll.slice(i + needle.length, e);
+  };
+  const hasRule = (sel, ...decls) => {
+    const b = ruleBody(sel);
+    return b !== null && decls.every(d => b.includes(d));
+  };
+  const segOf = (fromMark, toMark) => {
+    const a = componentsText.indexOf(fromMark);
+    const b = toMark ? componentsText.indexOf(toMark, a + fromMark.length) : -1;
+    return a < 0 ? '' : clean(componentsText.slice(a, b < 0 ? componentsText.length : b));
+  };
+  const b1c = segOf('/* ===== T17-20 ', '/* ===== T17-21 ');
+  const b2c = segOf('/* ===== T17-21 ', '/* ===== T17-22 ');
+  const b3c = segOf('/* ===== T17-22 ', '/* ===== T17-23 ');
+  const b8c = segOf('/* ===== T17-23 ', '/* 按钮在途模式');
+  const patc = segOf('/* 按钮在途模式', '');
+  const figByMarker = (marker) => {
+    const i = galleryText.indexOf(marker);
+    if (i < 0) return '';
+    const s = galleryText.lastIndexOf('<figure', i);
+    const e = galleryText.indexOf('</figure>', i);
+    return s < 0 || e < 0 || e < i ? '' : galleryText.slice(s, e + 9);
+  };
+  const figOf = (domId) => figByMarker('id="' + domId + '"');
+  const stripTags = (h) => h.replace(/<[^>]*>/g, '');
+  const add = (id, item, master, ok) => row(id, item, master, ok ? '符合' : '不符', ok ? '通过' : '不通过');
+
+  // T17-20 ×4
+  add('T17-20', '作品行标题两行截断、可断词、可收缩', 'clamp2/anywhere/min-w0',
+    hasRule('.work-row-title', '-webkit-line-clamp:2', 'overflow-wrap:anywhere', 'min-width:0'));
+  add('T17-20', '作品行纵向排布、内距令牌与标签不缩', 'column/page-pad/flex:0 0 auto',
+    hasRule('.work-row', 'flex-direction:column', 'padding:12px var(--page-pad)') && hasRule('.work-row .tag', 'flex:0 0 auto'));
+  add('T17-20', '作品行透明底、按压档与焦点环在位', 'transparent/press/outline-offset',
+    b1c.includes('.work-row{') && hasRule('.work-row', 'background:transparent') &&
+    b1c.includes('.work-row.press-flat,.work-row:active{background:var(--press)}') &&
+    hasRule('.work-row:focus-visible', 'outline-offset:-2px'));
+  const f20 = figOf('spec-T17-20');
+  const b20Parts = f20.split('</button>');
+  add('T17-20', 'gallery T17-20 样片纯号登记且 button 无嵌套', 'T17-20/自建/无嵌套',
+    f20 !== '' && f20.includes('<span class="g-id">T17-20</span>') && f20.includes('<span class="g-src">自建</span>') &&
+    ['work-row-head', 'work-row-title', 'work-row-foot', 'work-row-author', 'work-row-time'].every(k => f20.includes(k)) &&
+    (f20.match(/<button\b/g) || []).length >= 1 && b20Parts.every(p => (p.match(/<button\b/g) || []).length <= 1));
+
+  // T17-21 ×4
+  add('T17-21', '封面占位面占满基座并绑定既有令牌', 'fill/text-strong/inherit/100%',
+    hasRule('.cover-ph', 'box-sizing:border-box', 'width:100%', 'height:100%', 'background:var(--fill)', 'color:var(--text-strong)', 'border-radius:inherit'));
+  const phBodies = ['.cover-ph', '.cover-sm .cover-ph', '.detail-top .cover-sm .cover-ph'].map(sel => ruleBody(sel) || '');
+  add('T17-21', '封面占位三档字号随容器且无固定像素宽高', '24/16/21 令牌字号 · 固定宽高0',
+    phBodies[0].includes('font-size:var(--fs-title-24)') && phBodies[1].includes('font-size:var(--fs-strong-16)') &&
+    phBodies[2].includes('font-size:var(--fs-title-21)') && phBodies.every(b => b !== '' && !/(?:^|;)(?:width|height):\d+px/.test(b) && !b.includes('aspect-ratio')));
+  add('T17-21', '封面图像裁切与 .cover/.cover-sm 基座原样在位', 'object-fit:cover + 基座尺寸不变',
+    hasRule('.cover-img', 'object-fit:cover') && hasRule('.cover', 'width:100%', 'aspect-ratio:3/4') && hasRule('.cover-sm', '46px', '62px'));
+  const f21 = figOf('spec-T17-21');
+  add('T17-21', 'gallery T17-21 样片登记且原 T17-17 参考样片未动', 'T17-21 样片齐 + T17-17 在',
+    f21 !== '' && f21.includes('<span class="g-id">T17-21</span>') && f21.includes('<span class="g-src">自建</span>') &&
+    f21.includes('cover-ph') && f21.includes('class="cover-img"') && figByMarker('<span class="g-id">T17-17（参考件·非核心）</span>').includes('picks'));
+
+  // T17-22 ×4
+  add('T17-22', 'B3 恰好 5 条规则且无 btn-secondary/虚线/aria-busy', '5 规则 · 0 覆写',
+    b3c !== '' && (b3c.match(/\{/g) || []).length === 5 && !b3c.includes('.btn-secondary') && !b3c.includes('dashed') && !b3c.includes('aria-busy'));
+  add('T17-22', 'B3 容器、主钮与胶囊基态声明齐全', 'flex/gap8/44高/灰胶囊',
+    hasRule('.detail-actions', 'display:flex', 'flex-wrap:nowrap', 'align-items:center', 'gap:8px') &&
+    hasRule('.detail-actions .btn-primary', 'min-width:0', 'padding:0 10px', 'font-size:var(--fs-body-14)', 'white-space:nowrap') &&
+    hasRule('.detail-toggle', 'display:inline-flex', 'gap:5px', 'height:44px', 'padding:0 12px', 'border-radius:var(--radius-pill)', 'background:var(--fill)', 'color:var(--text)'));
+  const b3Hex = (b3c.match(/#[0-9a-fA-F]{3,8}\b/g) || []).filter(h => h !== '#fff');
+  add('T17-22', 'B3 图标槽尺寸与开态蓝底白字、白字外零裸色', '16图标/margin0/brand/#fff',
+    hasRule('.detail-toggle .glyph', 'width:16px', 'height:16px', 'flex:0 0 auto', 'margin-right:0') &&
+    hasRule('.detail-toggle[aria-pressed=true]', 'background:var(--brand)', 'color:#fff') && b3Hex.length === 0);
+  const f22 = figOf('spec-T17-22');
+  const textOnlySeg = (() => { const i = f22.indexOf('data-b3-text-only'); if (i < 0) return ''; const s = f22.lastIndexOf('<div class="detail-actions"', i); const e = f22.indexOf('</div>', i); return s < 0 || e < 0 ? '' : f22.slice(s, e + 6); })();
+  const txtToggles = (textOnlySeg.match(/<button[^>]*class="detail-toggle[^"]*"[^>]*>[\s\S]*?<\/button>/g) || []);
+  add('T17-22', 'gallery T17-22 同时演示图标与纯文字两态、只摆蓝胶囊白环示例', '双组合 + 无灰胶囊环示例',
+    f22 !== '' && f22.includes('<span class="g-id">T17-22</span>') && f22.includes('<span class="g-src">自建</span>') && !f22.includes('btn-secondary') &&
+    txtToggles.length === 2 && !txtToggles[0].includes('glyph') && !txtToggles[1].includes('glyph') &&
+    txtToggles[0].includes('aria-pressed="false"') && txtToggles[1].includes('aria-pressed="true"') &&
+    f22.includes('glyph-bookmark') && f22.includes('detail-toggle has-pre-ring') && f22.includes('aria-pressed="true"') &&
+    !/detail-toggle has-pre-ring" aria-pressed="false"/.test(f22));
+
+  // T17-23 ×4
+  add('T17-23', 'B8 原生勾选驱动圆环显隐、灰底圆槽与焦点环在位', 'checked/disabled/focus-visible 四规则齐',
+    b8c !== '' && hasRule('.offline-box :checked+.nb-row-chk::before', 'display:none') &&
+    hasRule('.offline-box :checked+.nb-row-chk>*', 'visibility:visible') &&
+    hasRule('.offline-box :disabled+.nb-row-chk::before', 'background:var(--fill)', 'border-color:var(--border)') &&
+    hasRule('.offline-box :focus-visible+.nb-row-chk::before', 'outline:2px solid var(--brand)') &&
+    !b8c.includes('appearance:auto') && !b8c.includes('opacity:.45'));
+  add('T17-23', 'B8 纯二态且无行文字降透明度（全段 opacity 仅 2 处）', 'opacity:2处/无is-on/动作样式齐',
+    b8c !== '' && (b8c.match(/opacity:/g) || []).length === 2 && !b8c.includes('is-on') && !b8c.includes('aria-busy') &&
+    !b8c.includes('cursor:progress') && !b8c.includes('border-style') &&
+    hasRule('.offline-act', 'min-width:40px', 'min-height:40px', 'color:var(--text-strong)') &&
+    hasRule('.offline-act:active', 'opacity:.6') && hasRule('.offline-act.is-danger', 'color:var(--danger)'));
+  const f23 = figOf('spec-T17-23');
+  const disRows = [...f23.matchAll(/<label[^>]*data-offline-state="(queued|running|done)"[^>]*>[\s\S]*?<\/label>/g)].map(m => m[0]);
+  add('T17-23', 'gallery T17-23 二态组勾、禁用行不勾不铺 tint、文案无百分比与停止中', '已选1/3/3类禁用行/弹层ARIA齐',
+    f23 !== '' && f23.includes('<span class="g-id">T17-23</span>') && f23.includes('aria-label="全选第一卷"') &&
+    stripTags(f23).includes('已选 1/3') && disRows.length === 3 &&
+    disRows.every(r => /<input[^>]*\bdisabled\b/.test(r) && !/<input[^>]*\schecked\b/.test(r) && !/<label[^>]*\bis-picked\b/.test(r)) &&
+    !f23.includes('appearance:auto') && !f23.includes('is-on') && !stripTags(f23).includes('%') && !stripTags(f23).includes('停止中') &&
+    f23.includes('role="dialog"') && f23.includes('aria-modal="true"'));
+  add('T17-23', 'B8 失败状态红字精确在位且不可勾行 CSS 无输入类型外泄', 'failed 红字 + 复用类不动',
+    hasRule('.offline-list [data-offline-state=failed] .offline-status', 'color:var(--danger)') &&
+    cssAll.includes('.set-row.is-picked') && cssAll.includes('.nb-row-chk.is-hollow') && f23.includes('<span class="g-src">自建</span>'));
+
+  // 按钮在途-模式 ×4
+  add('按钮在途-模式', '按钮在途模式 5 条规则原文在位且无关键帧/裸色/aria-busy', '5 规则齐 · 0 违禁项',
+    patc !== '' && (patc.match(/\{/g) || []).length === 5 &&
+    patc.includes(':is(.btn-primary,.btn-secondary,.detail-toggle[aria-pressed=true]) .load-ring{align-self:center;flex:0 0 auto}') &&
+    patc.includes(':is(.btn-primary,.detail-toggle[aria-pressed=true]) .load-ring circle{stroke:currentColor;opacity:.28}') &&
+    patc.includes(':is(.btn-primary,.detail-toggle[aria-pressed=true]) .load-ring circle+circle{stroke:currentColor;opacity:1}') &&
+    patc.includes('.has-pre-ring .load-ring{margin-right:6px}') &&
+    patc.includes('.btn-primary.is-disabled,.btn-secondary.is-disabled{opacity:.5;pointer-events:none}') &&
+    !patc.includes('@keyframes') && !patc.includes('!important') && !patc.includes('aria-busy') && !patc.includes('border-style') &&
+    (patc.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length === 0);
+  const fPat = figOf('spec-btn-loading-pattern');
+  const patSvgs = fPat.match(/<svg\b[^>]*>/g) || [];
+  add('按钮在途-模式', '模式样片 4 组组合齐、纯文字版式参考标签、SVG 均隐藏读屏', '版式参考/4组/viewBox齐',
+    fPat !== '' && fPat.includes('<span class="g-id">版式参考</span>') && fPat.includes('<span class="g-src">组合参考</span>') &&
+    fPat.includes('btn-primary has-pre-ring') && fPat.includes('disabled') && fPat.includes('处理中…') &&
+    fPat.includes('aria-label="正在查询"') && fPat.includes('btn-secondary has-pre-ring is-disabled') && fPat.includes('aria-disabled="true"') &&
+    patSvgs.length === 3 && patSvgs.every(s => s.includes('viewBox="0 0 48 48"') && s.includes('aria-hidden="true"')));
+  const countSub = (hay, sub) => hay.split(sub).length - 1;
+  add('按钮在途-模式', 'gallery 静态锚点各唯一且模式 g-id 非 T 号', '4 新号各1 + 模式锚点1 + 纯文字 g-id',
+    ['spec-T17-20', 'spec-T17-21', 'spec-T17-22', 'spec-T17-23'].every(k => countSub(galleryText, 'id="' + k + '"') === 1) &&
+    countSub(galleryText, 'id="spec-btn-loading-pattern"') === 1 && !/<span class="g-id">T\d{2}/.test(fPat));
+  const manualNow = fs.readFileSync(path.join(HERE, '..', 'docs', '组件手册.md'), 'utf8');
+  const tableNow = fs.readFileSync(path.join(HERE, '..', '件号表.md'), 'utf8');
+  add('按钮在途-模式', '手册含模式小节/五旋钮/三须知，件号表不为模式立行', '手册齐 + 表无模式行/无T17-24',
+    manualNow.includes('### 按钮在途模式（版式参考 · 组合模式，不占件号）') &&
+    ['① 进度环', '② 按钮文案', '③ 置灰外观', '④ 防重执行', '⑤ Toast 反馈', '三条 Web 副作用须知'].every(k => manualNow.includes(k)) &&
+    ['### T17-20 ', '### T17-21 ', '### T17-22 ', '### T17-23 '].every(k => manualNow.includes(k)) &&
+    !/^\|\s*按钮在途/m.test(tableNow) && !tableNow.includes('T17-24'));
+})();
+
+/* B 类小批二：T27-01 / T27-02 / T27-03 + 章内阅读位置恢复模式（16 条静态断言） */
+(function bClassSubBatch2Assertions() {
+  const clean2 = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
+    .replace(/\s*([{};])\s*/g, '$1').replace(/:\s+/g, ':').trim();
+  const cssAll2 = '}' + clean2(componentsText);
+  const ruleBody2 = (sel) => {
+    const needle = '}' + sel + '{';
+    const i = cssAll2.indexOf(needle);
+    if (i < 0) return null;
+    const e = cssAll2.indexOf('}', i + needle.length);
+    return e < 0 ? null : cssAll2.slice(i + needle.length, e);
+  };
+  const hasRule2 = (sel, ...decls) => {
+    const b = ruleBody2(sel);
+    return b !== null && decls.every(d => b.includes(d));
+  };
+  const segOf2 = (fromMark, toMark) => {
+    const a = componentsText.indexOf(fromMark);
+    const b = toMark ? componentsText.indexOf(toMark, a + fromMark.length) : -1;
+    return a < 0 ? '' : clean2(componentsText.slice(a, b < 0 ? componentsText.length : b));
+  };
+  const b4c = segOf2('/* ===== T27-01 ', '/* ===== T27-02 ');
+  const b5c = segOf2('/* ===== T27-02 ', '/* ===== T27-03 ');
+  const b6c = segOf2('/* ===== T27-03 ', '/* ===== T17-20 ');
+  const figByMarker2 = (marker) => {
+    const i = galleryText.indexOf(marker);
+    if (i < 0) return '';
+    const s = galleryText.lastIndexOf('<figure', i);
+    const e = galleryText.indexOf('</figure>', i);
+    return s < 0 || e < 0 || e < i ? '' : galleryText.slice(s, e + 9);
+  };
+  const figOf2 = (domId) => figByMarker2('id="' + domId + '"');
+  const stripTags2 = (h) => h.replace(/<[^>]*>/g, '');
+  const count2 = (hay, sub) => hay.split(sub).length - 1;
+  const add2 = (id, item, master, ok) => row(id, item, master, ok ? '符合' : '不符', ok ? '通过' : '不通过');
+  const manualNow2 = fs.readFileSync(path.join(HERE, '..', 'docs', '组件手册.md'), 'utf8');
+  const tableNow2 = fs.readFileSync(path.join(HERE, '..', '件号表.md'), 'utf8');
+  const noHex2 = (s) => (s.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length === 0;
+
+  // T27-01 ×4
+  add2('T27-01', '阅读器壳隔离层叠且两正文模式在位（滚动唯一滚动容器，分页槽不套滚动）', 'isolation/scroll-y/paged overflow:hidden',
+    hasRule2('.reader-shell', 'position:relative', 'height:100%', 'overflow:hidden', 'isolation:isolate', 'background:var(--bg)', 'color:var(--text)') &&
+    hasRule2('.reader-scroll,.reader-paged', 'position:absolute', 'inset:0') &&
+    hasRule2('.reader-scroll', 'overflow-y:auto', 'overscroll-behavior:contain', 'padding:var(--topbar-h) var(--page-pad)', 'calc(var(--reader-bottom-h,64px) + env(safe-area-inset-bottom))') &&
+    hasRule2('.reader-paged', 'overflow:hidden') && !(ruleBody2('.reader-paged') || '').includes('auto'));
+  add2('T27-01', '上下 chrome 贴壳安全区、顶栏 58 内容盒与参数列工具格在位', 'z-dock/safe-area/58px/--reader-tools-n',
+    hasRule2('.reader-top,.reader-bottom', 'position:absolute', 'left:0', 'right:0', 'z-index:var(--z-dock)', 'background:var(--bg)', 'transition:transform var(--dur-screen) var(--ease-sheet),visibility var(--dur-screen)') &&
+    hasRule2('.reader-top', 'top:0', 'padding:env(safe-area-inset-top) var(--page-pad) 0', 'border-bottom:1px solid var(--border-weak)') &&
+    hasRule2('.reader-bottom', 'bottom:0', 'padding:4px var(--page-pad) env(safe-area-inset-bottom)', 'border-top:1px solid var(--border-weak)') &&
+    hasRule2('.reader-top-bar', 'display:flex', 'align-items:center', 'gap:12px', 'height:58px') &&
+    hasRule2('.reader-top-bar .set-title,.reader-top-bar .set-sub', 'overflow:hidden', 'white-space:nowrap', 'text-overflow:ellipsis') &&
+    hasRule2('.reader-tools', 'display:grid', 'repeat(var(--reader-tools-n,4),minmax(0,1fr))') &&
+    hasRule2('.reader-top-bar .topbar-action', 'flex:0 0 auto', 'white-space:nowrap') && hasRule2('.topbar-action', 'background:transparent'));
+  add2('T27-01', '工具格三型（可点 / 开态 / 只读）与 chrome 收起态硬约束在位且无关键帧裸色', 'press/brand-tint/info 700 + hidden/none/±100%',
+    hasRule2('.reader-tool', 'display:grid', 'place-items:center', 'gap:3px', 'min-height:52px', 'border-radius:var(--radius-inner)', 'background:transparent', 'color:var(--text)', 'font-size:var(--fs-micro-11)', 'font-weight:600', 'cursor:pointer') &&
+    hasRule2('.reader-tool:active', 'background:var(--press)') &&
+    hasRule2('.reader-tool[aria-pressed=true]', 'background:var(--brand-tint)', 'color:var(--brand-ink)') &&
+    hasRule2('.reader-info', 'display:grid', 'place-items:center', 'color:var(--text-2)', 'font-weight:700', 'font-variant-numeric:tabular-nums') &&
+    hasRule2('.reader-shell[data-chrome=off] .reader-top,.reader-shell[data-chrome=off] .reader-bottom', 'visibility:hidden', 'pointer-events:none') &&
+    hasRule2('.reader-shell[data-chrome=off] .reader-top', 'transform:translateY(-100%)') &&
+    hasRule2('.reader-shell[data-chrome=off] .reader-bottom', 'transform:translateY(100%)') &&
+    !(ruleBody2('.reader-info') || '').includes('cursor') && !(ruleBody2('.reader-info') || '').includes('background') &&
+    !/prefers-reduced-motion|@keyframes|!important|display:none/.test(b4c) && noHex2(b4c));
+  const f27a = figOf2('spec-T27-01');
+  add2('T27-01', 'gallery T27-01 样片：滚动开态 + 分页收起态两壳，顶栏作品详情 / 目录只在底栏一次，复用件齐且 info 非按钮', '两壳/开收两态/顶栏作品详情/目录唯一',
+    f27a !== '' && f27a.includes('<span class="g-id">T27-01</span>') && f27a.includes('<span class="g-src">自建</span>') &&
+    ['class="reader-shell"', 'class="reader-scroll"', 'data-chrome="off"', 'class="reader-paged"', 'class="reader-top"', 'class="reader-top-bar"', 'class="reader-bottom"', 'class="reader-tools"', 'class="reader-tool"', 'aria-pressed="true"', '<div class="reader-info">12 / 38</div>', 'class="progress-line"', 'aria-valuenow="42"', 'class="back"', 'glyph-back', 'class="topbar-action"', 'class="topbar-main set-main"', 'class="actions"', 'class="btn-secondary"', 'class="btn-primary"'].every(k => f27a.includes(k)) &&
+    /<button[^>]*class="btn-secondary" disabled>已经是第一章<\/button>/.test(f27a) &&
+    count2(f27a, 'class="reader-shell"') === 2 && count2(f27a, 'class="reader-bottom"') === 2 &&
+    count2(f27a, 'class="topbar-action">作品详情</button>') === 2 && count2(f27a, '<span>目录</span>') === 2 && !f27a.includes('class="topbar-action">目录') && count2(f27a, 'class="glyph glyph-toc"') === 2 && !f27a.includes('glyph-folder-open') &&
+    !/<button[^>]*class="reader-info"/.test(f27a) && !f27a.includes('T27-04'));
+
+  // T27-02 ×4
+  add2('T27-02', '分页舞台与当前页规则在位：无过渡/无关键帧/无分区块/不套滚动', 'paged-stage/paged-page/0 过渡 0 关键帧',
+    hasRule2('.paged-stage', 'position:relative', 'height:100%', 'overflow:hidden') &&
+    hasRule2('.paged-page', 'height:100%', 'overflow:hidden') &&
+    !(ruleBody2('.paged-stage') || '').includes('background') && !(ruleBody2('.paged-stage') || '').includes('border') &&
+    !(ruleBody2('.paged-page') || '').includes('auto') &&
+    !/prefers-reduced-motion|@keyframes|transition|animation|!important/.test(b5c) && !b5c.includes('paged-zone') && noHex2(b5c));
+  add2('T27-02', '读屏隐藏按钮类与舞台上内收焦点环在位', '.paged-sr clip 1px + :focus-visible -2px',
+    hasRule2('.paged-sr', 'position:absolute', 'width:1px', 'height:1px', 'overflow:hidden', 'clip:rect(0 0 0 0)', 'white-space:nowrap') &&
+    hasRule2('.paged-stage:focus-visible', 'outline:2px solid var(--brand)', 'outline-offset:-2px'));
+  const f27b = figOf2('spec-T27-02');
+  add2('T27-02', 'gallery T27-02 样片：region 语义 + 两枚 paged-sr 原生钮 + 无 0 / 0 读数', 'spec-T27-02/region/aria-label/2 钮',
+    f27b !== '' && f27b.includes('<span class="g-id">T27-02</span>') && f27b.includes('<span class="g-src">自建</span>') &&
+    f27b.includes('class="paged-stage"') && f27b.includes('role="region"') && f27b.includes('aria-label="第 2 页，共 5 页"') && f27b.includes('tabindex="0"') &&
+    f27b.includes('class="paged-page"') && count2(f27b, '<button type="button" class="paged-sr"') === 2 &&
+    stripTags2(f27b).includes('上一页') && stripTags2(f27b).includes('下一页') &&
+    !stripTags2(f27b).includes('1 / 0') && !stripTags2(f27b).includes('0 / 0') && !f27b.includes('T27-04'));
+  add2('T27-02', '手册 T27-02 行为契约七项与页码口径齐、声明 0 资产 JS', '三分区/键盘/读屏/不跨章/不切 chrome/1 基/page÷pageCount',
+    manualNow2.includes('### T27-02 分页正文与翻页控制') &&
+    ['三分区', 'ArrowLeft', 'ArrowRight', 'ctrlKey/metaKey/altKey', '.paged-sr', '不自动跨章', '不切 chrome', 'aria-label="第 page 页，共 pageCount 页"', 'percent = page / pageCount', 'clamp(Math.ceil(percent × pageCount), 1, pageCount)', '`rtgo.js` 增量 0'].every(k => manualNow2.includes(k)) &&
+    !manualNow2.includes('T27-04'));
+
+  // T27-03 ×4
+  add2('T27-03', '.page-slider 原生 range 命中高 44 与 WebKit 轨道 / 滑块全走令牌', '44px / 4px / 18 / -7px / brand-tint→brand',
+    hasRule2('.page-slider', 'position:relative', 'height:44px') &&
+    hasRule2('.page-slider input', 'display:block', 'width:100%', 'height:44px', 'margin:0', 'border-radius:var(--radius-pill)') &&
+    hasRule2('.page-slider input::-webkit-slider-runnable-track', 'height:4px', 'border-radius:var(--radius-pill)', 'linear-gradient(to right,var(--brand) var(--ps,0%),var(--fill) var(--ps,0%))') &&
+    hasRule2('.page-slider input::-webkit-slider-thumb', '-webkit-appearance:none', 'width:18px', 'height:18px', 'margin-top:-7px', 'border:2px solid var(--brand)', 'border-radius:50%', 'background:var(--card)', 'box-shadow:var(--shadow-pop)', 'box-sizing:border-box'));
+  add2('T27-03', 'Firefox 进度伪元素、禁用档在位且无关键帧/裸色/裸色值', 'moz track·progress·thumb + disabled .5',
+    hasRule2('.page-slider input::-moz-range-track', 'height:4px', 'border-radius:var(--radius-pill)', 'background:var(--fill)') &&
+    hasRule2('.page-slider input::-moz-range-progress', 'height:4px', 'border-radius:var(--radius-pill)', 'background:var(--brand)') &&
+    hasRule2('.page-slider input::-moz-range-thumb', 'width:18px', 'height:18px', 'border:2px solid var(--brand)', 'border-radius:50%', 'background:var(--card)', 'box-shadow:var(--shadow-pop)', 'box-sizing:border-box') &&
+    hasRule2('.page-slider input:disabled', 'opacity:.5', 'cursor:default') &&
+    !/prefers-reduced-motion|@keyframes|!important/.test(b6c) && noHex2(b6c));
+  add2('T27-03', '气泡复浮起小卡配方且仅 .is-dragging 可见（不接指针、对读屏隐藏）', 'card/text/border/shadow-menu + hidden→visible',
+    hasRule2('.page-tip', 'position:absolute', 'bottom:100%', 'transform:translateX(-50%)', 'padding:3px 8px', 'border:1px solid var(--border)', 'border-radius:var(--radius-inner)', 'background:var(--card)', 'color:var(--text)', 'font-size:var(--fs-micro-11)', 'white-space:nowrap', 'box-shadow:var(--shadow-menu)', 'pointer-events:none', 'opacity:0', 'visibility:hidden', 'transition:opacity var(--dur-fade),visibility var(--dur-fade)') &&
+    hasRule2('.page-slider.is-dragging .page-tip', 'opacity:1', 'visibility:visible'));
+  const f27c = figOf2('spec-T27-03');
+  const slInputs = f27c.match(/<input type="range"[^>]*>/g) || [];
+  add2('T27-03', 'gallery T27-03 样片：常规 / 拖动气泡 / 仅一页禁用三态，读数无 1 / 0 或 0 / 0', 'spec-T27-03/3 range/气泡 aria-hidden/disabled max=1',
+    f27c !== '' && f27c.includes('<span class="g-id">T27-03</span>') && f27c.includes('<span class="g-src">自建</span>') &&
+    slInputs.length === 3 && count2(f27c, 'class="glyph glyph-toc"') >= 1 && !f27c.includes('glyph-folder-open') &&
+    f27c.includes('class="page-slider is-dragging"') && f27c.includes('<div class="page-tip" aria-hidden="true"') &&
+    slInputs.every(s => s.includes('aria-label="页码"') && s.includes('aria-valuetext="第 ')) &&
+    slInputs.some(s => s.includes('aria-valuetext="第 12 页，共 38 页"')) &&
+    slInputs.some(s => /min="1" max="1" value="1"/.test(s) && /\sdisabled(\s|>)/.test(s)) &&
+    f27c.includes('aria-valuetext="第 1 页，共 1 页"') &&
+    !stripTags2(f27c).includes('1 / 0') && !stripTags2(f27c).includes('0 / 0') && !f27c.includes('T27-04'));
+
+  // 章内阅读位置恢复模式（版式参考） ×4
+  add2('B7-模式', '手册含位置恢复模式小节、六步契约与五参数，不占件号且不造 T27-04', '六步 + 五参 + instant/maxScroll/scrollMemory',
+    manualNow2.includes('### 章内阅读位置恢复模式（版式参考 · 行为契约 · 0 新类）') &&
+    ['① 无效值', '② 等待布局', '③ 首次落位', '④ 用户优先', '⑤ 漂移重落', '⑥ 清理', 'minPercent', 'maxFrames', 'watch', 'tick', 'tolerance', "behavior: 'instant'", 'requestAnimationFrame', 'maxScroll', '1500', 'RTGo.scrollMemory'].every(k => manualNow2.includes(k)) &&
+    !/^\|\s*版式参考/m.test(tableNow2) && !tableNow2.includes('T27-04') && !manualNow2.includes('T27-04') && !galleryText.includes('T27-04'));
+  add2('B7-模式', '模式参数默认值、未读阈值与取消 / 清理边界写明，且不与 scrollMemory 串存储', '0.001·30·1500·100·1px + cancel/onRelease/onGiveUp',
+    ['0.001', 'maxFrames = 30', 'watch = 1500', 'tick = 100', 'tolerance', '`cancel()`', "onRelease('cancel')", 'onGiveUp', '不调用它、也不往它写任何键', 'clearInterval', '移除 `scroll`', 'overflow-anchor:none', 'restoreChapterProgress(opts)'].every(k => manualNow2.includes(k)));
+  const f7 = figOf2('spec-reader-restore-pattern');
+  add2('B7-模式', 'gallery 恢复模式样片：纯文字版式参考标签、复用 set-list/set-row/tag、四阶段齐且不借新类', '版式参考/组合参考/复用类/四阶段',
+    f7 !== '' && f7.includes('<span class="g-id">版式参考</span>') && f7.includes('<span class="g-src">组合参考</span>') &&
+    !/<span class="g-id">T\d{2}/.test(f7) &&
+    ['class="set-list"', 'class="set-row"', 'class="set-main"', 'class="set-title"', 'class="set-sub"', 'class="tag"'].every(k => f7.includes(k)) &&
+    ['等待布局', '首次落位', '漂移重落', '用户优先', '让权', '清理'].every(k => f7.includes(k)) &&
+    !/class="[^"]*(?:reader-|paged-|page-slider)/.test(f7));
+  const t27rows = tableNow2.split('\n').filter(l => /^\|\s*T27-0[123]\s*\|/.test(l));
+  add2('B7-模式', '静态锚点各唯一、T27 三行入表（自建 / 新增件 / 每行一条断言）且样片节在 T26 之后', '4 锚各 1 + 3 行 6 列 + 节序',
+    ['spec-T27-01', 'spec-T27-02', 'spec-T27-03', 'spec-reader-restore-pattern'].every(k => count2(galleryText, 'id="' + k + '"') === 1) &&
+    galleryText.indexOf('id="s-t27"') > galleryText.indexOf('id="s-t26"') &&
+    galleryText.includes('<span class="g-secid">T27</span> 阅读器族（自建）') &&
+    t27rows.length === 3 && t27rows.every(l => l.split('|').length === 8 && l.split('|')[4].trim() === '自建' && l.split('|')[6].trim() === '断言 ×4') &&
+    tableNow2.includes('## T27 阅读器族（自建）') && !tableNow2.includes('T27（v1.') && tableNow2.includes('0 新类') &&
+    /### T27-0[123] (阅读器外壳|分页正文与翻页控制|页码滑杆)/.test(manualNow2) &&
+    (manualNow2.match(/### T27-0[123] /g) || []).length === 3);
+
+// T18-66 目录图形件 ×4
+  const t66 = segOf2('/* ===== T18-66 ', '/* ============================================================================');
+  const bodyOfToc = (cls) => {
+    const b = ruleBody2(cls) || '';
+    const m = b.match(/(?:^|;)mask-image:url\("data:image\/svg\+xml,([^"]+)"\)/) || b.match(/mask-image:url\("data:image\/svg\+xml,([^"]+)"\)/);
+    return m ? m[1].replace(/stroke-width='[^']*'/g, '').replace(/%3Cg transform='translate\(12 12\) scale\(1\.12\) translate\(-12 -12\)'%3E/g, '').replace(/%3C\/g%3E/g, '') : '';
+  };
+  add2('T18-66', '目录三档 CSS 尺寸、双前缀 mask 与描边档齐全且三档同一几何串', '24/2 · 20/2.4 · 24/1.607*1.12 三档同串',
+    hasRule2('.glyph-toc', 'width:24px;height:24px', "stroke-width='2'") &&
+    hasRule2('.glyph-toc-bare', 'width:20px;height:20px', "stroke-width='2.4'") &&
+    hasRule2('.bn-ico.toc', "stroke-width='1.607'", 'scale(1.12)') &&
+    bodyOfToc('.glyph-toc') !== '' && bodyOfToc('.glyph-toc') === bodyOfToc('.glyph-toc-bare') && bodyOfToc('.glyph-toc') === bodyOfToc('.bn-ico.toc') &&
+    (bodyOfToc('.glyph-toc').match(/r='1.1'/g) || []).length === 3 && (bodyOfToc('.glyph-toc').match(/stroke='none'/g) || []).length === 3 &&
+    ['.glyph-toc', '.glyph-toc-bare', '.bn-ico.toc'].every(sel => {
+      const b = ruleBody2(sel) || '';
+      return (b.match(/-webkit-mask-image:url\("data:image\/svg/g) || []).length === 1 && (b.match(/(?:^|;)mask-image:url\("data:image\/svg/g) || []).length === 1;
+    }));
+  add2('T18-66', '目录 CSS 段无裸 hex、无 !important、无关键帧且段切片非空', '干净 T18-66 段',
+    t66 !== '' && (t66.match(/\{/g) || []).length === 3 && noHex2(t66) && !t66.includes('!important') && !t66.includes('@keyframes'));
+  const f66 = figOf2('spec-T18-66');
+  add2('T18-66', 'gallery T18-66 正式样片与三档 DOM 接线齐，B4/B6 目录格已换正式字形', 'spec-T18-66 + 三档类 + 无 folder-open 借用',
+    f66 !== '' && f66.includes('<span class="g-id">T18-66</span>') && f66.includes('<span class="g-src">自建</span>') &&
+    f66.includes('class="glyph glyph-toc"') && f66.includes('class="glyph glyph-toc-bare"') && f66.includes('class="bn-ico toc"') &&
+    f27a.includes('class="glyph glyph-toc"') && f27c.includes('class="glyph glyph-toc"'));
+  const r66 = tableNow2.split('\n').filter(l => l.startsWith('| T18-66 |'));
+  add2('T18-66', 'T18-66 入件号表（纯自建、断言 ×4）且手册有正式小节、无 T27-04 行', '表 1 行纯自建 + 手册小节',
+    r66.length === 1 && r66[0].split('|').length === 8 && r66[0].split('|')[4].trim() === '自建' && r66[0].split('|')[6].trim() === '断言 ×4' &&
+    manualNow2.includes('### T18-66 目录（.glyph .glyph-toc / .glyph-toc-bare / .bn-ico.toc）') && !/^\|\s*T27-04\s*\|/m.test(tableNow2));
 })();
 
 /* ---------- 输出 ---------- */

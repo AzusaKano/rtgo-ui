@@ -447,7 +447,7 @@ button::after{display:none;width:0;height:0;border:0}
    最近似档是 42 实体圆钮），所以这里不叫「档」，只登记取值。
    裸文字不挂 press 三档（T13-05）：只做 :active 透明度 .6，与 .custom-entry-line 同值。 */
 .topbar-action{display:flex;align-items:center;justify-content:flex-end;min-height:40px;padding:0 6px;
-  color:var(--brand);font-size:var(--fs-body-15);font-weight:650;line-height:1}
+  color:var(--brand);background:transparent;font-size:var(--fs-body-15);font-weight:650;line-height:1}
 .topbar-action:active{opacity:.6}
 .ios-fixed-topbar .title{
   overflow:hidden;
@@ -2925,6 +2925,17 @@ button::after{display:none;width:0;height:0;border:0}
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/g%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M7.72 18.55A7.2 7.2 0 1 1 16.94 7.56L19.35 9.96'/%3E%3Cpath d='M15.55 9.96L19.35 9.96L19.35 6.16'/%3E%3C/g%3E%3C/svg%3E")}
 
+/* ===== T18-66 目录（三横线 + 行首点，三档同串） ===== */
+.glyph-toc{width:24px;height:24px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.glyph-toc-bare{width:20px;height:20px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.bn-ico.toc{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.607' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(12 12) scale(1.12) translate(-12 -12)'%3E%3Cpath d='M10.4 6.8H19.3M10.4 12H19.3M10.4 17.2H19.3'/%3E%3Ccircle cx='6.3' cy='6.8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='6.3' cy='17.2' r='1.1' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}
+
 /* ============================================================================
    T19 票务指南弹层（v1.6 · origin=母本 2026-10-31/11-01 新增：components/intercity-guide + index 入口件）
    ----------------------------------------------------------------------------
@@ -3162,6 +3173,101 @@ button::after{display:none;width:0;height:0;border:0}
 @keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
 @keyframes toast-out{to{opacity:0;transform:translateY(4px)}}
 
+/* ===== T27-01 阅读器外壳（自建）=====
+   一壳两正文模式：滚动（.reader-scroll，唯一纵向滚动容器）或分页（.reader-paged，不套滚动层，里面放 T27-02 .paged-stage）。
+   上下 chrome 是壳内绝对定位浮层（不是 fixed），靠 data-chrome="off" 整条收起：滑出壳外（被壳裁掉）+ 不可见 + 不接指针，
+   焦点与 Tab 序同时退出。正文留白预算：顶部吃 var(--topbar-h)（body 继承值为 62 + 安全区），
+   底部吃 calc(var(--reader-bottom-h,64px) + env(safe-area-inset-bottom))，带 T27-03 滑杆槽时由宿主设 --reader-bottom-h:108px。
+   顶栏 58 内容盒 + 底部 3 进度线 + 1 边框 = 62（安全区另加）；进度复用 T25-01 .progress-line 直接跟在 .reader-top-bar 后面，
+   标题复用 T23 .set-title/.set-sub（单行截断），返回复用 .back + .glyph-back，右侧 .topbar-action 放「作品详情」，
+   目录只留底栏第一格唯一入口；壳与上下 chrome 底色取 --bg（与阅读页底色一致），
+   章末区由宿主用 .actions + .btn-* 组合。 */
+.reader-shell{position:relative;height:100%;overflow:hidden;isolation:isolate;background:var(--bg);color:var(--text)}
+.reader-scroll,.reader-paged{position:absolute;inset:0}
+.reader-scroll{overflow-y:auto;overscroll-behavior:contain;
+  padding:var(--topbar-h) var(--page-pad) calc(var(--reader-bottom-h,64px) + env(safe-area-inset-bottom))}
+.reader-paged{overflow:hidden}
+.reader-top,.reader-bottom{position:absolute;left:0;right:0;z-index:var(--z-dock);background:var(--bg);
+  transition:transform var(--dur-screen) var(--ease-sheet),visibility var(--dur-screen)}
+.reader-top{top:0;padding:env(safe-area-inset-top) var(--page-pad) 0;border-bottom:1px solid var(--border-weak)}
+.reader-bottom{bottom:0;padding:4px var(--page-pad) env(safe-area-inset-bottom);border-top:1px solid var(--border-weak)}
+.reader-top-bar{display:flex;align-items:center;gap:12px;height:58px}
+.reader-top-bar .set-title,.reader-top-bar .set-sub{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.reader-top-bar .topbar-action{flex:0 0 auto;white-space:nowrap}
+.reader-tools{display:grid;grid-template-columns:repeat(var(--reader-tools-n,4),minmax(0,1fr))}
+.reader-tool{display:grid;place-items:center;gap:3px;min-height:52px;border-radius:var(--radius-inner);background:transparent;color:var(--text);font-size:var(--fs-micro-11);font-weight:600;cursor:pointer}
+.reader-tool:active{background:var(--press)}
+.reader-tool[aria-pressed=true]{background:var(--brand-tint);color:var(--brand-ink)}
+.reader-info{display:grid;place-items:center;color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
+.reader-shell[data-chrome=off] .reader-top,.reader-shell[data-chrome=off] .reader-bottom{visibility:hidden;pointer-events:none}
+.reader-shell[data-chrome=off] .reader-top{transform:translateY(-100%)}
+.reader-shell[data-chrome=off] .reader-bottom{transform:translateY(100%)}
+
+/* ===== T27-02 分页正文与翻页控制（自建）=====
+   舞台（.paged-stage）只承载当前页（.paged-page），不画分区框线、不套滚动容器；三分区点击由宿主在容器上事件委托
+   （按 getBoundingClientRect 左/中/右三分之一判定），键盘与读屏入口用 .paged-sr 视觉隐藏的原生按钮（上一页 / 下一页）。
+   pageCount 未知或 0 不渲染页码；仅 1 页时舞台仍可聚焦、翻页为空操作。 */
+.paged-stage{position:relative;height:100%;overflow:hidden}
+.paged-stage:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.paged-page{height:100%;overflow:hidden}
+.paged-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== T27-03 页码滑杆（自建，原生 input[type=range] 包装）=====
+   滑轨填充与滑块：WebKit/Blink 用 --ps（0%～100%）渐变出品牌色已读段，Firefox 用 ::-moz-range-progress。
+   气泡（.page-tip）只在拖动中（.page-slider.is-dragging）可见，是浮起小卡配方：--card 底 + --text 字 + 1px --border + --shadow-menu；
+   left 由宿主脚本按滑块居中并夹在滑杆两端内，气泡自身 translateX(-50%) 居中、不接指针、aria-hidden。
+   原生 input 承担全部键盘 / 读屏 / 拖动 / 直跳行为；整条高 44 都是命中区；键盘焦点环沿用底座 :focus-visible（input 圆角成胶囊）。 */
+.page-slider{position:relative;height:44px}
+.page-slider input{display:block;width:100%;height:44px;margin:0;border-radius:var(--radius-pill)}
+.page-slider input::-webkit-slider-runnable-track{height:4px;border-radius:var(--radius-pill);background:linear-gradient(to right,var(--brand) var(--ps,0%),var(--fill) var(--ps,0%))}
+.page-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:2px solid var(--brand);border-radius:50%;background:var(--card);box-shadow:var(--shadow-pop);box-sizing:border-box}
+.page-slider input::-moz-range-track{height:4px;border-radius:var(--radius-pill);background:var(--fill)}
+.page-slider input::-moz-range-progress{height:4px;border-radius:var(--radius-pill);background:var(--brand)}
+.page-slider input::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--brand);border-radius:50%;background:var(--card);box-shadow:var(--shadow-pop);box-sizing:border-box}
+.page-slider input:disabled{opacity:.5;cursor:default}
+.page-tip{position:absolute;bottom:100%;transform:translateX(-50%);padding:3px 8px;border:1px solid var(--border);border-radius:var(--radius-inner);background:var(--card);color:var(--text);font-size:var(--fs-micro-11);white-space:nowrap;box-shadow:var(--shadow-menu);pointer-events:none;opacity:0;visibility:hidden;transition:opacity var(--dur-fade),visibility var(--dur-fade)}
+.page-slider.is-dragging .page-tip{opacity:1;visibility:visible}
+
+/* ===== T17-20 作品行（自建） ===== */
+.work-row{display:flex;flex-direction:column;gap:8px;width:100%;padding:12px var(--page-pad);border-bottom:1px solid var(--border-weak);background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.work-row:last-child{border-bottom:0}
+.work-row.press-flat,.work-row:active{background:var(--press)}
+.work-row:focus-visible{outline-offset:-2px}
+.work-row-head{display:flex;align-items:flex-start;gap:8px}
+.work-row-title{flex:1 1 auto;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:var(--fs-body-15);font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.work-row-foot{display:flex;align-items:center;gap:8px}
+.work-row-author{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-small-12);color:var(--text-2)}
+.work-row-time{flex:0 0 auto;margin-left:auto;white-space:nowrap;font-size:var(--fs-small-12);color:var(--text-2)}
+.work-row .tag{flex:0 0 auto}
+
+/* ===== T17-21 封面占位与图像裁切（基座 .cover/.cover-sm 原样复用） ===== */
+.cover-ph{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:inherit;background:var(--fill);color:var(--text-strong);font-size:var(--fs-title-24);font-weight:800;line-height:1;user-select:none}
+.cover-sm .cover-ph{font-size:var(--fs-strong-16)}
+.detail-top .cover-sm .cover-ph{font-size:var(--fs-title-21)}
+.cover-img{object-fit:cover}
+
+/* ===== T17-22 详情操作块（复用 .btn-primary/.facts-plain + 胶囊开关钮） ===== */
+.detail-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+.detail-actions .btn-primary{min-width:0;padding:0 10px;font-size:var(--fs-body-14);white-space:nowrap}
+.detail-toggle{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;min-width:0;height:44px;padding:0 12px;border-radius:var(--radius-pill);background:var(--fill);color:var(--text);font-size:var(--fs-body-14);font-weight:750;white-space:nowrap;cursor:pointer}
+.detail-toggle .glyph{width:16px;height:16px;flex:0 0 auto;margin-right:0}
+.detail-toggle[aria-pressed=true]{background:var(--brand);color:#fff}
+
+/* ===== T17-23 离线勾选界面口径 ===== */
+.offline-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;font-size:var(--fs-small-12);color:var(--text-2)}
+.offline-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:0 4px;background:transparent;color:var(--text-strong);font-size:var(--fs-body-14);font-weight:700;white-space:nowrap;cursor:pointer}
+.offline-act:active{opacity:.6}
+.offline-act.is-danger{color:var(--danger)}
+.offline-list{flex:auto;min-height:0}
+.offline-box{display:flex;position:relative;flex:none}
+.offline-box input{position:absolute;inset:0;width:20px;height:20px;margin:0;opacity:0;z-index:1}
+.offline-box :checked+.nb-row-chk::before{display:none}
+.offline-box :checked+.nb-row-chk>*{visibility:visible}
+.offline-box :disabled+.nb-row-chk::before{background:var(--fill);border-color:var(--border)}
+.offline-box :focus-visible+.nb-row-chk::before{outline:2px solid var(--brand)}
+.offline-status{flex:none;white-space:nowrap;font-size:var(--fs-small-12);color:var(--text-2)}
+.offline-list [data-offline-state=failed] .offline-status{color:var(--danger)}
+
 /* ===== T25-04 不确定加载环（自建）=====
    一次网络在途的「站位」：一只 24 的环落在调用方给的站位上（顶栏动作位 / 行尾 / 行内），
    不接 --p、没有百分比。--fill 整环轨道 + --brand-ink 一段圆头弧（同 T25-02 的 svg + stroke 口径）：
@@ -3176,6 +3282,9 @@ button::after{display:none;width:0;height:0;border:0}
 @keyframes load-ring-rot{to{transform:rotate(1turn)}}
 @keyframes load-ring-dash{0%{stroke-dasharray:1,150;stroke-dashoffset:0}50%{stroke-dasharray:90,150;stroke-dashoffset:-35}100%{stroke-dasharray:90,150;stroke-dashoffset:-124}}
 
-
-
-
+/* 按钮在途模式（组合 · 版式参考，不占件号） */
+:is(.btn-primary,.btn-secondary,.detail-toggle[aria-pressed=true]) .load-ring{align-self:center;flex:0 0 auto}
+:is(.btn-primary,.detail-toggle[aria-pressed=true]) .load-ring circle{stroke:currentColor;opacity:.28}
+:is(.btn-primary,.detail-toggle[aria-pressed=true]) .load-ring circle+circle{stroke:currentColor;opacity:1}
+.has-pre-ring .load-ring{margin-right:6px}
+.btn-primary.is-disabled,.btn-secondary.is-disabled{opacity:.5;pointer-events:none}
