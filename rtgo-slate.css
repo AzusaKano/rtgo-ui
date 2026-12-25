@@ -2114,16 +2114,18 @@ button::after{display:none;width:0;height:0;border:0}
    这里只补标题槽左距，取与 T03 顶栏相同的 12。 */
 .bnav.has-acts>.t-slot{margin-left:12px}
 
-/* ===== T04-13 栏内当前项（.is-current / .route-card.is-current）— v1.39 · 主从高亮 =====
+/* ===== T04-13 栏内当前项（.set-row.is-current / .route-card.is-current）— v1.39 · 主从高亮 =====
    用途：双栏（.pane）里「当前正在右栏查看的那一项」，同一时间只有一项；未选时左栏无高亮。
    与 .is-selected 分开：.is-selected 是多选/待确认（T22-03 / T12-06），
    .is-current 是主从导航的当前位置，不参与确认。
    行式：复用 T17-15 当前项三件套 —— 整行 --brand-tint 底 + --brand-ink 字 + 700；
+        选择器限定 .set-row 前缀：T17-02 时间轴选中行同样挂 is-current（照抄母本），
+        不加前缀会连整条轴行一起铺底。
    卡式：复用 T22-03 的卡片选中签名 —— --brand 描边 + 1px ring + --shadow-card，
         卡底保持 --card，不铺整卡 tint（卡内线路胶囊/标签会抢色）。
    不新增左边条/勾选图标；宿主同时挂 aria-current="page"。 */
-.is-current{background:var(--brand-tint);color:var(--brand-ink)}
-.is-current .set-title{color:var(--brand-ink);font-weight:700}
+.set-row.is-current{background:var(--brand-tint);color:var(--brand-ink)}
+.set-row.is-current .set-title{color:var(--brand-ink);font-weight:700}
 .route-card.is-current{background:var(--card);color:var(--text);border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--shadow-card)}
 
 /* ===== T17-14 文件详情头（封面 + 名称 + 元信息；无底三列 facts 变体改名 facts-plain 防 T08-11 撞名）===== */

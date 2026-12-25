@@ -1117,10 +1117,10 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
 /* ========== 4c-1f) T04-13 栏内当前项：行式 ≡ T17-15 三件套 / 卡式 ≡ T22-03 描边签名 ========== */
 (function paneCurrent() {
   // 行式：整行 brand-tint + brand-ink 字 + 700（T17-15 当前项三件套）
-  const rowBg = findDecl(rtgo, 'css', '.is-current', 'background', 'last');
-  const rowCol = findDecl(rtgo, 'css', '.is-current', 'color', 'last');
-  const titleCol = findDecl(rtgo, 'css', '.is-current .set-title', 'color', 'last');
-  const titleFw = findDecl(rtgo, 'css', '.is-current .set-title', 'font-weight', 'last');
+  const rowBg = findDecl(rtgo, 'css', '.set-row.is-current', 'background', 'last');
+  const rowCol = findDecl(rtgo, 'css', '.set-row.is-current', 'color', 'last');
+  const titleCol = findDecl(rtgo, 'css', '.set-row.is-current .set-title', 'color', 'last');
+  const titleFw = findDecl(rtgo, 'css', '.set-row.is-current .set-title', 'font-weight', 'last');
   const tocBg = findDecl(rtgo, 'css', '.toc-row.current', 'background', 'last');
   const tocCol = findDecl(rtgo, 'css', '.toc-row.current .toc-name', 'color', 'last');
   const tocFw = findDecl(rtgo, 'css', '.toc-row.current .toc-name', 'font-weight', 'last');
@@ -1156,6 +1156,15 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     '卡式 + 行式各至少一个样片', galOk ? '两式在位' : '缺样片',
     galOk ? '通过' : '不通过',
     '样片是状态口径的活文档，缺一式就漏讲');
+
+  // 无前缀 .is-current 不得铺底 —— T17-02 时间轴选中行也挂 is-current（照抄母本），
+  // 无前缀规则会匹配整条轴行
+  const bareBg = findDecl(rtgo, 'css', '.is-current', 'background', 'last');
+  const axisBg = findDecl(rtgo, 'css', '.bus-timeline .timeline-row.is-current', 'background', 'last');
+  row('T04-13d', '当前项·行式限定 .set-row.is-current：无前缀 .is-current 不铺底，T17-02 轴行无背景',
+    '无 .is-current 背景 / 轴行无背景', (bareBg || '无') + ' / ' + (axisBg || '无'),
+    (!bareBg && !axisBg) ? '通过' : '不通过',
+    'T17-02 选中行底色由贴轴详情卡单独承担');
 })();
 
 /* ========== 4c-1h) v1.40 箭头 T18 升级档（设计语言领先于母本，只加不改） ========== */
@@ -2675,22 +2684,22 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   const a2Fig = figOf('data-async-state="loading|error|login|empty|ready"');
   const a2States = ['loading', 'error', 'login', 'empty', 'ready'];
   const a2StateMiss = a2States.filter(s => countOf(a2Fig, 'data-async-state="' + s + '"') < 1);
-  row('A2-模式', '版式样片含 loading/error/login/empty/ready 五段 data-async-state', '5 个取值各 ≥1', a2Fig ? (a2StateMiss.length ? '缺:' + a2StateMiss.join(',') : '5 段齐') : '无样片', (a2Fig && !a2StateMiss.length) ? '通过' : '不通过');
+  row('异步四态-模式', '版式样片含 loading/error/login/empty/ready 五段 data-async-state', '5 个取值各 ≥1', a2Fig ? (a2StateMiss.length ? '缺:' + a2StateMiss.join(',') : '5 段齐') : '无样片', (a2Fig && !a2StateMiss.length) ? '通过' : '不通过');
   const a2Load = (a2Fig.match(/<section data-async-state="loading"[\s\S]*?<\/section>/) || [''])[0];
   const a2LoadOk = a2Load.includes('aria-busy="true"') && a2Load.includes('aria-hidden="true"');
-  row('A2-模式', 'loading 段根含 aria-busy="true" 且骨架容器含 aria-hidden="true"', '两串同段在位', a2LoadOk ? '齐' : '缺', a2LoadOk ? '通过' : '不通过');
+  row('异步四态-模式', 'loading 段根含 aria-busy="true" 且骨架容器含 aria-hidden="true"', '两串同段在位', a2LoadOk ? '齐' : '缺', a2LoadOk ? '通过' : '不通过');
   const secOf = (st) => (a2Fig.match(new RegExp('<section data-async-state="' + st + '"[\\s\\S]*?</section>')) || [''])[0];
   const eS = secOf('error'), lS = secOf('login'), mS = secOf('empty');
   const a2CardOk = [eS, lS, mS].every(s => s.includes('role="status"') && s.includes('class="state-card"')) &&
     eS.includes('data-async-retry') && eS.includes('<button class="state-btn"') &&
     lS.includes('data-async-login') && lS.includes('<button class="state-btn"');
-  row('A2-模式', 'error/login/empty 三段含 role=status 与 state-card，error/login 含原生 state-btn 与动作属性', '三卡 + 两钮属性齐', a2CardOk ? '齐' : '缺', a2CardOk ? '通过' : '不通过');
+  row('异步四态-模式', 'error/login/empty 三段含 role=status 与 state-card，error/login 含原生 state-btn 与动作属性', '三卡 + 两钮属性齐', a2CardOk ? '齐' : '缺', a2CardOk ? '通过' : '不通过');
   const a2Copy = ['加载失败', '重新加载', '登录后使用', '去登录', '暂无内容'];
   const a2CopyMiss = a2Copy.filter(s => !a2Fig.includes(s));
-  row('A2-模式', '版式样片含 5 条固定文案', a2Copy.join('/'), a2CopyMiss.length ? '缺:' + a2CopyMiss.join(',') : '5 条齐', (a2Fig && !a2CopyMiss.length) ? '通过' : '不通过');
+  row('异步四态-模式', '版式样片含 5 条固定文案', a2Copy.join('/'), a2CopyMiss.length ? '缺:' + a2CopyMiss.join(',') : '5 条齐', (a2Fig && !a2CopyMiss.length) ? '通过' : '不通过');
   const a2CssHits = (cleanCss.match(/\.async/g) || []).length;
   const a2NoNewCls = a2CssHits === 0 && !/class="async-/.test(a2Fig);
-  row('A2-模式', '资产 CSS 中 .async 命中 0 且版式样片无 async- 前缀类', '0 命中', a2CssHits + ' 处 CSS 命中', a2NoNewCls ? '通过' : '不通过');
+  row('异步四态-模式', '资产 CSS 中 .async 命中 0 且版式样片无 async- 前缀类', '0 命中', a2CssHits + ' 处 CSS 命中', a2NoNewCls ? '通过' : '不通过');
 
   /* T25-04 不确定加载环（5 条） */
   const lrBase = ruleBlk('.load-ring{');
@@ -2717,8 +2726,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   row('T25-04', 'gallery 有 T25-04 样片（多站位 + ARIA 齐）且样片内 aria-valuenow 为 0', '7 串齐 · aria-valuenow 0', lrFigStrOk ? '符合' : '不符', lrFigStrOk ? '通过' : '不通过');
 })();
 
-/* B 类小批一：T17-20 / T17-21 / T17-22 / T17-23 + 按钮在途模式（20 条静态断言） */
-(function bClassSubBatch1Assertions() {
+/* 通用件：T17-20 / T17-21 / T17-22 / T17-23 + 按钮在途模式（20 条静态断言） */
+(function t17FamilyAssertions() {
   const clean = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
     .replace(/\s*([{};])\s*/g, '$1').replace(/:\s+/g, ':').trim();
   const cssAll = '}' + clean(componentsText);
@@ -2785,18 +2794,18 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     f21.includes('cover-ph') && f21.includes('class="cover-img"') && figByMarker('<span class="g-id">T17-17（参考件·非核心）</span>').includes('picks'));
 
   // T17-22 ×4
-  add('T17-22', 'B3 恰好 5 条规则且无 btn-secondary/虚线/aria-busy', '5 规则 · 0 覆写',
+  add('T17-22', 'T17-22 恰好 5 条规则且无 btn-secondary/虚线/aria-busy', '5 规则 · 0 覆写',
     b3c !== '' && (b3c.match(/\{/g) || []).length === 5 && !b3c.includes('.btn-secondary') && !b3c.includes('dashed') && !b3c.includes('aria-busy'));
-  add('T17-22', 'B3 容器、主钮与胶囊基态声明齐全', 'flex/gap8/44高/灰胶囊',
+  add('T17-22', 'T17-22 容器、主钮与胶囊基态声明齐全', 'flex/gap8/44高/灰胶囊',
     hasRule('.detail-actions', 'display:flex', 'flex-wrap:nowrap', 'align-items:center', 'gap:8px') &&
     hasRule('.detail-actions .btn-primary', 'min-width:0', 'padding:0 10px', 'font-size:var(--fs-body-14)', 'white-space:nowrap') &&
     hasRule('.detail-toggle', 'display:inline-flex', 'gap:5px', 'height:44px', 'padding:0 12px', 'border-radius:var(--radius-pill)', 'background:var(--fill)', 'color:var(--text)'));
   const b3Hex = (b3c.match(/#[0-9a-fA-F]{3,8}\b/g) || []).filter(h => h !== '#fff');
-  add('T17-22', 'B3 图标槽尺寸与开态蓝底白字、白字外零裸色', '16图标/margin0/brand/#fff',
+  add('T17-22', 'T17-22 图标槽尺寸与开态蓝底白字、白字外零裸色', '16图标/margin0/brand/#fff',
     hasRule('.detail-toggle .glyph', 'width:16px', 'height:16px', 'flex:0 0 auto', 'margin-right:0') &&
     hasRule('.detail-toggle[aria-pressed=true]', 'background:var(--brand)', 'color:#fff') && b3Hex.length === 0);
   const f22 = figOf('spec-T17-22');
-  const textOnlySeg = (() => { const i = f22.indexOf('data-b3-text-only'); if (i < 0) return ''; const s = f22.lastIndexOf('<div class="detail-actions"', i); const e = f22.indexOf('</div>', i); return s < 0 || e < 0 ? '' : f22.slice(s, e + 6); })();
+  const textOnlySeg = (() => { const i = f22.indexOf('data-detail-text-only'); if (i < 0) return ''; const s = f22.lastIndexOf('<div class="detail-actions"', i); const e = f22.indexOf('</div>', i); return s < 0 || e < 0 ? '' : f22.slice(s, e + 6); })();
   const txtToggles = (textOnlySeg.match(/<button[^>]*class="detail-toggle[^"]*"[^>]*>[\s\S]*?<\/button>/g) || []);
   add('T17-22', 'gallery T17-22 同时演示图标与纯文字两态、只摆蓝胶囊白环示例', '双组合 + 无灰胶囊环示例',
     f22 !== '' && f22.includes('<span class="g-id">T17-22</span>') && f22.includes('<span class="g-src">自建</span>') && !f22.includes('btn-secondary') &&
@@ -2806,13 +2815,13 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     !/detail-toggle has-pre-ring" aria-pressed="false"/.test(f22));
 
   // T17-23 ×4
-  add('T17-23', 'B8 原生勾选驱动圆环显隐、灰底圆槽与焦点环在位', 'checked/disabled/focus-visible 四规则齐',
+  add('T17-23', 'T17-23 原生勾选驱动圆环显隐、灰底圆槽与焦点环在位', 'checked/disabled/focus-visible 四规则齐',
     b8c !== '' && hasRule('.offline-box :checked+.nb-row-chk::before', 'display:none') &&
     hasRule('.offline-box :checked+.nb-row-chk>*', 'visibility:visible') &&
     hasRule('.offline-box :disabled+.nb-row-chk::before', 'background:var(--fill)', 'border-color:var(--border)') &&
     hasRule('.offline-box :focus-visible+.nb-row-chk::before', 'outline:2px solid var(--brand)') &&
     !b8c.includes('appearance:auto') && !b8c.includes('opacity:.45'));
-  add('T17-23', 'B8 纯二态且无行文字降透明度（全段 opacity 仅 2 处）', 'opacity:2处/无is-on/动作样式齐',
+  add('T17-23', 'T17-23 纯二态且无行文字降透明度（全段 opacity 仅 2 处）', 'opacity:2处/无is-on/动作样式齐',
     b8c !== '' && (b8c.match(/opacity:/g) || []).length === 2 && !b8c.includes('is-on') && !b8c.includes('aria-busy') &&
     !b8c.includes('cursor:progress') && !b8c.includes('border-style') &&
     hasRule('.offline-act', 'min-width:40px', 'min-height:40px', 'color:var(--text-strong)') &&
@@ -2825,7 +2834,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     disRows.every(r => /<input[^>]*\bdisabled\b/.test(r) && !/<input[^>]*\schecked\b/.test(r) && !/<label[^>]*\bis-picked\b/.test(r)) &&
     !f23.includes('appearance:auto') && !f23.includes('is-on') && !stripTags(f23).includes('%') && !stripTags(f23).includes('停止中') &&
     f23.includes('role="dialog"') && f23.includes('aria-modal="true"'));
-  add('T17-23', 'B8 失败状态红字精确在位且不可勾行 CSS 无输入类型外泄', 'failed 红字 + 复用类不动',
+  add('T17-23', 'T17-23 失败状态红字精确在位且不可勾行 CSS 无输入类型外泄', 'failed 红字 + 复用类不动',
     hasRule('.offline-list [data-offline-state=failed] .offline-status', 'color:var(--danger)') &&
     cssAll.includes('.set-row.is-picked') && cssAll.includes('.nb-row-chk.is-hollow') && f23.includes('<span class="g-src">自建</span>'));
 
@@ -2859,8 +2868,8 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     !/^\|\s*按钮在途/m.test(tableNow) && !tableNow.includes('T17-24'));
 })();
 
-/* B 类小批二：T27-01 / T27-02 / T27-03 + 章内阅读位置恢复模式（16 条静态断言） */
-(function bClassSubBatch2Assertions() {
+/* 通用件：T27-01 / T27-02 / T27-03 + 章内阅读位置恢复模式（16 条静态断言） */
+(function t27FamilyAssertions() {
   const clean2 = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
     .replace(/\s*([{};])\s*/g, '$1').replace(/:\s+/g, ':').trim();
   const cssAll2 = '}' + clean2(componentsText);
@@ -2981,21 +2990,21 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
     !stripTags2(f27c).includes('1 / 0') && !stripTags2(f27c).includes('0 / 0') && !f27c.includes('T27-04'));
 
   // 章内阅读位置恢复模式（版式参考） ×4
-  add2('B7-模式', '手册含位置恢复模式小节、六步契约与五参数，不占件号且不造 T27-04', '六步 + 五参 + instant/maxScroll/scrollMemory',
+  add2('位置恢复-模式', '手册含位置恢复模式小节、六步契约与五参数，不占件号且不造 T27-04', '六步 + 五参 + instant/maxScroll/scrollMemory',
     manualNow2.includes('### 章内阅读位置恢复模式（版式参考 · 行为契约 · 0 新类）') &&
     ['① 无效值', '② 等待布局', '③ 首次落位', '④ 用户优先', '⑤ 漂移重落', '⑥ 清理', 'minPercent', 'maxFrames', 'watch', 'tick', 'tolerance', "behavior: 'instant'", 'requestAnimationFrame', 'maxScroll', '1500', 'RTGo.scrollMemory'].every(k => manualNow2.includes(k)) &&
     !/^\|\s*版式参考/m.test(tableNow2) && !tableNow2.includes('T27-04') && !manualNow2.includes('T27-04') && !galleryText.includes('T27-04'));
-  add2('B7-模式', '模式参数默认值、未读阈值与取消 / 清理边界写明，且不与 scrollMemory 串存储', '0.001·30·1500·100·1px + cancel/onRelease/onGiveUp',
+  add2('位置恢复-模式', '模式参数默认值、未读阈值与取消 / 清理边界写明，且不与 scrollMemory 串存储', '0.001·30·1500·100·1px + cancel/onRelease/onGiveUp',
     ['0.001', 'maxFrames = 30', 'watch = 1500', 'tick = 100', 'tolerance', '`cancel()`', "onRelease('cancel')", 'onGiveUp', '不调用它、也不往它写任何键', 'clearInterval', '移除 `scroll`', 'overflow-anchor:none', 'restoreChapterProgress(opts)'].every(k => manualNow2.includes(k)));
   const f7 = figOf2('spec-reader-restore-pattern');
-  add2('B7-模式', 'gallery 恢复模式样片：纯文字版式参考标签、复用 set-list/set-row/tag、四阶段齐且不借新类', '版式参考/组合参考/复用类/四阶段',
+  add2('位置恢复-模式', 'gallery 恢复模式样片：纯文字版式参考标签、复用 set-list/set-row/tag、四阶段齐且不借新类', '版式参考/组合参考/复用类/四阶段',
     f7 !== '' && f7.includes('<span class="g-id">版式参考</span>') && f7.includes('<span class="g-src">组合参考</span>') &&
     !/<span class="g-id">T\d{2}/.test(f7) &&
     ['class="set-list"', 'class="set-row"', 'class="set-main"', 'class="set-title"', 'class="set-sub"', 'class="tag"'].every(k => f7.includes(k)) &&
     ['等待布局', '首次落位', '漂移重落', '用户优先', '让权', '清理'].every(k => f7.includes(k)) &&
     !/class="[^"]*(?:reader-|paged-|page-slider)/.test(f7));
   const t27rows = tableNow2.split('\n').filter(l => /^\|\s*T27-0[123]\s*\|/.test(l));
-  add2('B7-模式', '静态锚点各唯一、T27 三行入表（自建 / 新增件 / 每行一条断言）且样片节在 T26 之后', '4 锚各 1 + 3 行 6 列 + 节序',
+  add2('位置恢复-模式', '静态锚点各唯一、T27 三行入表（自建 / 新增件 / 每行一条断言）且样片节在 T26 之后', '4 锚各 1 + 3 行 6 列 + 节序',
     ['spec-T27-01', 'spec-T27-02', 'spec-T27-03', 'spec-reader-restore-pattern'].every(k => count2(galleryText, 'id="' + k + '"') === 1) &&
     galleryText.indexOf('id="s-t27"') > galleryText.indexOf('id="s-t26"') &&
     galleryText.includes('<span class="g-secid">T27</span> 阅读器族（自建）') &&
@@ -3024,7 +3033,7 @@ cmpContains('T08-03', '数字等宽', 'idx', 'font-variant-numeric:tabular-nums'
   add2('T18-66', '目录 CSS 段无裸 hex、无 !important、无关键帧且段切片非空', '干净 T18-66 段',
     t66 !== '' && (t66.match(/\{/g) || []).length === 3 && noHex2(t66) && !t66.includes('!important') && !t66.includes('@keyframes'));
   const f66 = figOf2('spec-T18-66');
-  add2('T18-66', 'gallery T18-66 正式样片与三档 DOM 接线齐，B4/B6 目录格已换正式字形', 'spec-T18-66 + 三档类 + 无 folder-open 借用',
+  add2('T18-66', 'gallery T18-66 正式样片与三档 DOM 接线齐，阅读器目录格已换正式字形', 'spec-T18-66 + 三档类 + 无 folder-open 借用',
     f66 !== '' && f66.includes('<span class="g-id">T18-66</span>') && f66.includes('<span class="g-src">自建</span>') &&
     f66.includes('class="glyph glyph-toc"') && f66.includes('class="glyph glyph-toc-bare"') && f66.includes('class="bn-ico toc"') &&
     f27a.includes('class="glyph glyph-toc"') && f27c.includes('class="glyph glyph-toc"'));
